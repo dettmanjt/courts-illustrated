@@ -11,7 +11,6 @@ published: true
 socials:
   website: "https://www.courtbuildersoftherockies.com"
   facebook: "https://www.facebook.com/sportcourtoftherockies"
-  instagram: "https://www.instagram.com/sportcourtrockies/"
   youtube: "https://www.youtube.com/user/SportCourtRockies"
   x: "https://x.com/SportCourtRocki"
 videoIds: ["BHkRun0zB_s", "-LtqF1Ze4so"]
