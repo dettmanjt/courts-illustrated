@@ -20,7 +20,7 @@ const builders = (await getCollection('builders', (b) => b.data.published && b.d
   .sort((x, y) => y.s - x.s);
 const avg = builders.length ? Math.round(builders.reduce((a, x) => a + x.s, 0) / builders.length) : 0;
 const bslugs = new Set(builders.map((x) => x.b.slug));
-const latest = lastOf([...[...c.videoIds, ...builders.flatMap((x) => x.b.data.videoIds)].map((id) => (VIDS as any)[id]?.date), ...c.social.map((p) => p.date)]
+const latest = lastOf([...c.videoIds, ...builders.flatMap((x) => x.b.data.videoIds].map((id) => (VIDS as any)[id]?.date)]
   .concat((await getCollection('articles', (a) => a.data.published && bslugs.has(a.data.author.slug))).map((a) => a.data.date)));
 const COLORS = ['var(--teal)', 'var(--pink)', 'var(--sun)', 'var(--violet)'];
 const url = new URL(`/companies/${co.slug}`, Astro.site).href;
@@ -189,7 +189,7 @@ const facts = [
     </section>
   )}
 
-  <SocialPosts posts={c.social} name={c.name} socials={c.socials} />
+  <SocialPosts name={c.name} socials={c.socials} />
 
   {c.articles.length > 0 && (
     <section class="wrap">

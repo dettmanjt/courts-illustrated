@@ -20,7 +20,6 @@ const companies = defineCollection({
     photos: z.array(z.object({ src: z.string(), title: z.string(), type: z.string() })).default([]),
     socials,
     videoIds: z.array(z.string()).default([]),
-    social: z.array(z.object({ url: z.string().url(), date: z.string().optional() })).default([]), // hand-picked Instagram/Facebook/TikTok/LinkedIn post links
     articles: z.array(z.object({ title: z.string(), url: z.string().url(), summary: z.string().optional() })).default([]), // from their own blog
     // Facts from the company's own website (each section lists its source pages).
     founded: z.string().optional(),
@@ -55,7 +54,6 @@ const builders = defineCollection({
     faqs: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
     youtube: z.string().url().optional(),
     videoIds: z.array(z.string()).default([]),
-    social: z.array(z.object({ url: z.string().url(), date: z.string().optional() })).default([]), // hand-picked Instagram/Facebook/TikTok/LinkedIn post links
     socials,
     // Hand-picked customer reviews that name this builder. Copy the wording exactly and keep the source link.
     reviews: z.array(z.object({

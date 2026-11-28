@@ -21,10 +21,10 @@ document.querySelectorAll('form.ci-form:not([data-ready])').forEach((form) => {
     const want = new URLSearchParams(location.search).get('builder');
     if (pre && want && pre.querySelector(`option[value="${CSS.escape(want)}"]`)) pre.value = want;
     const kind = form.querySelector('select[name=kind]');
-    if (kind && new URLSearchParams(location.search).get('kind') === 'posts') {
-      kind.value = 'Add or change social posts';
+    if (kind && new URLSearchParams(location.search).get('kind') === 'social') {
+      kind.value = 'Add or update social links';
       const det = form.querySelector('[name=details]');
-      if (det && !det.value) det.placeholder = 'Paste links to 3-6 posts you want featured, one per line (Instagram, Facebook, TikTok or LinkedIn). Make sure each post is public.';
+      if (det && !det.value) det.placeholder = 'Paste your profile links, one per line (Instagram, Facebook, TikTok, YouTube, LinkedIn).';
     }
     const page = form.querySelector('[name=page]');
     if (page) page.value = location.pathname;

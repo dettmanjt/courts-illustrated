@@ -19,7 +19,7 @@ const d = b.data;
 const company = await getEntry(d.company);
 const c = company.data;
 const { Content } = await b.render();
-const latest = lastOf([...d.videoIds.map((id) => (VIDS as any)[id]?.date), ...d.social.map((p) => p.date), ...(await getCollection('articles', (a) => a.data.published && a.data.author.slug === b.slug)).map((a) => a.data.date)]);
+const latest = lastOf([...d.videoIds.map((id) => (VIDS as any)[id]?.date), ...(await getCollection('articles', (a) => a.data.published && a.data.author.slug === b.slug)).map((a) => a.data.date)]);
 const written = (await getCollection('articles', (a) => a.data.published && a.data.author.slug === b.slug))
   .sort((x, y) => y.data.date.localeCompare(x.data.date));
 const TAG: Record<string, string> = { Cost: 't-cost', Comparison: 't-compare', Problems: 't-problems', 'How it works': 't-how' };
@@ -134,7 +134,7 @@ const jsonld = {
       )}
     </section>
   )}
-  <SocialPosts posts={d.social} name={d.name} profile={b.slug} socials={d.socials} />
+  <SocialPosts name={d.name} profile={b.slug} socials={{ ...d.socials, youtube: d.youtube ?? d.socials.youtube }} />
   {(written.length > 0 || d.posts.length > 0) && (
     <section class="wrap" id="articles">
       <div class="sh"><h2>Written by {first}</h2></div>

@@ -1,58 +1,30 @@
 ---
-// Hand-picked social posts (Instagram, Facebook, TikTok, LinkedIn) embedded from pasted links.
-// Always renders: with no posts it shows a prompt to send some in.
-interface Props { posts: { url: string; date?: string }[]; name: string; profile?: string; socials?: Record<string, string | undefined> }
-const { posts, name, profile = '', socials = {} } = Astro.props;
-
-function embed(url: string) {
-  let m;
-  if ((m = url.match(/instagram\.com\/(?:[^/]+\/)?(p|reel|tv)\/([A-Za-z0-9_-]+)/)))
-    return { kind: 'Instagram', src: `https://www.instagram.com/${m[1]}/${m[2]}/embed/captioned/`, h: 640 };
-  if ((m = url.match(/tiktok\.com\/@[^/]+\/video\/(\d+)/)))
-    return { kind: 'TikTok', src: `https://www.tiktok.com/embed/v2/${m[1]}`, h: 740 };
-  if (/facebook\.com|fb\.watch/.test(url)) {
-    const video = /\/videos\/|\/reel\/|fb\.watch|watch\/\?v=/.test(url);
-    return { kind: 'Facebook', src: `https://www.facebook.com/plugins/${video ? 'video' : 'post'}.php?href=${encodeURIComponent(url)}&show_text=true&width=350`, h: video ? 560 : 600 };
-  }
-  if ((m = url.match(/linkedin\.com\/.*(urn:li:(?:share|activity|ugcPost):\d+|activity-(\d+))/)))
-    return { kind: 'LinkedIn', src: `https://www.linkedin.com/embed/feed/update/${m[2] ? 'urn:li:activity:' + m[2] : m[1]}`, h: 600 };
-  return null;
-}
-const items = posts.map((p) => ({ ...p, e: embed(p.url) }));
-const follow = [['instagram', 'Instagram'], ['facebook', 'Facebook'], ['tiktok', 'TikTok'], ['linkedin', 'LinkedIn']].filter(([k]) => socials[k]);
-const addHref = `/update?builder=${profile}&kind=posts`;
+// "Follow along" section: the profile's social links, or a prompt to send some in.
+interface Props { name: string; profile?: string; socials?: Record<string, string | undefined> }
+const { name, profile = '', socials = {} } = Astro.props;
+const NETS = [['instagram', 'Instagram'], ['facebook', 'Facebook'], ['tiktok', 'TikTok'], ['youtube', 'YouTube'], ['linkedin', 'LinkedIn'], ['x', 'X']];
+const links = NETS.filter(([k]) => socials[k]);
+const addHref = `/update?builder=${profile}&kind=social`;
 ---
 <section class="wrap">
-  <div class="sh"><h2>From the field</h2>
-    {follow.length > 0 && <span class="more">{follow.map(([k, label]) => <a href={socials[k]} target="_blank" rel="noopener">Follow on {label} ↗</a>)}</span>}
-  </div>
-  {items.length > 0 ? (
-    <div class="sposts">
-      {items.map((p) => p.e ? (
-        <figure class="post"><span class="ptag">{p.e.kind}</span>
-          <iframe src={p.e.src} height={p.e.h} loading="lazy" scrolling="no" frameborder="0" allowfullscreen title={`${name} on ${p.e.kind}`}></iframe>
-        </figure>
-      ) : (
-        <a class="post plink" href={p.url} target="_blank" rel="noopener">View post ↗</a>
-      ))}
+  <div class="sh"><h2>Follow along</h2></div>
+  {links.length > 0 ? (
+    <div class="slinks">
+      {links.map(([k, label]) => <a class="slink" href={socials[k]} target="_blank" rel="noopener" aria-label={`${name} on ${label}`}>{label} <span aria-hidden="true">↗</span></a>)}
     </div>
   ) : (
     <div class="pempty">
-      <p><b>No posts picked yet.</b> Is this your profile? Send us links to 3–6 of your favorite Instagram, Facebook, TikTok or LinkedIn posts (finished courts, before and afters, happy customers) and we'll feature them here.</p>
-      <a class="btn" href={addHref}>Add your posts</a>
+      <p><b>No social links yet.</b> Is this your profile? Send us your Instagram, Facebook, TikTok, YouTube or LinkedIn so people can follow your work.</p>
+      <a class="btn" href={addHref}>Add your social links</a>
     </div>
   )}
-  {items.length > 0 && <p class="padd"><a href={addHref}>Is this your profile? Pick different posts →</a></p>}
+  {links.length > 0 && <p class="padd"><a href={addHref}>Is this your profile? Add or update links →</a></p>}
 </section>
 <style>
-  .sh .more a{margin-left:14px}
-  .sposts{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin-top:18px;align-items:start}
-  .post{position:relative;margin:0;border:1px solid var(--line,#ddd);border-radius:10px;overflow:hidden;background:#fff}
-  .post iframe{display:block;width:100%;border:0}
-  .ptag{position:absolute;top:8px;right:8px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;background:rgba(0,0,0,.7);color:#fff;padding:3px 7px;border-radius:4px;pointer-events:none}
-  .plink{display:flex;align-items:center;justify-content:center;min-height:120px;text-decoration:none}
+  .slinks{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+  .slink{font-family:var(--ui);font-weight:700;font-size:14px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;padding:12px 18px;border:2px solid currentColor;border-radius:999px}
+  .slink:hover{background:var(--sun);color:var(--ink)}
   .pempty{margin-top:14px;padding:22px;border:2px dashed var(--line,#ccc);border-radius:10px;display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap}
   .pempty p{margin:0;max-width:620px}
   .padd{margin-top:12px;font-size:14px}
-  @media (max-width:560px){.sposts{grid-template-columns:1fr}}
 </style>
