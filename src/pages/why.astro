@@ -1,0 +1,83 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Why Courts Illustrated | For court builders" description="Why court builders get listed on Courts Illustrated: verified profiles, ZIP code search, rankings that reward experience and teaching, and inquiries straight to your inbox.">
+  <div class="mast wrap">
+    <div class="eyebrow">For court builders</div>
+    <h1>Why Courts Illustrated</h1>
+    <p class="role">People hire people they trust. Courts Illustrated puts the builders, not just the logos, in front of buyers, and rewards the ones who know their craft and teach it.</p>
+    <p><a class="btn" href="/join">Get listed</a></p>
+  </div>
+
+  <section class="wrap">
+    <div class="sh"><h2>The idea</h2></div>
+    <div class="cols">
+      <div><h3>Buyers research first</h3><p>Most people building a court have read, watched and compared long before they pick up the phone. They want to know what it costs, what can go wrong, and who actually does the work.</p></div>
+      <div><h3>They're hiring a person</h3><p>A court is a big check written to a stranger. Seeing the builder's face, years in the trade, courts completed and certifications turns a stranger into someone they already trust.</p></div>
+      <div><h3>The best teachers win</h3><p>The builders who answer buyers' questions openly (cost, materials, mistakes to avoid) earn the trust before the first call. Courts Illustrated is built to reward that.</p></div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="sh"><h2>What you get</h2></div>
+    <ul class="gets">
+      <li><b>Your own builder profile</b><span>Headshot, bio, courts built, years building, certifications, project photos, videos and social links, under your name.</span></li>
+      <li><b>A company page</b><span>Your team, service area, awards and the latest content from everyone on it.</span></li>
+      <li><b>Verified badges</b><span>We confirm you're a real person working at a real company before anything goes live. Buyers see that.</span></li>
+      <li><b>Found by ZIP code</b><span>Buyers search by ZIP or state and see the top-ranked verified builders who serve their area.</span></li>
+      <li><b>Inquiries straight to you</b><span>When a buyer asks to talk, the request goes to your inbox. No lead auctions, no middleman calling first.</span></li>
+      <li><b>Visible to Google and AI assistants</b><span>Profiles are built with structured data and a plain-text map of the site, so search engines and AI tools can read and recommend you.</span></li>
+    </ul>
+  </section>
+
+  <section class="wrap">
+    <div class="sh"><h2>Rankings you can earn</h2><a class="more" href="/#how">Full scoring details ↗</a></div>
+    <p class="lede">Every builder gets a Courts Illustrated score out of 100. Nobody can buy a higher one. It comes from experience you can back up, plus the time you spend teaching buyers.</p>
+    <div class="pts">
+      <div><b>40</b><span>Courts built</span></div>
+      <div><b>25</b><span>Years building</span></div>
+      <div><b>20</b><span>Certifications</span></div>
+      <div><b>15</b><span>Published content</span></div>
+    </div>
+    <p class="lede">The content points are the part you control every week. Each article or video you publish raises your score and keeps your "Latest content" date fresh, which shows buyers you're active.</p>
+  </section>
+
+  <section class="wrap">
+    <div class="sh"><h2>We make content easy</h2></div>
+    <div class="cols">
+      <div><h3>Send photos from the job</h3><p>Email or text your photos to <a href="mailto:content@courtsillustrated.com">content@courtsillustrated.com</a> right from the job site. We add them to your profile.</p></div>
+      <div><h3>Share an idea, we write it</h3><p>Finished a great court? Answered a tough question? <a href="/submit">Share a post</a> and we'll turn it into an article on your profile.</p></div>
+      <div><h3>Your videos, featured</h3><p>We pull in your YouTube videos with titles and descriptions, and the best content from every builder is featured on <a href="/best">Best of</a>.</p></div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="sh"><h2>Getting started</h2></div>
+    <ol class="steps">
+      <li><b>Submit your profile.</b> It takes a few minutes. Skip anything you don't have handy.</li>
+      <li><b>We verify you.</b> We confirm where you work and check your company's license and insurance.</li>
+      <li><b>Go live.</b> Your profile is published with badges, photos, videos and links.</li>
+      <li><b>Keep it fresh.</b> Send photos and post ideas as you build. Your score and visibility grow with you.</li>
+    </ol>
+    <p class="cta"><a class="btn" href="/join">Get listed</a> <a class="alt" href="/update">Already listed? Request a change →</a></p>
+  </section>
+</Base>
+<style>
+  .mast .btn{margin-top:10px}
+  .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:16px}
+  .cols h3{font-family:var(--ui);font-size:18px;margin:0 0 6px}
+  .cols p{margin:0}
+  .gets{list-style:none;padding:0;margin:16px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .gets li{border:2px solid var(--line);padding:16px 18px}
+  .gets b{display:block;font-family:var(--ui);font-size:17px;margin-bottom:4px}
+  .lede{max-width:760px}
+  .pts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+  .pts div{border:2px solid var(--line);padding:16px;text-align:center}
+  .pts b{display:block;font-family:var(--display);font-size:44px;line-height:1}
+  .pts div:nth-child(1) b{color:var(--teal)}.pts div:nth-child(2) b{color:var(--pink)}.pts div:nth-child(3) b{color:var(--sun)}.pts div:nth-child(4) b{color:var(--violet)}
+  .pts span{font-family:var(--ui);font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+  .steps{max-width:760px;padding-left:22px}
+  .steps li{margin-bottom:10px}
+  .cta{display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin-top:20px}
+  @media (max-width:820px){.cols{grid-template-columns:1fr}.gets{grid-template-columns:1fr}.pts{grid-template-columns:1fr 1fr}}
+</style>
