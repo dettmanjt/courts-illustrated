@@ -38,6 +38,7 @@ a{color:inherit}
 .stats{display:flex;justify-content:center;flex-wrap:nowrap;gap:0;margin-top:26px;border-top:2px solid var(--line);border-bottom:2px solid var(--line)}
 .stats div{padding:12px 22px;border-right:2px solid var(--line);font-family:var(--ui);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
 .stats div:last-child{border-right:0}
+.stats .sm{display:none}
 .fresh{margin:10px 0 0;text-align:center;font-family:var(--ui);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
 .fresh b{color:var(--paper);font-weight:700}
 .stats b{display:block;font-family:var(--display);font-weight:400;font-size:30px;letter-spacing:0;color:var(--paper);font-variant-numeric:tabular-nums}
@@ -257,6 +258,7 @@ a:has(> .lockup){text-decoration:none}
   .top nav.dir::-webkit-scrollbar{display:none}
   .stats div{flex:1 1 0;min-width:0;padding:10px 3px;font-size:8.5px;letter-spacing:.03em;line-height:1.25;text-align:center}
   .stats b{font-size:20px}
+  .stats .lg{display:none}.stats .sm{display:inline}
   .portrait{max-width:280px;margin-inline:auto}
   .gallery{gap:6px}
   .shot figcaption{padding:18px 8px 6px;font-size:11px}
