@@ -55,7 +55,7 @@ ${c.name}${c.phone ? `\n${c.phone}` : ''}`;
       <h2>Which review sites to ask for?</h2>
       <p class="hint">Check the links to put in your text and email. One link gets the most reviews; Google is usually best.</p>
       <div class="plats">
-        {PLATS.map((pl) => <label class="chk"><input type="checkbox" data-plat={pl.k} data-label={pl.label} data-url={pl.url} checked={pl.k === 'page'} /> {pl.label}</label>)}
+        {PLATS.map((pl) => <label class="chk"><input type="checkbox" data-plat={pl.k} data-label={pl.label} data-url={pl.url} data-short={pl.k === 'page' ? link : `https://courtsillustrated.com/r/${b.slug}/${pl.k}`} checked={pl.k === 'page'} /> {pl.label}</label>)}
       </div>
     </div>
 
@@ -133,8 +133,8 @@ ${c.name}${c.phone ? `\n${c.phone}` : ''}`;
   const linksFor = (multiLine) => {
     const on = boxes.filter((b) => b.checked);
     if (!on.length) return '';
-    if (on.length === 1) return on[0].dataset.url;
-    return (multiLine ? '\n\n' : '\n') + on.map((b) => (b.dataset.plat === 'page' ? 'All options' : b.dataset.label) + ': ' + b.dataset.url).join('\n') + (multiLine ? '' : '');
+    const u = (x) => multiLine ? x.dataset.url : x.dataset.short; if (on.length === 1) return u(on[0]);
+    return (multiLine ? '\n\n' : '\n\n') + on.map((b) => (b.dataset.plat === 'page' ? 'All options' : b.dataset.label) + ': ' + u(b)).join(multiLine ? '\n' : '\n\n') + (multiLine ? '' : '');
   };
   let lastT = document.getElementById('txt').value.includes(PAGE) ? PAGE : '', lastE = PAGE;
   boxes.forEach((b) => b.onchange = () => {
