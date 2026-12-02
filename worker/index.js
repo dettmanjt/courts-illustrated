@@ -625,9 +625,10 @@ async function loadSend(){
   const tags=[...new Set(members.flatMap(m=>(m.tags||'').split(',').filter(Boolean)))].sort();
   main.innerHTML='<div class="card"><h3>'+(bcId?'Edit email #'+bcId:'New email')+'</h3>'+
     '<p class="meta">From <b>JT Dettman &lt;jt@courtsillustrated.com&gt;</b>, replies go to <b>jt@swcourts.com</b>. [Name] becomes each person\\'s first name. An unsubscribe link is added automatically.</p>'+
+    '<div class="row" style="margin-bottom:10px"><label>Start from a template<br><select id="bl" style="font:inherit;padding:6px;min-width:260px"><option value="">Blank / keep what\\'s here</option><option value="/email/builder-invite.html">Builder invite</option></select></label></div>'+
     '<div class="row"><label style="flex:1">Subject<br><input id="bs" style="font:inherit;padding:6px;width:100%"></label>'+
     '<label>Send to<br><select id="bt" style="font:inherit;padding:6px"><option value="">Everyone subscribed</option>'+tags.map(t=>'<option>'+esc(t)+'</option>').join('')+'</select></label>'+
-    '<label>Template<br><select id="bl" style="font:inherit;padding:6px"><option value="">—</option><option value="/email/builder-invite.html">Builder invite</option></select></label></div>'+
+    '</div>'+
     '<label>Email HTML<textarea id="bh" style="min-height:220px;font:12px monospace"></textarea></label>'+
     '<div class="row" style="margin-top:8px"><button class="btn" id="bsv">Save draft</button><button class="btn" id="bpv">Preview</button>'+
     '<input id="bto" placeholder="Test to (default: you)" style="font:inherit;padding:6px"><button class="btn" id="btst">Send test</button>'+
@@ -637,7 +638,14 @@ async function loadSend(){
     list.map(b=>'<tr><td>'+b.id+'</td><td>'+esc(b.subject)+'</td><td>'+esc(b.tag||'everyone')+'</td><td>'+esc(b.sent_at||'draft')+'</td><td>'+(b.sent_count||'')+'</td><td><button class="btn" data-open="'+b.id+'">'+(b.sent_at?'Copy':'Open')+'</button></td></tr>').join('')+'</table>';
   const $=id=>document.getElementById(id),msg=t=>$('bmsg').textContent=t;
   if(bcId){const b=await J('/api/admin/broadcast?id='+bcId);if(b){$('bs').value=b.subject||'';$('bh').value=b.html||'';$('bt').value=b.tag||'';}}
-  $('bl').onchange=async e=>{if(!e.target.value)return;$('bh').value=await (await fetch(e.target.value,{cache:'no-store'})).text();msg('Template loaded. Save to keep it.');};
+  $('bl').onchange=async e=>{
+    if(!e.target.value)return;
+    if(($('bh').value||$('bs').value)&&!confirm('Replace the current subject and body with this template?')){e.target.value='';return;}
+    const h=await (await fetch(e.target.value,{cache:'no-store'})).text();
+    const t=(h.match(/<title>([^<]*)<\/title>/i)||[])[1]||'';
+    $('bh').value=h;$('bs').value=t.replace(/&amp;/g,'&').trim();
+    $('bpv').onclick();msg('Template loaded. Save to keep it.');
+  };
   const saveIt=async()=>{const r=await J('/api/admin/broadcasts/save',{id:bcId||undefined,subject:$('bs').value,html:$('bh').value,tag:$('bt').value});if(r.ok){bcId=r.id;msg('Saved as #'+r.id);}else msg(r.error||'Save failed');return r.ok;};
   $('bsv').onclick=saveIt;
   $('bpv').onclick=()=>{const f=$('bpf');f.style.height='900px';f.srcdoc=$('bh').value.replace(/\\[Name\\]/g,'JT');};
