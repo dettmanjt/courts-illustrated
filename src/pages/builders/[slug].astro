@@ -65,10 +65,11 @@ const jsonld = {
     <p class="role">{d.role} at {c.name}.</p>
     <div class="tiles" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
     <div class="stats">
-      <div><b>{sc.total}</b>CI score</div>
       <div><b>{d.courts}</b>Courts built</div>
       <div><b>{d.years}</b>Years building</div>
       <div><b>{d.certs.length}</b>Certifications</div>
+      <div><b>{written.length + d.posts.length}</b>Written content</div>
+      <div><b>{d.videoIds.length}</b>Videos produced</div>
       {latest && <div><b>{new Date(latest + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', year: 'numeric' })}</b>Latest content</div>}
     </div>
   </div>
