@@ -56,6 +56,14 @@ import Base from '../layouts/Base.astro';
         <label>X (Twitter)<input name="x" type="url" placeholder="https://x.com/…"></label>
       </fieldset>
 
+      <fieldset><legend>Where you want reviews</legend>
+        <p class="hint" style="margin:0">We'll build you a review page and kit that sends customers to these sites, Google first. Paste your company's review link for each site you want reviews on. Skip any you don't use.</p>
+        <label>Google review link<input name="review_google" type="url" placeholder="https://g.page/r/…/review"><span class="hint">In Google Business Profile, tap "Ask for reviews" and copy the link. Not sure? Leave it blank and we'll find it.</span></label>
+        <div class="two"><label>Facebook page<input name="review_facebook" type="url" placeholder="https://facebook.com/…"></label><label>Houzz<input name="review_houzz" type="url" placeholder="https://houzz.com/professionals/…"></label></div>
+        <div class="two"><label>BBB<input name="review_bbb" type="url" placeholder="https://bbb.org/…"></label><label>Angi<input name="review_angi" type="url" placeholder="https://angi.com/…"></label></div>
+        <div class="two"><label>Nextdoor<input name="review_nextdoor" type="url" placeholder="https://nextdoor.com/pages/…"></label><label>Yelp<input name="review_yelp" type="url" placeholder="https://yelp.com/biz/…"><span class="hint">Shown as "find us" only. Yelp doesn't allow asking for reviews.</span></label></div>
+      </fieldset>
+
       <fieldset><legend>Content</legend>
         <label>Videos to feature<textarea name="videos" placeholder="One YouTube link per line"></textarea></label>
         <label>Articles<textarea name="articles" placeholder="Links to articles you've written, or topics you'd write about for Courts Illustrated"></textarea></label>

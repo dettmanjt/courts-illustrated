@@ -96,7 +96,7 @@ async function handleContact(request, env) {
 
 const JOIN_FIELDS = ['name', 'title', 'company', 'company_url', 'email', 'phone', 'gallery', 'bio', 'courts', 'years',
   'certs', 'court_types', 'service_area', 'website', 'instagram', 'facebook', 'youtube', 'tiktok', 'linkedin', 'x',
-  'videos', 'articles', 'reviews', 'license', 'notes'];
+  'videos', 'articles', 'reviews', 'license', 'notes', 'review_google', 'review_facebook', 'review_houzz', 'review_bbb', 'review_angi', 'review_nextdoor', 'review_yelp'];
 
 async function handleJoin(request, env) {
   const b = await readBody(request);
