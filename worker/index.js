@@ -388,6 +388,11 @@ function csv(rows) {
 
 async function handleAdminApi(request, env, url) {
   const path = url.pathname.replace('/api/admin/', '');
+  if (path === 'counts') {
+    const out = {};
+    for (const [k, t] of Object.entries(TABLES)) out[k] = (await env.DB.prepare(`SELECT COUNT(*) n FROM ${t} WHERE status = 'new'`).first()).n;
+    return json(out);
+  }
   if (path === 'list' || path === 'export') {
     const table = TABLES[url.searchParams.get('type')];
     if (!table) return json({ error: 'bad type' }, 400);
@@ -504,6 +509,7 @@ main{padding:16px 20px 40px}.bar{display:flex;gap:10px;align-items:center;margin
 .pill.new{background:var(--accent);color:#fff}.empty{color:var(--mute);padding:30px 0}
 table{border-collapse:collapse;width:100%;max-width:640px}td,th{text-align:left;padding:6px;border-bottom:1px solid var(--line)}
 .saved{color:var(--accent);font-size:13px}
+nav .cnt{display:inline-block;min-width:20px;padding:0 6px;margin-left:6px;border-radius:99px;background:#d93636;color:#fff;font-size:12px;font-weight:700;line-height:20px;text-align:center}
 .thumbs{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0;align-items:center}.thumbs img{width:140px;height:105px;object-fit:cover;border:1px solid var(--line)}
 </style></head><body>
 <header><b>Courts Illustrated CRM</b><span>Signed in as {{EMAIL}}</span></header>
@@ -517,6 +523,7 @@ let tab='contacts',rows=[],filter='open';
 const main=document.getElementById('main');
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-pressed',x===b));load();});
 async function load(){
+  counts();
   if(tab==='emails')return loadEmails();
   if(tab==='members')return loadMembers();
   if(tab==='send')return loadSend();
@@ -565,11 +572,18 @@ function card(r){
     '<div class="row"><label>Status <select>'+STATUSES.map(s=>'<option'+(s===r.status?' selected':'')+'>'+s+'</option>').join('')+'</select></label></div>'+
     '<textarea placeholder="Notes">'+esc(r.notes)+'</textarea><button class="btn savenote">Save notes</button> <span class="saved"></span></div>';
 }
+async function counts(){
+  try{const c=await (await fetch('/api/admin/counts')).json();
+    document.querySelectorAll('nav button').forEach(b=>{let s=b.querySelector('.cnt');const n=c[b.dataset.t]||0;
+      if(!n){if(s)s.remove();return;}if(!s){s=document.createElement('span');s.className='cnt';b.appendChild(s);}s.textContent=n;});
+    const tot=Object.values(c).reduce((a,b)=>a+b,0);document.title=(tot?'('+tot+') ':'')+'CI Admin';
+  }catch(e){}
+}
 async function save(id,patch,el){
   const res=await fetch('/api/admin/update',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({type:tab,id,...patch})});
   el.querySelector('.saved').textContent=res.ok?'Saved':'Save failed';
   const r=rows.find(x=>x.id===id);if(res.ok&&r)Object.assign(r,patch);
-  if(patch.status){el.querySelector('.pill').textContent=patch.status;el.querySelector('.pill').className='pill '+patch.status;}
+  if(patch.status){counts();el.querySelector('.pill').textContent=patch.status;el.querySelector('.pill').className='pill '+patch.status;}
 }
 async function loadEmails(){
   const list=await (await fetch('/api/admin/builder-emails')).json();
