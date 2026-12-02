@@ -1,0 +1,30 @@
+---
+// Short review links for text messages: /r/<builder>/<site> sends the customer to that review site.
+import { getCollection, getEntry } from 'astro:content';
+
+export async function getStaticPaths() {
+  const live = new Set((await getCollection('companies', (c) => c.data.published)).map((c) => c.slug));
+  const builders = await getCollection('builders', (b) => b.data.published && live.has(b.data.company.slug));
+  const out = [];
+  for (const b of builders) {
+    const c = (await getEntry(b.data.company))!.data;
+    const L = c.reviewLinks as Record<string, string | undefined>;
+    const sites = { google: L.google ?? `https://www.google.com/search?q=${encodeURIComponent(c.name + ' reviews')}`, facebook: L.facebook, houzz: L.houzz, bbb: L.bbb, angi: L.angi, nextdoor: L.nextdoor };
+    for (const [site, url] of Object.entries(sites)) if (url) out.push({ params: { slug: b.slug, site }, props: { url, company: c.name } });
+  }
+  return out;
+}
+const { url, company } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>{`Review ${company}`}</title>
+    <meta http-equiv="refresh" content={`0;url=${url}`}>
+    <script is:inline define:vars={{ url }}>location.replace(url);</script>
+  </head>
+  <body><p><a href={url}>{`Continue to review ${company}`}</a></p></body>
+</html>
