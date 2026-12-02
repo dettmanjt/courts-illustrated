@@ -149,19 +149,21 @@ async function handleSubmit(request, env) {
     kind: clean(b.kind, 60), title: clean(b.title, 200), body: clean(b.body, 20000), youtube: clean(b.youtube, 300),
     approval: b.approval === 'trust' ? 'trust' : 'review' };
   if (!isEmail(c.email)) return json({ ok: false, error: 'Please add a valid email.' }, 400);
-  if (!c.body && !c.youtube && !(b.photos || []).length) return json({ ok: false, error: 'Add some text, a YouTube link or a photo.' }, 400);
+  const voice = typeof b.voice === 'string' && /^data:audio\/[a-z0-9.+-]+(;codecs=[a-z0-9.,]+)?;base64,/i.test(b.voice) && b.voice.length <= 1_900_000 ? b.voice : '';
+  if (!c.body && !c.youtube && !voice && !(b.photos || []).length) return json({ ok: false, error: 'Add some text, a voice memo, a YouTube link or a photo.' }, 400);
   const photos = validPhotos(b.photos, MAX_PHOTOS);
+  if (voice) photos.push(voice);
   const matched = await matchProfile(env, c.email, c.profile);
   const res = await env.DB.prepare('INSERT INTO content_submissions (name,email,profile,matched,kind,title,body,youtube,approval,photos) VALUES (?,?,?,?,?,?,?,?,?,?)')
     .bind(c.name, c.email, c.profile, matched, c.kind, c.title, c.body, c.youtube, c.approval, photos.length).run();
   const sid = res.meta.last_row_id;
   for (const p of photos) {
-    const mime = p.slice(5, p.indexOf(';'));
+    const mime = p.slice(5, p.search(/[;,]/));
     await env.DB.prepare('INSERT INTO content_photos (submission_id,mime,data) VALUES (?,?,?)').bind(sid, mime, p.slice(p.indexOf(',') + 1)).run();
   }
   const mode = c.approval === 'trust' ? 'OK to publish without final approval' : 'Send back for final approval';
   await sendEmail(env, [env.ADMIN_EMAIL || ADMIN_EMAIL], `New content: ${c.title || c.kind} (${c.profile || 'no profile'})`,
-    `${lines({ Name: c.name, Email: c.email, Profile: c.profile, 'Email match': matched, Type: c.kind, Title: c.title, YouTube: c.youtube, Photos: photos.length, Approval: mode })}\n\n${c.body}`, c.email);
+    `${lines({ Name: c.name, Email: c.email, Profile: c.profile, 'Email match': matched, Type: c.kind, Title: c.title, YouTube: c.youtube, Photos: photos.length - (voice ? 1 : 0), 'Voice memo': voice ? 'yes (play it in the admin page)' : '', Approval: mode })}\n\n${c.body}`, c.email);
   await sendEmail(env, [c.email], 'We got your post',
     `Thanks${c.name ? ' ' + c.name.split(' ')[0] : ''}. Your ${c.kind || 'post'} is in. We prepare submissions weekly. ${c.approval === 'trust' ? "You told us we can publish it once it's ready; we'll email you the link." : "We'll send you the finished version to approve before it goes live."}\n\nCourts Illustrated`);
   return json({ ok: true });
@@ -338,8 +340,8 @@ function render(){
   main.querySelectorAll('.thumbs').forEach(async t=>{
     const ps=await (await fetch('/api/admin/photos?type='+tab+'&submission='+t.dataset.sub)).json();
     if(!ps.length){t.remove();return;}
-    t.innerHTML=ps.map(p=>'<a href="/api/admin/photo?type='+tab+'&id='+p.id+'" target="_blank" title="'+esc(p.role||'')+'"><img src="/api/admin/photo?type='+tab+'&id='+p.id+'" alt=""></a>').join('')+
-      '<button class="btn delph">Delete photos</button>';
+    t.innerHTML=ps.map(p=>/^audio/.test(p.mime)?'<audio controls preload="none" src="/api/admin/photo?type='+tab+'&id='+p.id+'"></audio>':'<a href="/api/admin/photo?type='+tab+'&id='+p.id+'" target="_blank" title="'+esc(p.role||'')+'"><img src="/api/admin/photo?type='+tab+'&id='+p.id+'" alt=""></a>').join('')+
+      '<button class="btn delph">Delete photos/audio</button>';
     t.querySelector('.delph').onclick=async()=>{
       if(!confirm('Delete these '+ps.length+' photo(s) from the database? Do this after they are saved to the site, or for spam. This cannot be undone.'))return;
       const res=await fetch('/api/admin/delete-photos',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({type:tab,id:+t.dataset.sub})});
