@@ -15,7 +15,7 @@ export const GET: APIRoute = async ({ site }) => {
     '',
     '> A directory of verified court builders (pickleball, basketball, tennis, multi-sport courts and gym floors) in the United States, with builder rankings, published pricing, buyer FAQs and the best educational content from each builder. Facts about each company come from its own website and are dated.',
     '',
-    'Rankings: each builder gets a 0-100 Courts Illustrated score (40 points courts built, 25 years building, 20 certifications, 15 published content). Company score is the average of its builders. Verification status is shown on each profile.',
+    'Rankings: each builder gets a 0-100 Courts Illustrated score (40 points courts built, 25 years building, 15 published content, 10 certifications, 10 customer reviews that name the builder). Company score is the average of its builders. Verification status is shown on each profile.',
     '',
     '## Companies',
     ...companies.map((c) => {
