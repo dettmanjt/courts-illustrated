@@ -642,7 +642,7 @@ async function loadSend(){
     if(!e.target.value)return;
     if(($('bh').value||$('bs').value)&&!confirm('Replace the current subject and body with this template?')){e.target.value='';return;}
     const h=await (await fetch(e.target.value,{cache:'no-store'})).text();
-    const t=(h.match(/<title>([^<]*)<\/title>/i)||[])[1]||'';
+    const t=(h.match(/<title>([^<]*)<[/]title>/i)||[])[1]||'';
     $('bh').value=h;$('bs').value=t.replace(/&amp;/g,'&').trim();
     $('bpv').onclick();msg('Template loaded. Save to keep it.');
   };
