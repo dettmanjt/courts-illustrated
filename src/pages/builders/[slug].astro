@@ -135,7 +135,6 @@ const jsonld = {
       )}
     </section>
   )}
-  <SocialPosts name={d.name} profile={b.slug} socials={{ ...d.socials, youtube: d.youtube ?? d.socials.youtube }} />
   {(written.length > 0 || d.posts.length > 0) && (
     <section class="wrap" id="articles">
       <div class="sh"><h2>Written by {first}</h2></div>
@@ -177,6 +176,7 @@ const jsonld = {
       </div>
     </section>
   )}
+  <SocialPosts name={d.name} profile={b.slug} socials={{ ...d.socials, youtube: d.youtube ?? d.socials.youtube }} />
   <ContactForm builder={b.slug} builderName={d.name} />
 
   <section class="wrap">

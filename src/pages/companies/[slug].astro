@@ -189,7 +189,6 @@ const facts = [
     </section>
   )}
 
-  <SocialPosts name={c.name} socials={c.socials} />
 
   {c.articles.length > 0 && (
     <section class="wrap">
@@ -200,6 +199,7 @@ const facts = [
     </section>
   )}
 
+  <SocialPosts name={c.name} socials={c.socials} />
   <ContactForm heading={`Talk to ${c.name}`} />
 
   {c.sources.length > 0 && (
