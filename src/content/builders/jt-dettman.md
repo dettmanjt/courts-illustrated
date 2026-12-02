@@ -4,6 +4,8 @@ company: austin-courts-floors
 role: Director of Sales and Marketing
 photo: /jt-dettman.png
 youtube: https://www.youtube.com/@JTtheCourtBuilder
+socials:
+  linkedin: "https://www.linkedin.com/in/jtdettman"
 photos:
   - { src: /projects/jt-dettman/3307361637.jpg, title: "Hillside multi-sport court", type: Multi-sport }
   - { src: /projects/jt-dettman/2546749708.jpg, title: "Shaded multi-court", type: Multi-sport }
