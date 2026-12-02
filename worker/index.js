@@ -31,6 +31,13 @@ const SCHEMA = [
     id INTEGER PRIMARY KEY AUTOINCREMENT, created_at TEXT NOT NULL DEFAULT (datetime('now')),
     builder TEXT, builder_email TEXT, customer_name TEXT, customer_email TEXT,
     send_after TEXT NOT NULL, sent_at TEXT)`,
+  `CREATE TABLE IF NOT EXISTS members (
+    id INTEGER PRIMARY KEY AUTOINCREMENT, created_at TEXT NOT NULL DEFAULT (datetime('now')),
+    email TEXT NOT NULL UNIQUE COLLATE NOCASE, name TEXT, company TEXT, tags TEXT DEFAULT '',
+    subscribed INTEGER NOT NULL DEFAULT 1, token TEXT NOT NULL, last_sent TEXT)`,
+  `CREATE TABLE IF NOT EXISTS broadcasts (
+    id INTEGER PRIMARY KEY AUTOINCREMENT, created_at TEXT NOT NULL DEFAULT (datetime('now')),
+    subject TEXT, html TEXT, tag TEXT, sent_at TEXT, sent_count INTEGER DEFAULT 0)`,
   `CREATE TABLE IF NOT EXISTS join_photos (
     id INTEGER PRIMARY KEY AUTOINCREMENT, submission_id INTEGER NOT NULL, role TEXT, mime TEXT, data TEXT NOT NULL)`,
 ];
@@ -177,6 +184,128 @@ async function handleSubmit(request, env) {
   return json({ ok: true });
 }
 
+// ---------- member emails (broadcasts) ----------
+const BROADCAST_FROM = 'JT Dettman <jt@courtsillustrated.com>';
+const BROADCAST_REPLY_TO = 'jt@swcourts.com';
+const newToken = () => [...crypto.getRandomValues(new Uint8Array(16))].map((x) => x.toString(16).padStart(2, '0')).join('');
+
+// Personalize and add the unsubscribe footer.
+function personalize(html, m) {
+  const first = (m.name || '').trim().split(/\s+/)[0] || 'there';
+  const unsub = `https://courtsillustrated.com/unsubscribe?t=${m.token}`;
+  const foot = `<div style="text-align:center;font-family:Arial,sans-serif;font-size:12px;color:#777;padding:18px 10px 30px;">Courts Illustrated &middot; Austin, TX<br><a href="${unsub}" style="color:#777;">Unsubscribe</a> from Courts Illustrated emails.</div>`;
+  const body = html.replace(/\[Name\]|\{\{\s*first_name\s*\}\}/gi, esc(first));
+  return /<\/body>/i.test(body) ? body.replace(/<\/body>/i, foot + '</body>') : body + foot;
+}
+const textOf = (html) => html.replace(/<style[\s\S]*?<\/style>/gi, '').replace(/<br\s*\/?>/gi, '\n').replace(/<\/(p|h1|h2|tr|div)>/gi, '\n')
+  .replace(/<a [^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/gi, '$2 ($1)').replace(/<[^>]+>/g, '').replace(/&rarr;/g, '->').replace(/&middot;/g, '·')
+  .replace(/&amp;/g, '&').replace(/&nbsp;/g, ' ').replace(/&#?\w+;/g, '').replace(/\n\s*\n\s*\n+/g, '\n\n').trim();
+
+async function sendBatch(env, members, subject, html) {
+  let sent = 0;
+  for (let i = 0; i < members.length; i += 100) {
+    const chunk = members.slice(i, i + 100);
+    const payload = chunk.map((m) => {
+      const h = personalize(html, m);
+      return { from: BROADCAST_FROM, reply_to: BROADCAST_REPLY_TO, to: [m.email], subject, html: h, text: textOf(h),
+        headers: { 'List-Unsubscribe': `<https://courtsillustrated.com/unsubscribe?t=${m.token}&one=1>`, 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' } };
+    });
+    const res = await fetch('https://api.resend.com/emails/batch', { method: 'POST',
+      headers: { authorization: `Bearer ${env.RESEND_API_KEY}`, 'content-type': 'application/json' }, body: JSON.stringify(payload) });
+    if (!res.ok) throw new Error('Resend: ' + (await res.text()).slice(0, 300));
+    sent += chunk.length;
+  }
+  return sent;
+}
+
+async function handleUnsubscribe(request, env, url) {
+  await ensureSchema(env.DB);
+  const t = clean(url.searchParams.get('t'), 64).replace(/[^a-f0-9]/g, '');
+  const page = (msg) => new Response(`<!doctype html><meta name="viewport" content="width=device-width, initial-scale=1"><title>Courts Illustrated</title><body style="font-family:Arial,sans-serif;background:#f4f4f2;color:#111;text-align:center;padding:80px 20px"><h1 style="font-size:28px">${msg}</h1><p><a href="https://courtsillustrated.com" style="color:#111">courtsillustrated.com</a></p></body>`, { headers: { 'content-type': 'text/html; charset=utf-8' } });
+  if (!t) return page('That link is missing something.');
+  const m = await env.DB.prepare('SELECT id FROM members WHERE token = ?').bind(t).first();
+  if (!m) return page('That link has expired.');
+  await env.DB.prepare('UPDATE members SET subscribed = 0 WHERE id = ?').bind(m.id).run();
+  if (request.method === 'POST') return new Response('ok');
+  return page("You're unsubscribed. You won't get more Courts Illustrated emails.");
+}
+
+async function handleMembersApi(request, env, path) {
+  if (path === 'members' && request.method === 'GET') {
+    const { results } = await env.DB.prepare('SELECT id,created_at,email,name,company,tags,subscribed,last_sent FROM members ORDER BY id DESC').all();
+    return json(results);
+  }
+  if (path === 'members/import' && request.method === 'POST') {
+    // One per line: "email" or "Name, email, Company" or "Name <email>"; tag applies to all.
+    const b = await request.json();
+    const tag = clean(b.tag, 40).toLowerCase().replace(/[^a-z0-9 -]/g, '');
+    let added = 0, updated = 0, bad = [];
+    for (const raw of String(b.lines || '').split(/\r?\n/).map((l) => l.trim()).filter(Boolean).slice(0, 2000)) {
+      const em = (raw.match(/[^\s<>,;]+@[^\s<>,;]+\.[^\s<>,;]+/) || [])[0];
+      if (!em || !isEmail(em)) { bad.push(raw); continue; }
+      const rest = raw.replace(em, '').replace(/[<>]/g, '').split(/[,;\t]/).map((x) => x.trim()).filter(Boolean);
+      const name = clean(rest[0] || '', 120), company = clean(rest[1] || '', 120);
+      const ex = await env.DB.prepare('SELECT id,tags FROM members WHERE email = ?').bind(em).first();
+      if (ex) {
+        const tags = [...new Set([...(ex.tags || '').split(',').filter(Boolean), ...(tag ? [tag] : [])])].join(',');
+        await env.DB.prepare('UPDATE members SET tags = ?, name = COALESCE(NULLIF(?,\'\'), name), company = COALESCE(NULLIF(?,\'\'), company) WHERE id = ?').bind(tags, name, company, ex.id).run();
+        updated++;
+      } else {
+        await env.DB.prepare('INSERT INTO members (email,name,company,tags,token) VALUES (?,?,?,?,?)').bind(em, name, company, tag, newToken()).run();
+        added++;
+      }
+    }
+    return json({ ok: true, added, updated, bad });
+  }
+  if (path === 'members/update' && request.method === 'POST') {
+    const b = await request.json();
+    if (!Number.isInteger(b.id)) return json({ error: 'bad id' }, 400);
+    if (b.delete) { await env.DB.prepare('DELETE FROM members WHERE id = ?').bind(b.id).run(); return json({ ok: true }); }
+    await env.DB.prepare('UPDATE members SET tags = COALESCE(?, tags), subscribed = COALESCE(?, subscribed) WHERE id = ?')
+      .bind(b.tags === undefined ? null : clean(b.tags, 200).toLowerCase(), b.subscribed === undefined ? null : (b.subscribed ? 1 : 0), b.id).run();
+    return json({ ok: true });
+  }
+  if (path === 'broadcasts' && request.method === 'GET') {
+    const { results } = await env.DB.prepare('SELECT id,created_at,subject,tag,sent_at,sent_count FROM broadcasts ORDER BY id DESC LIMIT 100').all();
+    return json(results);
+  }
+  if (path === 'broadcast' && request.method === 'GET') return json(await env.DB.prepare('SELECT * FROM broadcasts WHERE id = ?').bind(Number(new URL(request.url).searchParams.get('id'))).first());
+  if (path === 'broadcasts/save' && request.method === 'POST') {
+    const b = await request.json();
+    const subject = clean(b.subject, 200), html = String(b.html || '').slice(0, 400000), tag = clean(b.tag, 40).toLowerCase();
+    if (Number.isInteger(b.id)) {
+      const row = await env.DB.prepare('SELECT sent_at FROM broadcasts WHERE id = ?').bind(b.id).first();
+      if (row && row.sent_at) return json({ error: 'Already sent. Duplicate it instead.' }, 409);
+      await env.DB.prepare('UPDATE broadcasts SET subject=?, html=?, tag=? WHERE id = ?').bind(subject, html, tag, b.id).run();
+      return json({ ok: true, id: b.id });
+    }
+    const r = await env.DB.prepare('INSERT INTO broadcasts (subject,html,tag) VALUES (?,?,?)').bind(subject, html, tag).run();
+    return json({ ok: true, id: r.meta.last_row_id });
+  }
+  if ((path === 'broadcasts/test' || path === 'broadcasts/send') && request.method === 'POST') {
+    const b = await request.json();
+    const bc = await env.DB.prepare('SELECT * FROM broadcasts WHERE id = ?').bind(b.id).first();
+    if (!bc || !bc.subject || !bc.html) return json({ error: 'Save a subject and body first.' }, 400);
+    if (!env.RESEND_API_KEY) return json({ error: 'Email is not set up.' }, 500);
+    if (path === 'broadcasts/test') {
+      const to = isEmail(b.to) ? b.to : (env.ADMIN_EMAIL || ADMIN_EMAIL);
+      await sendBatch(env, [{ email: to, name: 'JT Dettman', token: 'test' }], '[TEST] ' + bc.subject, bc.html);
+      return json({ ok: true, sent: 1, to });
+    }
+    if (bc.sent_at) return json({ error: 'This email was already sent.' }, 409);
+    const q = bc.tag ? "SELECT * FROM members WHERE subscribed = 1 AND (',' || tags || ',') LIKE ?" : 'SELECT * FROM members WHERE subscribed = 1';
+    const st = env.DB.prepare(q);
+    const { results } = await (bc.tag ? st.bind('%,' + bc.tag + ',%') : st).all();
+    if (!results.length) return json({ error: 'No subscribed members match that list.' }, 400);
+    await env.DB.prepare("UPDATE broadcasts SET sent_at = datetime('now') WHERE id = ?").bind(bc.id).run();
+    const n = await sendBatch(env, results, bc.subject, bc.html);
+    await env.DB.prepare('UPDATE broadcasts SET sent_count = ? WHERE id = ?').bind(n, bc.id).run();
+    await env.DB.batch(results.map((m) => env.DB.prepare("UPDATE members SET last_sent = datetime('now') WHERE id = ?").bind(m.id)));
+    return json({ ok: true, sent: n });
+  }
+  return null;
+}
+
 // ---------- reviews ----------
 async function handleReview(request, env) {
   const b = await readBody(request);
@@ -296,6 +425,10 @@ async function handleAdminApi(request, env, url) {
     const r = await env.DB.prepare(`DELETE FROM ${table} WHERE submission_id = ?`).bind(b.id).run();
     return json({ ok: true, deleted: r.meta.changes });
   }
+  if (path.startsWith('members') || path.startsWith('broadcast')) {
+    const r = await handleMembersApi(request, env, path);
+    if (r) return r;
+  }
   if (path === 'builder-emails') {
     if (request.method === 'POST') {
       const b = await request.json();
@@ -328,6 +461,7 @@ export default {
       if (p === '/api/join' && request.method === 'POST') return await handleJoin(request, env);
       if (p === '/api/update' && request.method === 'POST') return await handleUpdate(request, env);
       if (p === '/api/submit' && request.method === 'POST') return await handleSubmit(request, env);
+      if (p === '/unsubscribe') return await handleUnsubscribe(request, env, url);
       if (p === '/api/review' && request.method === 'POST') return await handleReview(request, env);
       if (p === '/api/review-ask' && request.method === 'POST') return await handleReviewAsk(request, env);
       if (p === '/admin' || p.startsWith('/admin/') || p.startsWith('/api/admin/')) {
@@ -373,7 +507,7 @@ table{border-collapse:collapse;width:100%;max-width:640px}td,th{text-align:left;
 .thumbs{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0;align-items:center}.thumbs img{width:140px;height:105px;object-fit:cover;border:1px solid var(--line)}
 </style></head><body>
 <header><b>Courts Illustrated CRM</b><span>Signed in as {{EMAIL}}</span></header>
-<nav><button data-t="contacts" aria-pressed="true">Contacts</button><button data-t="builders" aria-pressed="false">Builder submissions</button><button data-t="changes" aria-pressed="false">Change requests</button><button data-t="content" aria-pressed="false">Content</button><button data-t="reviews" aria-pressed="false">Reviews</button><button data-t="emails" aria-pressed="false">Builder emails</button></nav>
+<nav><button data-t="contacts" aria-pressed="true">Contacts</button><button data-t="builders" aria-pressed="false">Builder submissions</button><button data-t="changes" aria-pressed="false">Change requests</button><button data-t="content" aria-pressed="false">Content</button><button data-t="reviews" aria-pressed="false">Reviews</button><button data-t="emails" aria-pressed="false">Builder emails</button><button data-t="members" aria-pressed="false">Members</button><button data-t="send" aria-pressed="false">Send email</button></nav>
 <main id="main"></main>
 <script>
 const STATUSES=${JSON.stringify(STATUSES)};
@@ -384,6 +518,8 @@ const main=document.getElementById('main');
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-pressed',x===b));load();});
 async function load(){
   if(tab==='emails')return loadEmails();
+  if(tab==='members')return loadMembers();
+  if(tab==='send')return loadSend();
   rows=await (await fetch('/api/admin/list?type='+tab)).json();render();
 }
 function render(){
@@ -443,6 +579,68 @@ async function loadEmails(){
   const post=b=>fetch('/api/admin/builder-emails',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)}).then(loadEmails);
   document.getElementById('add').onclick=()=>post({slug:document.getElementById('ns').value,email:document.getElementById('ne').value});
   main.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>post({slug:b.dataset.del}));
+}
+const J=(u,b)=>fetch(u,b?{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)}:undefined).then(r=>r.json());
+async function loadMembers(){
+  const list=await J('/api/admin/members');
+  const subs=list.filter(m=>m.subscribed).length;
+  main.innerHTML='<div class="card"><h3>Add people</h3><p class="meta">One per line: <b>email</b>, or <b>Name, email, Company</b>, or <b>Name &lt;email&gt;</b>. Existing people just get the tag added.</p>'+
+    '<textarea id="ml" style="min-height:120px" placeholder="Jason Winkler, jason@example.com, Austin Courts &amp; Floors"></textarea>'+
+    '<div class="row" style="margin-top:8px"><label>Tag <input id="mt" placeholder="prospects" style="font:inherit;padding:6px"></label><button class="btn" id="mi">Add to list</button><span class="saved" id="mr"></span></div></div>'+
+    '<div class="bar"><span class="meta">'+list.length+' people · '+subs+' subscribed</span><input id="mf" placeholder="Filter by name, email or tag"></div>'+
+    '<table style="max-width:none"><tr><th>Name</th><th>Email</th><th>Company</th><th>Tags</th><th>Status</th><th>Last sent</th><th></th></tr>'+
+    list.map(m=>'<tr data-m="'+m.id+'" data-q="'+esc((m.name+' '+m.email+' '+m.tags+' '+m.company).toLowerCase())+'"><td>'+esc(m.name)+'</td><td>'+esc(m.email)+'</td><td>'+esc(m.company)+'</td>'+
+      '<td><input value="'+esc(m.tags)+'" class="mtag" style="font:inherit;padding:4px;width:140px"></td>'+
+      '<td>'+(m.subscribed?'Subscribed':'<b>Unsubscribed</b>')+'</td><td class="meta">'+esc(m.last_sent||'')+'</td>'+
+      '<td><button class="btn mdel">Remove</button></td></tr>').join('')+'</table>';
+  document.getElementById('mi').onclick=async()=>{
+    const r=await J('/api/admin/members/import',{lines:document.getElementById('ml').value,tag:document.getElementById('mt').value});
+    document.getElementById('mr').textContent=r.ok?(r.added+' added, '+r.updated+' updated'+(r.bad.length?', skipped: '+r.bad.join(' | '):'')):'Failed';
+    if(r.ok)setTimeout(loadMembers,1200);
+  };
+  document.getElementById('mf').oninput=e=>{const q=e.target.value.toLowerCase();main.querySelectorAll('[data-q]').forEach(tr=>tr.style.display=tr.dataset.q.includes(q)?'':'none');};
+  main.querySelectorAll('[data-m]').forEach(tr=>{
+    const id=+tr.dataset.m;
+    tr.querySelector('.mtag').onchange=e=>J('/api/admin/members/update',{id,tags:e.target.value});
+    tr.querySelector('.mdel').onclick=async()=>{if(confirm('Remove this person from the list?')){await J('/api/admin/members/update',{id,delete:true});loadMembers();}};
+  });
+}
+let bcId=null;
+async function loadSend(){
+  const [list,members]=await Promise.all([J('/api/admin/broadcasts'),J('/api/admin/members')]);
+  const tags=[...new Set(members.flatMap(m=>(m.tags||'').split(',').filter(Boolean)))].sort();
+  main.innerHTML='<div class="card"><h3>'+(bcId?'Edit email #'+bcId:'New email')+'</h3>'+
+    '<p class="meta">From <b>JT Dettman &lt;jt@courtsillustrated.com&gt;</b>, replies go to <b>jt@swcourts.com</b>. [Name] becomes each person\\'s first name. An unsubscribe link is added automatically.</p>'+
+    '<div class="row"><label style="flex:1">Subject<br><input id="bs" style="font:inherit;padding:6px;width:100%"></label>'+
+    '<label>Send to<br><select id="bt" style="font:inherit;padding:6px"><option value="">Everyone subscribed</option>'+tags.map(t=>'<option>'+esc(t)+'</option>').join('')+'</select></label>'+
+    '<label>Template<br><select id="bl" style="font:inherit;padding:6px"><option value="">—</option><option value="/email/builder-invite.html">Builder invite</option></select></label></div>'+
+    '<label>Email HTML<textarea id="bh" style="min-height:220px;font:12px monospace"></textarea></label>'+
+    '<div class="row" style="margin-top:8px"><button class="btn" id="bsv">Save draft</button><button class="btn" id="bpv">Preview</button>'+
+    '<input id="bto" placeholder="Test to (default: you)" style="font:inherit;padding:6px"><button class="btn" id="btst">Send test</button>'+
+    '<button class="btn" id="bgo" style="background:#111;color:#fff">Send to list</button><button class="btn" id="bnew">New</button><span class="saved" id="bmsg"></span></div>'+
+    '<iframe id="bpf" style="width:100%;max-width:680px;height:0;border:1px solid var(--line);margin-top:12px;background:#fff"></iframe></div>'+
+    '<h3>Past emails</h3><table style="max-width:none"><tr><th>#</th><th>Subject</th><th>List</th><th>Sent</th><th>Count</th><th></th></tr>'+
+    list.map(b=>'<tr><td>'+b.id+'</td><td>'+esc(b.subject)+'</td><td>'+esc(b.tag||'everyone')+'</td><td>'+esc(b.sent_at||'draft')+'</td><td>'+(b.sent_count||'')+'</td><td><button class="btn" data-open="'+b.id+'">'+(b.sent_at?'Copy':'Open')+'</button></td></tr>').join('')+'</table>';
+  const $=id=>document.getElementById(id),msg=t=>$('bmsg').textContent=t;
+  if(bcId){const b=await J('/api/admin/broadcast?id='+bcId);if(b){$('bs').value=b.subject||'';$('bh').value=b.html||'';$('bt').value=b.tag||'';}}
+  $('bl').onchange=async e=>{if(!e.target.value)return;$('bh').value=await (await fetch(e.target.value,{cache:'no-store'})).text();msg('Template loaded. Save to keep it.');};
+  const saveIt=async()=>{const r=await J('/api/admin/broadcasts/save',{id:bcId||undefined,subject:$('bs').value,html:$('bh').value,tag:$('bt').value});if(r.ok){bcId=r.id;msg('Saved as #'+r.id);}else msg(r.error||'Save failed');return r.ok;};
+  $('bsv').onclick=saveIt;
+  $('bpv').onclick=()=>{const f=$('bpf');f.style.height='900px';f.srcdoc=$('bh').value.replace(/\\[Name\\]/g,'JT');};
+  $('btst').onclick=async()=>{if(!await saveIt())return;msg('Sending test…');const r=await J('/api/admin/broadcasts/test',{id:bcId,to:$('bto').value});msg(r.ok?'Test sent to '+r.to:(r.error||'Failed'));};
+  $('bgo').onclick=async()=>{
+    if(!await saveIt())return;
+    const t=$('bt').value,n=members.filter(m=>m.subscribed&&(!t||(','+m.tags+',').includes(','+t+','))).length;
+    if(!n)return msg('Nobody subscribed on that list.');
+    if(!confirm('Send "'+$('bs').value+'" to '+n+' people'+(t?' tagged '+t:'')+'? This cannot be undone.'))return;
+    msg('Sending…');const r=await J('/api/admin/broadcasts/send',{id:bcId});msg(r.ok?'Sent to '+r.sent+' people.':(r.error||'Failed'));if(r.ok){bcId=null;setTimeout(loadSend,1500);}
+  };
+  $('bnew').onclick=()=>{bcId=null;loadSend();};
+  main.querySelectorAll('[data-open]').forEach(b=>b.onclick=async()=>{
+    const id=+b.dataset.open,row=list.find(x=>x.id===id);
+    if(row.sent_at){const full=await J('/api/admin/broadcast?id='+id);bcId=null;await loadSend();$('bs').value=full.subject;$('bh').value=full.html;$('bt').value=full.tag||'';msg('Copied from #'+id+'. Save to make a new draft.');}
+    else{bcId=id;loadSend();}
+  });
 }
 load();
 </script></body></html>`;
