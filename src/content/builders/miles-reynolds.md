@@ -1,6 +1,7 @@
 ---
 name: Miles Reynolds
 company: legendary-sports-construction
+photo: /miles-reynolds.jpg
 youtube: https://www.youtube.com/@legendary_sports_construction
 videoIds: ["XJEkms8tCK0", "D7Ni8Vc2K2I", "Kg6PnHItQ_Q", "MDtWN230AiE", "8bGLoRn1R4M", "834KfV-HZB0", "-F7xA9A0Yqk", "I_eCppH_J20", "VU711cm3kqY", "6Q7G48aBBZ8", "Hr9f4bnTVXY"]
 role: Court builder   # title not stated on their site; confirm
