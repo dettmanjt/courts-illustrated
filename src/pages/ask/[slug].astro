@@ -13,6 +13,14 @@ const d = b.data;
 const c = (await getEntry(d.company))!.data;
 const first = d.name.split(' ')[0];
 const link = `https://courtsillustrated.com/review/${b.slug}`;
+const L = c.reviewLinks as Record<string, string | undefined>;
+// Platforms the builder can pick for the text/email. Yelp is left out on purpose (Yelp forbids asking).
+const PLATS = [
+  { k: 'page', label: 'My review page (all options)', url: link },
+  { k: 'google', label: 'Google', url: L.google ?? `https://www.google.com/search?q=${encodeURIComponent(c.name + ' reviews')}` },
+  ...[['facebook', 'Facebook'], ['houzz', 'Houzz'], ['bbb', 'BBB'], ['angi', 'Angi'], ['nextdoor', 'Nextdoor']]
+    .filter(([k]) => L[k]).map(([k, label]) => ({ k, label, url: L[k]! })),
+];
 const text = `Hi [Name], it's ${first} with ${c.name}. Thanks again for trusting us with your court! If you have 2 minutes, a quick review would mean a lot to our team: ${link}`;
 const emailSubj = `How did we do on your court?`;
 const emailBody = `Hi [Name],
@@ -41,6 +49,14 @@ ${c.name}${c.phone ? `\n${c.phone}` : ''}`;
       <h2>Your review link</h2>
       <div class="copyrow"><input readonly value={link} id="lnk"><button type="button" class="btn" data-copy="lnk">Copy</button></div>
       <p class="hint"><a href={`/review/${b.slug}`} target="_blank">Preview what customers see ↗</a></p>
+    </div>
+
+    <div class="box">
+      <h2>Which review sites to ask for?</h2>
+      <p class="hint">Check the links to put in your text and email. One link gets the most reviews; Google is usually best.</p>
+      <div class="plats">
+        {PLATS.map((pl) => <label class="chk"><input type="checkbox" data-plat={pl.k} data-label={pl.label} data-url={pl.url} checked={pl.k === 'page'} /> {pl.label}</label>)}
+      </div>
     </div>
 
     <div class="box">
@@ -100,16 +116,35 @@ ${c.name}${c.phone ? `\n${c.phone}` : ''}`;
   .qr{width:220px;height:220px;background:#fff;padding:10px;margin-bottom:12px}
   .qr svg{width:100%;height:100%;display:block}
   .chk{display:flex;gap:10px;align-items:flex-start}.chk input{width:auto;margin-top:4px}
+  .plats{display:flex;flex-direction:column;gap:8px}
   .rules ul{margin:0;padding-left:20px}.rules li{margin-bottom:6px}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js" is:inline></script>
-<script is:inline>
+<script is:inline define:vars={{ PAGE: link }}>
 (() => {
   document.querySelectorAll('[data-copy]').forEach((btn) => btn.onclick = async () => {
     const el = document.getElementById(btn.dataset.copy);
     const val = btn.dataset.copy === 'eml' ? document.getElementById('subj').value + '\n\n' + el.value : el.value;
     try { await navigator.clipboard.writeText(val); } catch { el.select(); document.execCommand('copy'); }
     const t = btn.textContent; btn.textContent = 'Copied'; setTimeout(() => btn.textContent = t, 1500);
+  });
+  // Swap the links block inside the text and email when the checkboxes change, keeping any other edits.
+  const boxes = [...document.querySelectorAll('[data-plat]')];
+  const linksFor = (multiLine) => {
+    const on = boxes.filter((b) => b.checked);
+    if (!on.length) return '';
+    if (on.length === 1) return on[0].dataset.url;
+    return (multiLine ? '\n\n' : '\n') + on.map((b) => (b.dataset.plat === 'page' ? 'All options' : b.dataset.label) + ': ' + b.dataset.url).join('\n') + (multiLine ? '' : '');
+  };
+  let lastT = document.getElementById('txt').value.includes(PAGE) ? PAGE : '', lastE = PAGE;
+  boxes.forEach((b) => b.onchange = () => {
+    if (!boxes.some((x) => x.checked)) { b.checked = true; return; }
+    const t = document.getElementById('txt'), e = document.getElementById('eml');
+    const nt = linksFor(false), ne = linksFor(true);
+    if (lastT && t.value.includes(lastT)) t.value = t.value.replace(lastT, nt);
+    if (lastE && e.value.includes(lastE)) e.value = e.value.replace(lastE, ne.replace(/^\n\n/, ''));
+    lastT = nt; lastE = ne.replace(/^\n\n/, '');
+    t.oninput(); e.oninput();
   });
   const txt = document.getElementById('txt'), sms = document.getElementById('sms');
   txt.oninput = () => sms.href = 'sms:?&body=' + encodeURIComponent(txt.value);
