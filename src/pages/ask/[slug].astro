@@ -147,7 +147,7 @@ ${c.name}${c.phone ? `\n${c.phone}` : ''}`;
     t.oninput(); e.oninput();
   });
   const txt = document.getElementById('txt'), sms = document.getElementById('sms');
-  txt.oninput = () => sms.href = 'sms:?&body=' + encodeURIComponent(txt.value);
+  const fit = () => { txt.style.overflow = 'hidden'; txt.style.height = 'auto'; txt.style.height = txt.scrollHeight + txt.offsetHeight - txt.clientHeight + 'px'; }; txt.oninput = () => { sms.href = 'sms:?&body=' + encodeURIComponent(txt.value); fit(); }; fit(); addEventListener('resize', fit); document.fonts?.ready.then(fit); // always show the whole message
   const eml = document.getElementById('eml'), subj = document.getElementById('subj'), mt = document.getElementById('mailto');
   eml.oninput = subj.oninput = () => mt.href = 'mailto:?subject=' + encodeURIComponent(subj.value) + '&body=' + encodeURIComponent(eml.value);
   const box = document.getElementById('qr');
