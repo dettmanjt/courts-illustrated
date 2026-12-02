@@ -1,4 +1,5 @@
 ---
+reviewLinks: { google: "https://www.google.com/maps/place/NexCourt/data=!4m3!3m2!1s0x864e7e4804df285d:0x3201d0991a68e1d7!12e1" }
 name: NexCourt
 region: Dallas–Fort Worth, North Texas & Oklahoma
 states: [TX, OK]
