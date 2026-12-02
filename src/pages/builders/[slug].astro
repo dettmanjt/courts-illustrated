@@ -182,7 +182,7 @@ const jsonld = {
 
   <section class="wrap">
     <div class="sh"><h2>Reviews that name {first}</h2></div>
-    {d.reviews.length > 0 ? (
+    {d.reviews.length > 0 ? (<>
       <div class="revs">
         {d.reviews.map((r, i) => (
           <figure class="rev" data-more={i >= SHOW_REVIEWS ? '' : undefined}>
@@ -193,7 +193,7 @@ const jsonld = {
         ))}
       </div>
       {d.reviews.length > SHOW_REVIEWS && <p class="revmore"><button type="button" class="btn" onclick="this.closest('section').classList.add('allrevs');this.parentNode.remove()">See all {d.reviews.length} reviews</button></p>}
-    ) : (
+    </>) : (
       <div class="empty">Customer reviews that mention {first} by name will appear here once they're checked against the original source.</div>
     )}
   </section>
