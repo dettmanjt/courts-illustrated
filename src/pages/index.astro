@@ -15,7 +15,7 @@ const data = {
   }])),
   builders: builders.map((b) => ({
     slug: b.slug, name: b.data.name, company: b.data.company.slug, photo: b.data.photo, initials: initials(b.data.name),
-    courts: b.data.courts, years: b.data.years, certs: b.data.certs, articles: b.data.articles, videos: b.data.videos,
+    courts: b.data.courts, years: b.data.years, certs: b.data.certs, articles: b.data.articles, videos: b.data.videos, reviews: b.data.reviews.length,
     verified: b.data.verified.identity && b.data.verified.employment, score: score(b.data),
   })),
 };
@@ -104,7 +104,7 @@ const jsonld = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Co
           return `<a class="row" href="/builders/${b.slug}"><div class="rank">${i + 1}</div>
             <div class="av" style="background:${COLORS[i % COLORS.length]}">${b.photo ? `<img src="${b.photo}" alt="">` : esc(b.initials)}</div>
             <div class="who"><b>${esc(b.name)}</b><span>${esc(c.name)} · ${esc(c.region)}</span>
-            <div class="tags"><i>${b.courts} courts</i><i>${b.years} yrs</i>${b.certs.map(t => `<i class="cert">${esc(t)}</i>`).join('')}<i>${b.articles} articles · ${b.videos} videos</i>${b.verified ? '' : '<i class="pend">Verification pending</i>'}</div></div>
+            <div class="tags"><i>${b.courts} courts</i><i>${b.years} yrs</i>${b.certs.map(t => `<i class="cert">${esc(t)}</i>`).join('')}<i>${b.articles} articles · ${b.videos} videos</i><i>${b.reviews} reviews</i>${b.verified ? '' : '<i class="pend">Verification pending</i>'}</div></div>
             <div class="score"><div class="num">CI score <b>${b.score.total}</b></div>${bar(b.score.parts)}</div></a>`; }).join('');
       } else {
         const list = cos.map(id => { const bs = CI.builders.filter(b => b.company === id);

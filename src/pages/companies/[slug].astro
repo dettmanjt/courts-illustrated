@@ -18,6 +18,7 @@ const c = co.data;
 const builders = (await getCollection('builders', (b) => b.data.published && b.data.company.slug === co.slug))
   .map((b) => ({ b, s: score(b.data).total }))
   .sort((x, y) => y.s - x.s);
+const reviewCount = builders.reduce((a, x) => a + x.b.data.reviews.length, 0);
 const avg = builders.length ? Math.round(builders.reduce((a, x) => a + x.s, 0) / builders.length) : 0;
 const bslugs = new Set(builders.map((x) => x.b.slug));
 const latest = lastOf([...c.videoIds, ...builders.flatMap((x) => x.b.data.videoIds)].map((id) => (VIDS as any)[id]?.date)
@@ -76,6 +77,7 @@ const facts = [
     <div class="stats">
       <div><b>{builders.length}</b>Builders listed</div>
       <div><b>{avg}</b>Avg. CI score</div>
+      <div><b>{reviewCount}</b>Builder reviews</div>
     </div>
     {latest && <p class="fresh">Last active <b>{new Date(latest + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', year: 'numeric' })}</b></p>}
   </div>

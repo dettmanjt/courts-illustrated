@@ -71,6 +71,7 @@ const jsonld = {
       <div><b>{d.certs.length}</b><span class="lg">Certifications</span><span class="sm">Certs</span></div>
       <div><b>{written.length + d.posts.length}</b>Written content</div>
       <div><b>{d.videoIds.length}</b>Videos produced</div>
+      <div><b>{d.reviews.length}</b>Reviews</div>
     </div>
     {latest && <p class="fresh">Last active <b>{new Date(latest + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', year: 'numeric' })}</b></p>}
   </div>
