@@ -19,6 +19,11 @@ const companies = defineCollection({
     services: z.array(z.string()),
     photos: z.array(z.object({ src: z.string(), title: z.string(), type: z.string() })).default([]),
     socials,
+    // Where customers leave reviews. google = the "Ask for reviews" link from Google Business Profile (g.page/r/…/review) or a Maps link.
+    reviewLinks: z.object({
+      google: z.string().url().optional(), facebook: z.string().url().optional(), houzz: z.string().url().optional(),
+      bbb: z.string().url().optional(), angi: z.string().url().optional(), nextdoor: z.string().url().optional(), yelp: z.string().url().optional(),
+    }).default({}),
     videoIds: z.array(z.string()).default([]),
     articles: z.array(z.object({ title: z.string(), url: z.string().url(), summary: z.string().optional() })).default([]), // from their own blog
     // Facts from the company's own website (each section lists its source pages).

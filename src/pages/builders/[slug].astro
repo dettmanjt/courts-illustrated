@@ -89,7 +89,7 @@ const jsonld = {
           {d.certs.length > 0 && <li><span>Certifications</span>{d.certs.join(' · ')}</li>}
         </ul>
         <Socials links={{ ...d.socials, youtube: d.youtube ?? d.socials.youtube }} />
-        <p class="own">Is this you? <a href={`/update?builder=${b.slug}`}>Request a change</a> · <a href={`/submit?builder=${b.slug}`}>Share a post</a></p>
+        <p class="own">Is this you? <a href={`/update?builder=${b.slug}`}>Request a change</a> · <a href={`/submit?builder=${b.slug}`}>Add content</a> · <a href={`/ask/${b.slug}`}>Get reviews</a></p>
       </div>
     </div>
   </section>

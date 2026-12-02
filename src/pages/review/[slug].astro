@@ -1,0 +1,74 @@
+---
+// Customer-facing review page for one builder. Every customer sees every option (no review gating).
+import { getCollection, getEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+
+export async function getStaticPaths() {
+  const live = new Set((await getCollection('companies', (c) => c.data.published)).map((c) => c.slug));
+  const builders = await getCollection('builders', (b) => b.data.published && live.has(b.data.company.slug));
+  return builders.map((b) => ({ params: { slug: b.slug }, props: { b } }));
+}
+const { b } = Astro.props;
+const d = b.data;
+const c = (await getEntry(d.company))!.data;
+const first = d.name.split(' ')[0];
+const L = c.reviewLinks;
+const google = L.google ?? `https://www.google.com/search?q=${encodeURIComponent(c.name + ' reviews')}`;
+const others = [['facebook', 'Facebook'], ['houzz', 'Houzz'], ['bbb', 'BBB'], ['angi', 'Angi'], ['nextdoor', 'Nextdoor']].filter(([k]) => (L as any)[k]);
+---
+<Base title={`Review ${d.name} | ${c.name}`} description={`Share how your court project with ${d.name} at ${c.name} went.`} noindex>
+  <div class="mast wrap rv-mast">
+    {d.photo && <img class="rv-face" src={d.photo} alt={d.name} width="120" height="120" />}
+    <div class="eyebrow">{c.name}</div>
+    <h1>How did {first} do?</h1>
+    <p class="role">Thanks for building with us. A quick review helps other families and schools find a builder they can trust, and it means a lot to {first}.</p>
+  </div>
+
+  <section class="wrap rv">
+    <div class="rv-step">
+      <h2>1. Leave a Google review</h2>
+      <p>Google is where most people look first. Two or three sentences is perfect.</p>
+      <a class="btn big" href={google} target="_blank" rel="noopener">Review {c.name} on Google ↗</a>
+      <p class="tip"><b>Tip:</b> mention <b>{first}</b> by name and what you built (pickleball court, gym floor…). It helps people searching for the same thing.</p>
+    </div>
+
+    {others.length > 0 && (
+      <div class="rv-step">
+        <h2>2. Already on another site?</h2>
+        <p>Copy your review there too. Every one helps.</p>
+        <div class="rv-row">{others.map(([k, label]) => <a class="btn alt2" href={(L as any)[k]} target="_blank" rel="noopener">{label} ↗</a>)}</div>
+      </div>
+    )}
+
+    <div class="rv-step" id="ci">
+      <h2>{others.length > 0 ? '3' : '2'}. Add it to {first}'s profile</h2>
+      <p>Prefer not to use Google, or want it on {first}'s Courts Illustrated page as well? Leave it here.</p>
+      <form class="ci-form" data-endpoint="/api/review" data-done={`Thank you! Your review is in. We'll check it and add it to ${first}'s profile.`} novalidate style="max-width:640px">
+        <div class="hp" aria-hidden="true"><label>Company website<input name="company_website" tabindex="-1" autocomplete="off"></label></div>
+        <input type="hidden" name="builder" value={b.slug}>
+        <label>Your review *<textarea name="quote" required style="min-height:120px" placeholder={`What did ${first} and the crew do well?`}></textarea></label>
+        <div class="two"><label>Your name *<input name="author" required autocomplete="name"><span class="hint">Shown as first name and last initial.</span></label><label>City<input name="location" placeholder="e.g. Westlake, TX"></label></div>
+        <div class="two"><label>What we built<input name="project" placeholder="e.g. Backyard pickleball court"></label><label>Email *<input name="email" type="email" required autocomplete="email"><span class="hint">To confirm it's you. Never shown.</span></label></div>
+        <label class="chk"><input type="checkbox" name="consent" value="yes" required> I'm a real customer and OK with this review appearing on Courts Illustrated.</label>
+        <button class="btn" type="submit">Send my review</button>
+        <p class="sent" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+    {L.yelp && <p class="tip">You can also find {c.name} <a href={L.yelp} target="_blank" rel="noopener">on Yelp</a>.</p>}
+  </section>
+</Base>
+<style>
+  .rv-mast{text-align:center}
+  .rv-face{width:120px;height:120px;border-radius:50%;object-fit:cover;border:3px solid #fff;margin:0 auto 10px;display:block;background:#fff}
+  .rv{max-width:760px}
+  .rv-step{border:2px solid var(--line);padding:22px;margin-bottom:16px}
+  .rv-step h2{font-family:var(--ui);font-size:22px;margin:0 0 6px}
+  .rv-step p{margin:0 0 12px}
+  .big{font-size:17px;padding:16px 22px;display:inline-block}
+  .tip{font-size:14px;color:var(--mute);margin-top:12px!important}
+  .rv-row{display:flex;gap:10px;flex-wrap:wrap}
+  .alt2{background:transparent;color:inherit;border:2px solid currentColor}
+  .chk{display:flex;gap:10px;align-items:flex-start;font-size:15px}
+  .chk input{width:auto;margin-top:4px}
+</style>
+<script is:inline src="/forms.js"></script>

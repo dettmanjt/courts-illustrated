@@ -1,0 +1,127 @@
+---
+// Builder's review kit: their review link, ready-to-send messages, a QR code and an optional one-time reminder.
+import { getCollection, getEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+
+export async function getStaticPaths() {
+  const live = new Set((await getCollection('companies', (c) => c.data.published)).map((c) => c.slug));
+  const builders = await getCollection('builders', (b) => b.data.published && live.has(b.data.company.slug));
+  return builders.map((b) => ({ params: { slug: b.slug }, props: { b } }));
+}
+const { b } = Astro.props;
+const d = b.data;
+const c = (await getEntry(d.company))!.data;
+const first = d.name.split(' ')[0];
+const link = `https://courtsillustrated.com/review/${b.slug}`;
+const text = `Hi [Name], it's ${first} with ${c.name}. Thanks again for trusting us with your court! If you have 2 minutes, a quick review would mean a lot to our team: ${link}`;
+const emailSubj = `How did we do on your court?`;
+const emailBody = `Hi [Name],
+
+Thanks again for choosing ${c.name}. It was a pleasure building your court, and I hope you're already getting plenty of use out of it.
+
+Most people find us through reviews, so if you have two minutes, I'd be grateful if you'd share how it went. It's one tap from here:
+
+${link}
+
+If anything isn't right with the court, reply to this email and I'll take care of it.
+
+Thanks,
+${first}
+${c.name}${c.phone ? `\n${c.phone}` : ''}`;
+---
+<Base title={`Review kit for ${d.name} | Courts Illustrated`} description={`${d.name}'s tools for asking customers for reviews.`} noindex>
+  <div class="mast wrap">
+    <div class="eyebrow">Review kit · {d.name}</div>
+    <h1>Get more reviews</h1>
+    <p class="role">Ask every customer, the day the court is finished, when they're happiest. Send them your link. It shows Google first, then your other review sites.</p>
+  </div>
+
+  <section class="wrap kit">
+    <div class="box">
+      <h2>Your review link</h2>
+      <div class="copyrow"><input readonly value={link} id="lnk"><button type="button" class="btn" data-copy="lnk">Copy</button></div>
+      <p class="hint"><a href={`/review/${b.slug}`} target="_blank">Preview what customers see ↗</a></p>
+    </div>
+
+    <div class="box">
+      <h2>Text it</h2>
+      <p class="hint">Change [Name], then send from your phone. Texts get the most reviews.</p>
+      <textarea id="txt" rows="4">{text}</textarea>
+      <div class="acts"><button type="button" class="btn" data-copy="txt">Copy text</button><a class="btn alt2" id="sms" href={`sms:?&body=${encodeURIComponent(text)}`}>Open in Messages</a></div>
+    </div>
+
+    <div class="box">
+      <h2>Email it</h2>
+      <input id="subj" value={emailSubj}>
+      <textarea id="eml" rows="12">{emailBody}</textarea>
+      <div class="acts"><button type="button" class="btn" data-copy="eml">Copy email</button><a class="btn alt2" id="mailto" href={`mailto:?subject=${encodeURIComponent(emailSubj)}&body=${encodeURIComponent(emailBody)}`}>Open in email</a></div>
+    </div>
+
+    <div class="box">
+      <h2>QR code</h2>
+      <p class="hint">Show it at the final walkthrough or print it on a leave-behind card.</p>
+      <div id="qr" class="qr" data-link={link}></div>
+      <div class="acts"><a class="btn alt2" id="qrdl" download={`review-${b.slug}.svg`}>Download QR</a></div>
+    </div>
+
+    <div class="box">
+      <h2>Send a reminder for me</h2>
+      <p class="hint">Asked a customer already? We'll send them <b>one</b> friendly reminder email in 3 days, from Courts Illustrated, with your link. Only for customers who agreed to hear from you.</p>
+      <form class="ci-form" data-endpoint="/api/review-ask" data-done="Done. We'll send one reminder in 3 days." novalidate>
+        <div class="hp" aria-hidden="true"><label>Company website<input name="company_website" tabindex="-1" autocomplete="off"></label></div>
+        <input type="hidden" name="builder" value={b.slug}>
+        <div class="two"><label>Customer's first name *<input name="customer_name" required></label><label>Customer's email *<input name="customer_email" type="email" required></label></div>
+        <label>Your email *<input name="email" type="email" required autocomplete="email"><span class="hint">Must be the email on file for your profile.</span></label>
+        <label class="chk"><input type="checkbox" name="consent" value="yes" required> This customer finished a project with us and agreed to a follow-up email.</label>
+        <button class="btn" type="submit">Schedule reminder</button>
+        <p class="sent" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+
+    <div class="box rules">
+      <h2>Keep reviews safe</h2>
+      <ul>
+        <li><b>Ask everyone.</b> Don't only ask the happy ones. Google can remove reviews for that.</li>
+        <li><b>No rewards.</b> No discounts, gifts or entries for reviews.</li>
+        <li><b>Never ask on Yelp.</b> Yelp hides reviews it thinks were requested. Your link only shows Yelp as "find us".</li>
+        <li><b>Reply to every review</b>, good or bad, within a few days.</li>
+      </ul>
+    </div>
+  </section>
+</Base>
+<style>
+  .kit{max-width:820px}
+  .box{border:2px solid var(--line);padding:22px;margin-bottom:16px}
+  .box h2{font-family:var(--ui);font-size:22px;margin:0 0 8px}
+  .box textarea,.box input{width:100%;font:inherit;padding:10px;border:2px solid var(--line);background:#fff;color:#111;margin-bottom:10px}
+  .copyrow{display:flex;gap:10px}.copyrow input{margin:0}
+  .acts{display:flex;gap:10px;flex-wrap:wrap}
+  .alt2{background:transparent;color:inherit;border:2px solid currentColor}
+  .qr{width:220px;height:220px;background:#fff;padding:10px;margin-bottom:12px}
+  .qr svg{width:100%;height:100%;display:block}
+  .chk{display:flex;gap:10px;align-items:flex-start}.chk input{width:auto;margin-top:4px}
+  .rules ul{margin:0;padding-left:20px}.rules li{margin-bottom:6px}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js" is:inline></script>
+<script is:inline>
+(() => {
+  document.querySelectorAll('[data-copy]').forEach((btn) => btn.onclick = async () => {
+    const el = document.getElementById(btn.dataset.copy);
+    const val = btn.dataset.copy === 'eml' ? document.getElementById('subj').value + '\n\n' + el.value : el.value;
+    try { await navigator.clipboard.writeText(val); } catch { el.select(); document.execCommand('copy'); }
+    const t = btn.textContent; btn.textContent = 'Copied'; setTimeout(() => btn.textContent = t, 1500);
+  });
+  const txt = document.getElementById('txt'), sms = document.getElementById('sms');
+  txt.oninput = () => sms.href = 'sms:?&body=' + encodeURIComponent(txt.value);
+  const eml = document.getElementById('eml'), subj = document.getElementById('subj'), mt = document.getElementById('mailto');
+  eml.oninput = subj.oninput = () => mt.href = 'mailto:?subject=' + encodeURIComponent(subj.value) + '&body=' + encodeURIComponent(eml.value);
+  const box = document.getElementById('qr');
+  if (window.qrcode) {
+    const q = qrcode(0, 'M'); q.addData(box.dataset.link); q.make();
+    const svg = q.createSvgTag({ cellSize: 8, margin: 2, scalable: true });
+    box.innerHTML = svg;
+    document.getElementById('qrdl').href = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  }
+})();
+</script>
+<script is:inline src="/forms.js"></script>

@@ -22,6 +22,10 @@ photos:
   - { src: /projects/austin-courts-floors/3476084313.jpg, title: "Lakeside basketball court", type: Basketball }
   - { src: /projects/austin-courts-floors/3573396365.jpg, title: "Green tennis and pickleball court", type: Tennis }
   - { src: /projects/austin-courts-floors/3671654350.jpg, title: "Blue full basketball court", type: Basketball }
+# Swap google for the official "Ask for reviews" link from Google Business Profile when we have it.
+reviewLinks:
+  google: "https://www.google.com/maps/place/Austin+Courts+%26+Floors/data=!4m3!3m2!1s0x865b35dcde176ce7:0x27929c7ee56f7c64!12e1"
+  facebook: "https://www.facebook.com/profile.php?id=61587157874550&sk=reviews"
 socials:
   website: "https://austincourts.com"
   instagram: "https://www.instagram.com/austincourtsandfloors/"

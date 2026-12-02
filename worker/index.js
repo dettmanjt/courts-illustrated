@@ -23,6 +23,14 @@ const SCHEMA = [
     approval TEXT, photos INTEGER DEFAULT 0, status TEXT NOT NULL DEFAULT 'new', notes TEXT DEFAULT '')`,
   `CREATE TABLE IF NOT EXISTS content_photos (
     id INTEGER PRIMARY KEY AUTOINCREMENT, submission_id INTEGER NOT NULL, mime TEXT, data TEXT NOT NULL)`,
+  `CREATE TABLE IF NOT EXISTS ci_reviews (
+    id INTEGER PRIMARY KEY AUTOINCREMENT, created_at TEXT NOT NULL DEFAULT (datetime('now')),
+    builder TEXT, name TEXT, email TEXT, location TEXT, project TEXT, quote TEXT,
+    status TEXT NOT NULL DEFAULT 'new', notes TEXT DEFAULT '')`,
+  `CREATE TABLE IF NOT EXISTS review_asks (
+    id INTEGER PRIMARY KEY AUTOINCREMENT, created_at TEXT NOT NULL DEFAULT (datetime('now')),
+    builder TEXT, builder_email TEXT, customer_name TEXT, customer_email TEXT,
+    send_after TEXT NOT NULL, sent_at TEXT)`,
   `CREATE TABLE IF NOT EXISTS join_photos (
     id INTEGER PRIMARY KEY AUTOINCREMENT, submission_id INTEGER NOT NULL, role TEXT, mime TEXT, data TEXT NOT NULL)`,
 ];
@@ -169,6 +177,53 @@ async function handleSubmit(request, env) {
   return json({ ok: true });
 }
 
+// ---------- reviews ----------
+async function handleReview(request, env) {
+  const b = await readBody(request);
+  if (b.company_website) return json({ ok: true });
+  const r = { builder: clean(b.builder, 80).replace(/[^a-z0-9-]/g, ''), author: clean(b.author, 120), email: clean(b.email, 200),
+    location: clean(b.location, 120), project: clean(b.project, 160), quote: clean(b.quote, 4000) };
+  if (!r.quote || !r.author || !isEmail(r.email)) return json({ ok: false, error: 'Please add your review, your name and your email.' }, 400);
+  if (b.consent !== 'yes') return json({ ok: false, error: 'Please tick the box to confirm.' }, 400);
+  await env.DB.prepare('INSERT INTO ci_reviews (builder,name,email,location,project,quote) VALUES (?,?,?,?,?,?)')
+    .bind(r.builder, r.author, r.email, r.location, r.project, r.quote).run();
+  await sendEmail(env, [env.ADMIN_EMAIL || ADMIN_EMAIL], `New review for ${r.builder}`,
+    `${lines({ Builder: r.builder, Name: r.author, Email: r.email, City: r.location, Project: r.project })}\n\n${r.quote}\n\nCheck it in Admin > Reviews before adding it to the profile.`, r.email);
+  return json({ ok: true });
+}
+
+const REMIND_DAYS = 3;
+async function handleReviewAsk(request, env) {
+  const b = await readBody(request);
+  if (b.company_website) return json({ ok: true });
+  const a = { builder: clean(b.builder, 80).replace(/[^a-z0-9-]/g, ''), email: clean(b.email, 200),
+    name: clean(b.customer_name, 80), to: clean(b.customer_email, 200) };
+  if (!a.name || !isEmail(a.to) || !isEmail(a.email)) return json({ ok: false, error: "Please add the customer's name and email, and your email." }, 400);
+  if (b.consent !== 'yes') return json({ ok: false, error: 'Please tick the box to confirm the customer agreed.' }, 400);
+  if ((await matchProfile(env, a.email, a.builder)) !== a.builder)
+    return json({ ok: false, error: "That isn't the email we have on file for this profile. Use Request a change to add it." }, 403);
+  const dup = await env.DB.prepare("SELECT id FROM review_asks WHERE lower(customer_email)=lower(?) AND created_at > datetime('now','-90 days')").bind(a.to).first();
+  if (dup) return json({ ok: false, error: 'This customer already has a reminder scheduled or sent in the last 90 days.' }, 409);
+  const today = await env.DB.prepare("SELECT COUNT(*) n FROM review_asks WHERE builder=? AND created_at > datetime('now','-1 day')").bind(a.builder).first();
+  if (today && today.n >= 25) return json({ ok: false, error: 'Daily limit reached. Try again tomorrow.' }, 429);
+  await env.DB.prepare(`INSERT INTO review_asks (builder,builder_email,customer_name,customer_email,send_after) VALUES (?,?,?,?,datetime('now','+${REMIND_DAYS} days'))`)
+    .bind(a.builder, a.email, a.name, a.to).run();
+  return json({ ok: true });
+}
+
+// Runs on the cron schedule: sends each due reminder once.
+async function sendDueReminders(env) {
+  await ensureSchema(env.DB);
+  const { results } = await env.DB.prepare("SELECT * FROM review_asks WHERE sent_at IS NULL AND send_after <= datetime('now') LIMIT 50").all();
+  for (const r of results) {
+    const first = r.builder.split('-')[0].replace(/^./, (ch) => ch.toUpperCase());
+    const link = `https://courtsillustrated.com/review/${r.builder}`;
+    const ok = await sendEmail(env, [r.customer_email], `A quick favor for ${first}?`,
+      `Hi ${r.customer_name},\n\n${first} asked us to follow up once after your court project. If you have two minutes, a short review helps other families and schools find a builder they can trust:\n\n${link}\n\nIf you've already left one, thank you, and please ignore this. We won't email you about it again.\n\nCourts Illustrated`, r.builder_email);
+    if (ok) await env.DB.prepare("UPDATE review_asks SET sent_at = datetime('now') WHERE id = ?").bind(r.id).run();
+  }
+}
+
 // ---------- Cloudflare Access check for /admin ----------
 let jwks = null;
 const b64u = (s) => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/').padEnd(Math.ceil(s.length / 4) * 4, '=')), (c) => c.charCodeAt(0));
@@ -192,7 +247,7 @@ async function accessEmail(request, env) {
 }
 
 // ---------- admin API ----------
-const TABLES = { contacts: 'contacts', builders: 'builder_submissions', changes: 'change_requests', content: 'content_submissions' };
+const TABLES = { contacts: 'contacts', builders: 'builder_submissions', changes: 'change_requests', content: 'content_submissions', reviews: 'ci_reviews' };
 const STATUSES = ['new', 'contacted', 'in review', 'needs revision', 'awaiting approval', 'approved', 'verified', 'published', 'closed', 'spam'];
 
 function csv(rows) {
@@ -273,6 +328,8 @@ export default {
       if (p === '/api/join' && request.method === 'POST') return await handleJoin(request, env);
       if (p === '/api/update' && request.method === 'POST') return await handleUpdate(request, env);
       if (p === '/api/submit' && request.method === 'POST') return await handleSubmit(request, env);
+      if (p === '/api/review' && request.method === 'POST') return await handleReview(request, env);
+      if (p === '/api/review-ask' && request.method === 'POST') return await handleReviewAsk(request, env);
       if (p === '/admin' || p.startsWith('/admin/') || p.startsWith('/api/admin/')) {
         const who = await accessEmail(request, env);
         if (!who) return new Response('Not authorized.', { status: 401 });
@@ -284,6 +341,9 @@ export default {
       return json({ ok: false, error: 'Something went wrong. Please try again.' }, 500);
     }
     return env.ASSETS.fetch(request);
+  },
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(sendDueReminders(env));
   },
 };
 
@@ -313,7 +373,7 @@ table{border-collapse:collapse;width:100%;max-width:640px}td,th{text-align:left;
 .thumbs{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0;align-items:center}.thumbs img{width:140px;height:105px;object-fit:cover;border:1px solid var(--line)}
 </style></head><body>
 <header><b>Courts Illustrated CRM</b><span>Signed in as {{EMAIL}}</span></header>
-<nav><button data-t="contacts" aria-pressed="true">Contacts</button><button data-t="builders" aria-pressed="false">Builder submissions</button><button data-t="changes" aria-pressed="false">Change requests</button><button data-t="content" aria-pressed="false">Content</button><button data-t="emails" aria-pressed="false">Builder emails</button></nav>
+<nav><button data-t="contacts" aria-pressed="true">Contacts</button><button data-t="builders" aria-pressed="false">Builder submissions</button><button data-t="changes" aria-pressed="false">Change requests</button><button data-t="content" aria-pressed="false">Content</button><button data-t="reviews" aria-pressed="false">Reviews</button><button data-t="emails" aria-pressed="false">Builder emails</button></nav>
 <main id="main"></main>
 <script>
 const STATUSES=${JSON.stringify(STATUSES)};
@@ -357,7 +417,7 @@ function card(r){
     r._long=['bio','videos','articles','reviews','notes'].filter(k=>d[k]).map(k=>'<i class="meta">'+k+'</i><div class="msg">'+esc(d[k])+'</div>').join('');
     r._long+='<div class="thumbs" data-sub="'+r.id+'"></div>';
   }else{
-    const LONG=['message','details','body'],SKIP=['id','created_at','name','status','notes','photos','_long','company'];
+    const LONG=['message','details','body','quote'],SKIP=['id','created_at','name','status','notes','photos','_long','company'];
     fields={};for(const[k,v]of Object.entries(r))if(v&&!LONG.includes(k)&&!SKIP.includes(k))fields[k==='matched'?'Email match':k==='approval'?(v==='trust'?'Approval':'Approval'):k.replace(/_/g,' ')]=k==='approval'?(v==='trust'?'OK to post without final approval':'Send back for final approval'):v;
     r._long=LONG.filter(k=>r[k]&&k!=='message').map(k=>'<div class="msg">'+esc(r[k])+'</div>').join('');
     if(r.photos)r._long+='<div class="thumbs" data-sub="'+r.id+'"></div>';
