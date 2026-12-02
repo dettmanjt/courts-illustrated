@@ -1,4 +1,5 @@
 ---
+reviewLinks: { google: "https://www.google.com/maps/place/Legendary+Sports+Construction/data=!4m3!3m2!1s0x80c8cf4706934e2b:0xccd131bb43b3f409!12e1" }
 name: Legendary Sports Construction
 region: Las Vegas, Southern Nevada & Arizona
 states: [NV, AZ]
