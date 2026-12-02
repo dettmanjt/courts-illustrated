@@ -1,5 +1,5 @@
 // Courts Illustrated score, out of 100.
-export const WEIGHTS = { courts: 40, years: 25, certs: 10, content: 15, reviews: 10 } as const;
+export const WEIGHTS = { courts: 40, years: 20, certs: 10, content: 20, reviews: 10 } as const;
 
 type Stats = { courts: number; years: number; certs: string[]; articles: number; videos: number; reviews?: unknown[] };
 

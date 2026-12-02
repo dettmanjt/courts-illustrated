@@ -39,7 +39,7 @@
 .how b{display:block;font-family:var(--display);font-weight:400;font-size:44px;line-height:1}
 .how h3{font-family:var(--ui);font-size:16px;margin:8px 0 6px}
 .how p{margin:0;font-size:14px;color:#cfcfcf}
-.how div:nth-child(1) b{color:var(--teal)}.how div:nth-child(2) b{color:var(--sun)}.how div:nth-child(3) b{color:var(--pink)}.how div:nth-child(4) b{color:var(--violet)}
+.how div:nth-child(1) b{color:var(--teal)}.how div:nth-child(2) b{color:var(--sun)}.how div:nth-child(3) b{color:var(--pink)}.how div:nth-child(4) b{color:var(--violet)}.how div:nth-child(5) b{color:#6cb4ff}
 @media (max-width:820px){
   .row{grid-template-columns:40px 56px 1fr;gap:12px}
   .row .score{grid-column:1/-1}
