@@ -76,8 +76,8 @@ const facts = [
     <div class="stats">
       <div><b>{builders.length}</b>Builders listed</div>
       <div><b>{avg}</b>Avg. CI score</div>
-      {latest && <div><b>{new Date(latest + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', year: 'numeric' })}</b>Latest content</div>}
     </div>
+    {latest && <p class="fresh">Last active <b>{new Date(latest + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', year: 'numeric' })}</b></p>}
   </div>
 
   <section class="wrap">

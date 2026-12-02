@@ -70,8 +70,8 @@ const jsonld = {
       <div><b>{d.certs.length}</b>Certifications</div>
       <div><b>{written.length + d.posts.length}</b>Written content</div>
       <div><b>{d.videoIds.length}</b>Videos produced</div>
-      {latest && <div><b>{new Date(latest + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', year: 'numeric' })}</b>Latest content</div>}
     </div>
+    {latest && <p class="fresh">Last active <b>{new Date(latest + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', year: 'numeric' })}</b></p>}
   </div>
 
   <section class="about wrap">
