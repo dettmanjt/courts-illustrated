@@ -8,7 +8,7 @@ export const GET: APIRoute = async ({ site }) => {
   const builders = await getCollection('builders', (b) => b.data.published && live.has(b.data.company.slug));
   const arts = await getCollection('articles', (a) => a.data.published);
   const urls = [
-    { loc: '/', pri: '1.0' }, { loc: '/best', pri: '0.9' }, { loc: '/join', pri: '0.5' }, { loc: '/why', pri: '0.5' },
+    { loc: '/', pri: '1.0' }, { loc: '/best', pri: '0.9' }, { loc: '/projects', pri: '0.8' }, { loc: '/join', pri: '0.5' }, { loc: '/why', pri: '0.5' },
     ...companies.map((c) => ({ loc: `/companies/${c.slug}`, pri: '0.8', mod: c.data.checkedOn })),
     ...builders.map((b) => ({ loc: `/builders/${b.slug}`, pri: '0.7' })),
     ...arts.map((a) => ({ loc: `/articles/${a.slug}`, pri: '0.8', mod: a.data.date })),

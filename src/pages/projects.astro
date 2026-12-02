@@ -1,0 +1,68 @@
+---
+// Project gallery: every court photo from every published builder and company, in one place.
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+
+const companies = await getCollection('companies', (c) => c.data.published);
+const live = new Map(companies.map((c) => [c.slug, c.data]));
+const builders = (await getCollection('builders', (b) => b.data.published && live.has(b.data.company.slug)));
+
+type Shot = { src: string; title: string; type: string; who: string; whoHref: string; co: string; coHref: string; region: string };
+const seen = new Set<string>();
+const shots: Shot[] = [];
+for (const b of builders) {
+  const c = live.get(b.data.company.slug)!;
+  for (const p of b.data.photos) {
+    if (seen.has(p.src)) continue; seen.add(p.src);
+    shots.push({ ...p, who: b.data.name, whoHref: `/builders/${b.slug}`, co: c.name, coHref: `/companies/${b.data.company.slug}`, region: c.region });
+  }
+}
+for (const c of companies) {
+  for (const p of c.data.photos) {
+    if (seen.has(p.src)) continue; seen.add(p.src);
+    shots.push({ ...p, who: '', whoHref: '', co: c.data.name, coHref: `/companies/${c.slug}`, region: c.data.region });
+  }
+}
+const types = [...new Set(shots.map((s) => s.type))].sort();
+---
+<Base title="Court project gallery | Courts Illustrated" description="Photos of real courts built by verified Courts Illustrated builders: pickleball, tennis, basketball, volleyball, multi-sport and more. See who built each one.">
+  <div class="mast wrap">
+    <div class="eyebrow">Project gallery</div>
+    <h1>Courts our builders built</h1>
+    <p class="role">Every finished court on Courts Illustrated in one place, with the builder who built it. Tap a photo to see it large.</p>
+  </div>
+  <section class="wrap">
+    <div class="filters" role="group" aria-label="Court type">
+      <button type="button" data-v="" aria-pressed="true">All courts</button>
+      {types.map((t) => <button type="button" data-v={t} aria-pressed="false">{t}</button>)}
+    </div>
+    <p class="status" id="count" aria-live="polite">{shots.length} projects</p>
+    <div class="gallery" id="pg">
+      {shots.map((s) => (
+        <figure class="shot" data-type={s.type}>
+          <img src={s.src} alt={`${s.title}${s.who ? ` by ${s.who}` : ''}, ${s.co}`} loading="lazy" style="width:100%;height:100%;object-fit:cover" />
+          <figcaption><b>{s.title}</b>{s.type} · {s.who ? <a href={s.whoHref}>{s.who}</a> : <a href={s.coHref}>{s.co}</a>}</figcaption>
+        </figure>
+      ))}
+    </div>
+    <p class="more-cta">Built a court you're proud of? <a href="/submit">Add it to your profile →</a></p>
+  </section>
+</Base>
+<style>
+  .filters{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px}
+  .filters button{font-family:var(--ui);font-weight:700;font-size:13px;letter-spacing:.05em;text-transform:uppercase;padding:8px 14px;border:2px solid var(--line);background:transparent;color:inherit;cursor:pointer}
+  .filters button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .status{font-size:13px;color:var(--mute);margin:0 0 12px}
+  .shot[hidden]{display:none}
+  .more-cta{margin-top:22px}
+</style>
+<script is:inline>
+(() => {
+  const btns = document.querySelectorAll('.filters button'), shots = document.querySelectorAll('#pg .shot'), count = document.getElementById('count');
+  btns.forEach((b) => b.onclick = () => {
+    btns.forEach((x) => x.setAttribute('aria-pressed', x === b));
+    let n = 0; shots.forEach((s) => { const on = !b.dataset.v || s.dataset.type === b.dataset.v; s.hidden = !on; n += on; });
+    count.textContent = n + (n === 1 ? ' project' : ' projects');
+  });
+})();
+</script>

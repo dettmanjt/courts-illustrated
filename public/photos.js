@@ -32,7 +32,7 @@
     var img = e.target.closest && e.target.closest('.gallery .shot img');
     if (!img) return;
     if (!dlg) build();
-    list = [].slice.call(img.closest('.gallery').querySelectorAll('.shot img'));
+    list = [].slice.call(img.closest('.gallery').querySelectorAll('.shot img')).filter(function (i) { return !i.closest('[hidden]'); });
     at = list.indexOf(img);
     dlg.classList.toggle('one', list.length < 2);
     show();
