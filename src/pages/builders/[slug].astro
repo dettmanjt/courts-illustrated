@@ -1,4 +1,5 @@
 ---
+const SHOW_REVIEWS = 8;
 import { getCollection, getEntry } from 'astro:content';
 import VIDS from '../../data/videos.json';
 const mdy = (s: string) => new Date(s + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
@@ -183,14 +184,15 @@ const jsonld = {
     <div class="sh"><h2>Reviews that name {first}</h2></div>
     {d.reviews.length > 0 ? (
       <div class="revs">
-        {d.reviews.map((r) => (
-          <figure class="rev">
+        {d.reviews.map((r, i) => (
+          <figure class="rev" data-more={i >= SHOW_REVIEWS ? '' : undefined}>
             <blockquote>“{r.quote}”</blockquote>
             <figcaption><b>{r.author}</b>{r.location && ` · ${r.location}`}{r.project && <span>{r.project}</span>}
               <span>{r.url ? <a href={r.url} target="_blank" rel="noopener">{r.source} review ↗</a> : `${r.source} review`}{r.date && ` · ${r.date}`}</span></figcaption>
           </figure>
         ))}
       </div>
+      {d.reviews.length > SHOW_REVIEWS && <p class="revmore"><button type="button" class="btn" onclick="this.closest('section').classList.add('allrevs');this.parentNode.remove()">See all {d.reviews.length} reviews</button></p>}
     ) : (
       <div class="empty">Customer reviews that mention {first} by name will appear here once they're checked against the original source.</div>
     )}
@@ -200,6 +202,7 @@ const jsonld = {
 <style>
   .own{font-size:13px;color:var(--mute);margin-top:14px}
   .own a{color:inherit}
+  .rev[data-more]{display:none} .allrevs .rev[data-more]{display:flex} .revmore{margin-top:16px}
   .revs{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
   .rev{margin:0;border:2px solid var(--line);padding:22px;display:flex;flex-direction:column;gap:14px}
   .rev blockquote{margin:0;font-size:17px;line-height:1.55}
