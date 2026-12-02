@@ -1,7 +1,7 @@
 ---
 name: JT Dettman
 company: austin-courts-floors
-role: Director of Sales and Marketing
+role: Court Builder
 photo: /jt-dettman.jpg
 youtube: https://www.youtube.com/@JTtheCourtBuilder
 socials:
