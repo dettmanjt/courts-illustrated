@@ -1,4 +1,5 @@
 ---
+reviewLinks: { google: "https://www.google.com/maps/place/CBA+Sports/data=!4m3!3m2!1s0x88f5a113059b755f:0x298681f9961d5eab!12e1" }
 name: CBA Sports
 region: Atlanta & the Southeast
 states: [GA]
