@@ -26,6 +26,11 @@ document.querySelectorAll('form.ci-form:not([data-ready])').forEach((form) => {
       const det = form.querySelector('[name=details]');
       if (det && !det.value) det.placeholder = 'Paste your profile links, one per line (Instagram, Facebook, TikTok, YouTube, LinkedIn).';
     }
+    // Prefill named fields from the URL (?name=…&email=…) when the form asks for it.
+    if (form.hasAttribute('data-prefill-query')) {
+      const q = new URLSearchParams(location.search);
+      for (const [k, v] of q) { const f = form.querySelector(`[name="${CSS.escape(k)}"]`); if (f && !f.value && f.type !== 'hidden') f.value = v; }
+    }
     const page = form.querySelector('[name=page]');
     if (page) page.value = location.pathname;
     form.addEventListener('submit', async (e) => {
@@ -48,6 +53,13 @@ document.querySelectorAll('form.ci-form:not([data-ready])').forEach((form) => {
         const res = await fetch(form.dataset.endpoint, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) });
         const body = await res.json().catch(() => ({}));
         if (!res.ok || !body.ok) throw new Error(body.error || 'Something went wrong. Please try again.');
+        // Multi-step forms: go to the next step, carrying the listed fields along.
+        if (form.dataset.next) {
+          const q = new URLSearchParams({ welcome: '1' });
+          for (const k of (form.dataset.carry || '').split(',')) if (data[k]) q.set(k, data[k]);
+          location.href = `${form.dataset.next}?${q}`;
+          return;
+        }
         form.reset();
         out.textContent = form.dataset.done || 'Thanks. Your request is in, and someone will reach out soon.';
       } catch (err) {
