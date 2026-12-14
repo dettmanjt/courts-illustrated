@@ -103,13 +103,13 @@ async function handleContact(request, env) {
 
 const JOIN_FIELDS = ['name', 'title', 'company', 'company_url', 'email', 'phone', 'gallery', 'bio', 'courts', 'years',
   'certs', 'court_types', 'service_area', 'website', 'instagram', 'facebook', 'youtube', 'tiktok', 'linkedin', 'x',
-  'videos', 'articles', 'reviews', 'license', 'notes', 'review_google', 'review_facebook', 'review_houzz', 'review_bbb', 'review_angi', 'review_nextdoor', 'review_yelp'];
+  'videos', 'articles', 'reviews', 'license', 'notes', 'review_google', 'review_facebook', 'review_houzz', 'review_bbb', 'review_angi', 'review_nextdoor', 'review_yelp', 'special_experience', 'special_details'];
 
 async function handleJoin(request, env) {
   const b = await readBody(request);
   if (b.company_website) return json({ ok: true }); // honeypot
   const d = {};
-  for (const k of JOIN_FIELDS) d[k] = clean(b[k], k === 'bio' || k === 'reviews' ? 6000 : 1000);
+  for (const k of JOIN_FIELDS) d[k] = clean(b[k], k === 'bio' || k === 'reviews' || k === 'special_details' ? 6000 : 1000);
   if (!d.name || !d.company || !isEmail(d.email)) return json({ ok: false, error: 'Name, company and a valid email are required.' }, 400);
   if (!b.consent) return json({ ok: false, error: 'Please confirm the consent box.' }, 400);
   const headshot = validPhotos(b.headshot, 1), projects = validPhotos(b.project_photos, 6);
