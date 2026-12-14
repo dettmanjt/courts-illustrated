@@ -44,7 +44,7 @@ const jsonld = {
     url: new URL(`/builders/${b.slug}`, Astro.site).href,
     description: b.body?.trim().split('\n')[0] || undefined,
     worksFor: { '@type': 'HomeAndConstructionBusiness', '@id': new URL(`/companies/${company.slug}#business`, Astro.site).href, name: c.name, url: c.website },
-    knowsAbout: c.services,
+    knowsAbout: [...(c.services ?? []), ...d.special],
     hasOccupation: { '@type': 'Occupation', name: 'Court builder', occupationLocation: { '@type': 'Place', name: c.region } },
     sameAs: [d.youtube, ...Object.values(d.socials ?? {})].filter((v, i, a) => v && a.indexOf(v) === i),
   },
@@ -94,6 +94,14 @@ const jsonld = {
       </div>
     </div>
   </section>
+
+  {d.special.length > 0 && (
+    <section class="wrap">
+      <div class="sh"><h2>Special experience</h2></div>
+      <ul class="tags">{d.special.map((t) => <li>{t}</li>)}</ul>
+      {d.specialNotes && <p class="specnote">{d.specialNotes}</p>}
+    </section>
+  )}
 
   <section class="wrap">
     <div class="sh"><h2>Works at</h2></div>
@@ -201,6 +209,9 @@ const jsonld = {
 </Base>
 
 <style>
+  .tags{list-style:none;padding:0;margin:16px 0 0;display:flex;flex-wrap:wrap;gap:10px}
+  .tags li{border:2px solid var(--teal);padding:8px 14px;font-family:var(--ui);font-size:14px}
+  .specnote{max-width:62ch;margin-top:14px}
   .own{font-size:13px;color:var(--mute);margin-top:14px}
   .own a{color:inherit}
   .rev[data-more]{display:none} .allrevs .rev[data-more]{display:flex} .revmore{margin-top:16px}

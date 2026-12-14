@@ -73,6 +73,9 @@ const builders = defineCollection({
     courts: z.number().int().nonnegative(),
     years: z.number().int().nonnegative(),
     certs: z.array(z.string()).default([]),
+    // Special experience, e.g. "Prevailing wage / Davis-Bacon", "OSHA 30", "Government & municipal projects".
+    special: z.array(z.string()).default([]),
+    specialNotes: z.string().optional(), // one or two sentences of detail
     articles: z.number().int().nonnegative().default(0),
     videos: z.number().int().nonnegative().default(0),
     verified: z.object({
