@@ -8,6 +8,12 @@ import Base from '../../layouts/Base.astro';
     <p class="role">Already signed up? Add the rest here to go live faster. Use the same email you signed up with. Every builder on Courts Illustrated is checked before going live: real person, real company, real work. <a href="/why">Why builders get listed →</a></p>
   </div>
 
+  <div class="wrap welcome" id="welcome" hidden>
+    <b>You're in. Step 2 of 2: complete your profile.</b>
+    <p>Your quick signup was received. Add your headshot, bio, project photos and review links below so we can publish your profile sooner. Everything is optional and we've filled in what you already gave us. <a href="/">Skip for now. We'll follow up →</a></p>
+  </div>
+  <script is:inline>if (new URLSearchParams(location.search).get('welcome')) document.getElementById('welcome').hidden = false;</script>
+
   <section class="wrap">
     <div class="sh"><h2>How it works</h2></div>
     <div class="how">
@@ -20,7 +26,7 @@ import Base from '../../layouts/Base.astro';
 
   <section class="wrap">
     <div class="sh"><h2>Your profile</h2></div>
-    <form class="ci-form" data-endpoint="/api/join" data-done="Thanks. Your profile is in for review. We'll email you once it's verified, or if we need anything." novalidate style="max-width:760px">
+    <form class="ci-form" data-prefill-query data-endpoint="/api/join" data-done="Thanks. Your full profile is in for review. We'll email you once it's verified, or if we need anything." novalidate style="max-width:760px">
       <div class="hp" aria-hidden="true"><label>Company website<input name="company_website" tabindex="-1" autocomplete="off"></label></div>
 
       <fieldset><legend>About you</legend>
@@ -78,3 +84,8 @@ import Base from '../../layouts/Base.astro';
   </section>
 </Base>
 <script is:inline src="/forms.js"></script>
+<style>
+  .welcome{border:3px solid var(--teal);padding:18px 22px;margin-top:22px;max-width:760px}
+  .welcome b{font-family:var(--ui);font-size:20px}
+  .welcome p{margin:6px 0 0}
+</style>

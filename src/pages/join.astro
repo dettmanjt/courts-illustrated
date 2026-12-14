@@ -9,7 +9,7 @@ import Base from '../layouts/Base.astro';
   </div>
 
   <section class="wrap">
-    <form class="ci-form" data-endpoint="/api/join" data-done="You're in. We'll reach out shortly to verify you and help finish your profile. Want to go live faster? Add your headshot and project photos at courtsillustrated.com/join/full" novalidate style="max-width:620px">
+    <form class="ci-form" data-endpoint="/api/join" data-next="/join/full" data-carry="name,email,phone,company,service_area,courts,years" data-done="You're in. We'll reach out shortly to verify you and help finish your profile." novalidate style="max-width:620px">
       <div class="hp" aria-hidden="true"><label>Company website<input name="company_website" tabindex="-1" autocomplete="off"></label></div>
       <input type="hidden" name="notes" value="Quick signup (short form)">
 
