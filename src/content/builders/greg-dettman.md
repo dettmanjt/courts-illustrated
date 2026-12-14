@@ -2,9 +2,10 @@
 name: Greg Dettman
 company: southwest-courts-floors
 role: Owner
+photo: /greg-dettman.jpg
 socials:
   linkedin: "https://www.linkedin.com/in/greg-dettman-9163a226/"
-# Source: JT (Dec 2026) and Greg's Get listed submission. Add his headshot (photo:) and project photos (photos:) when we have the files.
+# Source: JT (Dec 2026) and Greg's Get listed submission. Add his project photos (photos:) when we have the files.
 courts: 1000
 years: 48
 certs: []
