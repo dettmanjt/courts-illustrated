@@ -99,6 +99,8 @@ const articles = defineCollection({
     topic: z.enum(['Cost', 'Comparison', 'Problems', 'How it works']),
     sports: z.array(z.string()).default([]),
     date: z.string(),              // YYYY-MM-DD published
+    // Optional photo sequence (before → after), shown in order under the text.
+    steps: z.array(z.object({ src: z.string(), label: z.string(), caption: z.string() })).default([]),
     published: z.boolean().default(true),
   }),
 });
