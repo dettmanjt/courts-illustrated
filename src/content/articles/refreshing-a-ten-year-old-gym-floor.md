@@ -6,6 +6,8 @@ topic: "Problems"
 sports: ["Basketball"]
 date: "2026-12-15"
 published: true
+steps:
+  - { src: /projects/greg-dettman/odessa-gym.jpg, label: "Back in play", caption: "Kids back on the refreshed floor, with the new black border marking the bleacher areas." }
 ---
 
 The Wilkerson Gym at the Odessa Boys & Girls Club has a modular maple floor that had been down for 10 years. Instead of replacing it, our crew refreshed it.

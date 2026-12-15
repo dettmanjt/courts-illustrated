@@ -6,6 +6,9 @@ topic: "How it works"
 sports: ["Basketball", "Pickleball"]
 date: "2026-12-15"
 published: true
+steps:
+  - { src: /projects/jt-dettman/family-court-overhead.jpg, label: "The court", caption: "The 30×50 court on Modular Surfacing, with lights, netting and a hoop at each end, set into a sloped yard." }
+  - { src: /projects/jt-dettman/family-court-play.jpg, label: "Handoff day", caption: "The family trying out the games on day one." }
 ---
 
 This homeowner grew up playing on a backyard court in Austin. When she moved back from Florida, she wanted her six kids to have as much fun as she and her brothers did.
