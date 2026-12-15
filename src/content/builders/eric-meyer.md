@@ -8,6 +8,7 @@ photo: /eric-meyer.jpg
 courts: 0
 years: 0
 certs: []
+articles: 1
 published: true
 youtube: "https://www.youtube.com/@lonestargamecourts"
 videoIds: ["MK8Auz7jhzA", "g6nC3rzaFHI", "OXJJAEqJ2XA", "sCkolhpC10A", "4vpo9RGneZU", "E3y2-kOHFSU", "2tDPQc7075Q", "CujXjAurLK4", "30UGLLTHWos", "HUssJQLDXeA", "TeKt9Dv3I1A", "sTCrfKKzx7A"]
