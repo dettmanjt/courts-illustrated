@@ -7,9 +7,9 @@ sports: ["Basketball"]
 date: "2026-12-15"
 published: true
 steps:
+  - { src: /projects/jeff-chambers/elyria-court.jpg, label: "Before", caption: "The gym before the new floor went in, with the old snap-together tile." }
   - { src: /projects/jeff-chambers/elyria-full.jpg, label: "The new floor", caption: "The finished modular maple floor with new game lines and a high-gloss finish." }
   - { src: /projects/jeff-chambers/elyria-logo.jpg, label: "Center-court logo", caption: "The club's logo is built right into the floor tiles at center court." }
-  - { src: /projects/jeff-chambers/elyria-court.jpg, label: "Full court", caption: "The full court with the hoops redone. Cove base along the walls was still to be installed when these photos were taken." }
 ---
 
 At the Elyria Boys & Girls Club in the Cleveland area, we pulled out an older snap-together floor and installed a modular maple floor. We also redid the hoops.
