@@ -3,6 +3,8 @@ name: Jeff Chambers
 company: sportscape-builders
 role: Founder & CEO
 photo: /jeff-chambers.png
+photos:
+  - { src: /projects/jeff-chambers/lost-nation-mac-court.jpg, title: "Indoor multi-activity court, Cleveland area", type: Multi-sport }
 # Confirm numbers, then set published: true after verification.
 courts: 0
 years: 25   # "over 25 years" per sportscapebuilders.com
