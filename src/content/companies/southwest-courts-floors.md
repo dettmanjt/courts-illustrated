@@ -10,5 +10,5 @@ founded: "1978"
 stats: ["1,000+ courts built"]
 socials:
   website: "https://swcourts.com"
-published: false
+published: true
 ---
