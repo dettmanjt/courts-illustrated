@@ -5,11 +5,12 @@ author: jeff-chambers
 topic: "How it works"
 sports: ["Basketball", "Volleyball", "Pickleball"]
 date: "2026-12-15"
-published: false
+published: true
 steps:
   - { src: /projects/jeff-chambers/lost-nation-mac-court.jpg, label: "The new MAC court", caption: "One full basketball court, two volleyball courts and three pickleball courts share a single pad-and-pour floor, with the scoreboard overhead." }
   - { src: /projects/jeff-chambers/lost-nation-padded-hoop.jpg, label: "Safety padding", caption: "Padded hoop supports keep players safe on a court that switches between sports all day." }
   - { src: /projects/jeff-chambers/lost-nation-netting.jpg, label: "Netting all around", caption: "Netting runs the full length of the court so balls stay in play and out of the rest of the building." }
+  - { src: /projects/jeff-chambers/lost-nation-owner-quote.jpg, label: "The owner's verdict", caption: "The owner with the new mobile pickleball nets: \"You exceeded my expectations; your team is the best hands down of any work we have ever had done here.\"" }
 ---
 
 Lost Nation Sports Park, in the Cleveland area, first bought from SportScape in 1996. Nearly 30 years later, they came back with a bigger idea: tear out a large batting cage area and turn it into a MAC court, short for multi-activity court.
@@ -30,7 +31,3 @@ The old batting cage area wasn't built for a sport floor, so the subfloor needed
 ## Updating the courts they already had
 
 While the crew was on site, they also refreshed the park's two other courts: repainted lines, rebuilt the volleyball post sleeves and put on new rims.
-
-## What the owner said
-
-"You exceeded my expectations; your team is the best hands down of any work we have ever had done here."
