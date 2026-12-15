@@ -23,7 +23,7 @@ videoIds: ["0uqiIQ8sDLc", "rs5VYR8zJpI", "bwbqzRIERAk", "lALwJwGZqbM", "LY_fIn5Y
 courts: 263
 years: 6
 certs: [ASBA member]
-articles: 9
+articles: 11
 videos: 40
 verified:
   identity: true

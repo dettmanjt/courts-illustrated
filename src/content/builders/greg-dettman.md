@@ -15,7 +15,7 @@ socials:
 courts: 1000
 years: 48
 certs: []
-articles: 1
+articles: 3
 published: true
 ---
 Greg Dettman has been building courts since 1978 and has more than 1,000 courts to his name. He owns Southwest Courts & Floors.
