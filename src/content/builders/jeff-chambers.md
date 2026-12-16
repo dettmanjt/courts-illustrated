@@ -4,6 +4,8 @@ company: sportscape-builders
 role: Founder & CEO
 photo: /jeff-chambers.png
 photos:
+  - { src: /projects/jeff-chambers/mccomb-gym.jpg, title: "Community center gym, Ohio", type: Basketball }
+  - { src: /projects/jeff-chambers/boyce-court-logo.jpg, title: "Home training court with batting cage", type: Basketball }
   - { src: /projects/jeff-chambers/lost-nation-mac-court.jpg, title: "Indoor multi-activity court, Cleveland area", type: Multi-sport }
   - { src: /projects/jeff-chambers/jgb-court.jpg, title: "Indoor training academy court, northwest Ohio", type: Basketball }
   - { src: /projects/jeff-chambers/amp-court.jpg, title: "Multi-sport facility court, Cleveland area", type: Multi-sport }
@@ -18,7 +20,7 @@ photos:
 courts: 0
 years: 25   # "over 25 years" per sportscapebuilders.com
 certs: []
-articles: 9
+articles: 10
 published: true
 ---
 I've been building courts and gyms for over 25 years. I founded SportScape Builders in Marysville, Ohio, where our team designs and installs backyard courts, home gymnasiums and sports centers across Ohio and West Virginia.
