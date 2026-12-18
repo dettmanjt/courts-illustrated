@@ -13,5 +13,8 @@ socials:
   instagram: "https://www.instagram.com/ftwcourts"
   facebook: "https://www.facebook.com/profile.php?id=61572424748691"
   youtube: "https://www.youtube.com/@ftwcourts"
+reviewLinks:
+  google: "https://g.page/r/CeD8ky3Ql6sbEAE/review"
+  facebook: "https://www.facebook.com/profile.php?id=61572424748691&sk=reviews"
 published: true
 ---
