@@ -5,6 +5,12 @@ role: Owner
 photo: /mike-linard.jpg
 youtube: https://www.youtube.com/@ftwcourts
 videoIds: ["2l0lFW7Sc4I"]
+photos:
+  - { src: /projects/mike-linard/indoor-home-gym.jpg, title: "Custom indoor gym with modular maple floor", type: Basketball }
+  - { src: /projects/mike-linard/backyard-court-with-pool.jpg, title: "Backyard court and training area beside a pool", type: Multi-sport }
+  - { src: /projects/mike-linard/backyard-tennis-basketball.jpg, title: "Wooded backyard tennis and basketball court", type: Multi-sport }
+  - { src: /projects/mike-linard/backyard-multi-sport-court.jpg, title: "Backyard multi-sport court", type: Multi-sport }
+  - { src: /projects/mike-linard/indoor-pickleball-facility.jpg, title: "Indoor pickleball facility", type: Pickleball }
 socials:
   website: "https://www.ftwcourts.com"
   instagram: "https://www.instagram.com/ftwcourts"
