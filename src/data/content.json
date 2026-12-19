@@ -155,28 +155,6 @@
  },
  {
   "type": "Video",
-  "title": "How to Build a Better Beach Volleyball Court in Texas",
-  "url": "https://www.youtube.com/watch?v=rs5VYR8zJpI",
-  "company": "austin-courts-floors",
-  "builder": "jt-dettman",
-  "topic": "How-to & planning",
-  "sports": [
-   "Volleyball"
-  ],
-  "views": 1381,
-  "date": "2026-05-08",
-  "score": 78,
-  "parts": {
-   "topic": 30,
-   "format": 15,
-   "engagement": 16,
-   "specificity": 7,
-   "freshness": 10
-  },
-  "text": null
- },
- {
-  "type": "Video",
   "title": "Game Court Rehabilitation Part 4 - Finishing the Details",
   "url": "https://www.youtube.com/watch?v=4vpo9RGneZU",
   "company": "lone-star-game-courts",
@@ -194,6 +172,28 @@
    "engagement": 13,
    "specificity": 3,
    "freshness": 7
+  },
+  "text": null
+ },
+ {
+  "type": "Video",
+  "title": "How to Build a Better Beach Volleyball Court in Texas",
+  "url": "https://www.youtube.com/watch?v=rs5VYR8zJpI",
+  "company": "austin-courts-floors",
+  "builder": "jt-dettman",
+  "topic": "How-to & planning",
+  "sports": [
+   "Volleyball"
+  ],
+  "views": 1381,
+  "date": "2026-05-08",
+  "score": 78,
+  "parts": {
+   "topic": 30,
+   "format": 15,
+   "engagement": 16,
+   "specificity": 7,
+   "freshness": 10
   },
   "text": null
  },
@@ -287,29 +287,6 @@
  },
  {
   "type": "FAQ",
-  "title": "How much does a backyard basketball or multi-sport court cost in Georgia?",
-  "url": "/companies/cba-sports#faq-1",
-  "company": "cba-sports",
-  "builder": null,
-  "topic": "Cost & pricing",
-  "sports": [
-   "Basketball",
-   "Multi-sport"
-  ],
-  "views": null,
-  "date": null,
-  "score": 75,
-  "parts": {
-   "topic": 45,
-   "format": 10,
-   "engagement": 8,
-   "specificity": 7,
-   "freshness": 5
-  },
-  "text": "CBA Sports says multi-purpose courts typically range from $30,000 to $75,000, depending on site prep, size, surface, lighting and fencing."
- },
- {
-  "type": "FAQ",
   "title": "How much does a backyard game court cost in Austin?",
   "url": "/companies/austin-courts-floors#faq-1",
   "company": "austin-courts-floors",
@@ -335,51 +312,27 @@
   "text": "Austin Courts & Floors puts backyard game courts at about $25\u2013$35 per square foot. Their published ranges run from $15,000\u2013$42,000 for a shooting court to $40,000\u2013$80,500 for a pickleball court and $120,000\u2013$250,000 for a tennis court."
  },
  {
-  "type": "Article",
-  "title": "What Indoor Volleyball Net System Is Right for Me?",
-  "url": "https://www.austincourts.com/blog/what-indoor-volleyball-net-system-is-right-for-me/",
-  "company": "austin-courts-floors",
+  "type": "FAQ",
+  "title": "How much does a backyard basketball or multi-sport court cost in Georgia?",
+  "url": "/companies/cba-sports#faq-1",
+  "company": "cba-sports",
   "builder": null,
   "topic": "Cost & pricing",
   "sports": [
-   "Volleyball",
-   "Indoor & gym floors"
-  ],
-  "views": null,
-  "date": null,
-  "score": 74,
-  "parts": {
-   "topic": 45,
-   "format": 12,
-   "engagement": 8,
-   "specificity": 4,
-   "freshness": 5
-  },
-  "text": "Helps choose an indoor volleyball net system by comparing carbon fiber, steel and aluminum poles. Covers relative cost, weight, flex and best-use settings, and says the main deciding factor is how often the system will be set up and removed."
- },
- {
-  "type": "Article",
-  "title": "Why Our Backyard Court Became the Heart of Our Home",
-  "url": "https://www.austincourts.com/blog/why-our-backyard-court-became-the-heart-of-our-home/",
-  "company": "austin-courts-floors",
-  "builder": null,
-  "topic": "Cost & pricing",
-  "sports": [
-   "Pickleball",
    "Basketball",
    "Multi-sport"
   ],
   "views": null,
   "date": null,
-  "score": 74,
+  "score": 75,
   "parts": {
    "topic": 45,
-   "format": 12,
+   "format": 10,
    "engagement": 8,
-   "specificity": 4,
+   "specificity": 7,
    "freshness": 5
   },
-  "text": "Makes the case for a backyard court as an alternative to a pool. Says courts cost less to maintain, work year-round, and avoid deep-end safety worries, and lists everyday uses from basketball and pickleball to parties and movie nights."
+  "text": "CBA Sports says multi-purpose courts typically range from $30,000 to $75,000, depending on site prep, size, surface, lighting and fencing."
  },
  {
   "type": "Article",
@@ -473,6 +426,53 @@
   "text": "Helps choose a gym floor for a facility. Names wood, resilient sheet, modular and rubber systems, lists the costs a quote should include, advises checking the base for moisture, flatness and cracks, and suggests separate zones when activities conflict."
  },
  {
+  "type": "Article",
+  "title": "What Indoor Volleyball Net System Is Right for Me?",
+  "url": "https://www.austincourts.com/blog/what-indoor-volleyball-net-system-is-right-for-me/",
+  "company": "austin-courts-floors",
+  "builder": null,
+  "topic": "Cost & pricing",
+  "sports": [
+   "Volleyball",
+   "Indoor & gym floors"
+  ],
+  "views": null,
+  "date": null,
+  "score": 74,
+  "parts": {
+   "topic": 45,
+   "format": 12,
+   "engagement": 8,
+   "specificity": 4,
+   "freshness": 5
+  },
+  "text": "Helps choose an indoor volleyball net system by comparing carbon fiber, steel and aluminum poles. Covers relative cost, weight, flex and best-use settings, and says the main deciding factor is how often the system will be set up and removed."
+ },
+ {
+  "type": "Article",
+  "title": "Why Our Backyard Court Became the Heart of Our Home",
+  "url": "https://www.austincourts.com/blog/why-our-backyard-court-became-the-heart-of-our-home/",
+  "company": "austin-courts-floors",
+  "builder": null,
+  "topic": "Cost & pricing",
+  "sports": [
+   "Pickleball",
+   "Basketball",
+   "Multi-sport"
+  ],
+  "views": null,
+  "date": null,
+  "score": 74,
+  "parts": {
+   "topic": 45,
+   "format": 12,
+   "engagement": 8,
+   "specificity": 4,
+   "freshness": 5
+  },
+  "text": "Makes the case for a backyard court as an alternative to a pool. Says courts cost less to maintain, work year-round, and avoid deep-end safety worries, and lists everyday uses from basketball and pickleball to parties and movie nights."
+ },
+ {
   "type": "Video",
   "title": "The Best Basketball Goal For Every Gym",
   "url": "https://www.youtube.com/watch?v=30UGLLTHWos",
@@ -497,6 +497,28 @@
  },
  {
   "type": "Article",
+  "title": "A 30\u00d730 court built into a sloped backyard",
+  "url": "/articles/court-built-into-a-retaining-wall",
+  "company": "austin-courts-floors",
+  "builder": "jt-dettman",
+  "topic": "Problems & fixes",
+  "sports": [
+   "Basketball"
+  ],
+  "views": null,
+  "date": "2026-12-15",
+  "score": 73,
+  "parts": {
+   "topic": 40,
+   "format": 12,
+   "engagement": 8,
+   "specificity": 3,
+   "freshness": 10
+  },
+  "text": "A retaining wall turned a sloped Austin lot into a flat half court, finished in dark blue with a titanium lane."
+ },
+ {
+  "type": "Article",
   "title": "Fence details that matter: round posts, a top rail and a 4-inch inset",
   "url": "/articles/fence-details-that-matter",
   "company": "austin-courts-floors",
@@ -516,6 +538,116 @@
    "freshness": 10
   },
   "text": "Three small fence choices protect players and keep post-tension slabs from cracking at the edge."
+ },
+ {
+  "type": "FAQ",
+  "title": "How does pricing work?",
+  "url": "/builders/miles-reynolds#faq-3",
+  "company": "legendary-sports-construction",
+  "builder": "miles-reynolds",
+  "topic": "Cost & pricing",
+  "sports": [
+   "Multi-sport"
+  ],
+  "views": null,
+  "date": null,
+  "score": 72,
+  "parts": {
+   "topic": 45,
+   "format": 10,
+   "engagement": 8,
+   "specificity": 4,
+   "freshness": 5
+  },
+  "text": "We don't quote flat per-foot prices because no two sites are alike. We look at your space and give you an itemized quote, from the base up, that you can plan around."
+ },
+ {
+  "type": "FAQ",
+  "title": "Which surface should I choose?",
+  "url": "/builders/miles-reynolds#faq-5",
+  "company": "legendary-sports-construction",
+  "builder": "miles-reynolds",
+  "topic": "Cost & pricing",
+  "sports": [
+   "Multi-sport"
+  ],
+  "views": null,
+  "date": null,
+  "score": 72,
+  "parts": {
+   "topic": 45,
+   "format": 10,
+   "engagement": 8,
+   "specificity": 4,
+   "freshness": 5
+  },
+  "text": "We build in poured acrylic, cushioned acrylic, modular tile, turf and hardwood. The right one depends on the sport, how much you'll play and how much upkeep you want. We'll tell you if a premium surface is more than a light-use court needs."
+ },
+ {
+  "type": "FAQ",
+  "title": "What does a pickleball court cost?",
+  "url": "/builders/miles-reynolds#faq-9",
+  "company": "legendary-sports-construction",
+  "builder": "miles-reynolds",
+  "topic": "Cost & pricing",
+  "sports": [
+   "Pickleball"
+  ],
+  "views": null,
+  "date": null,
+  "score": 72,
+  "parts": {
+   "topic": 45,
+   "format": 10,
+   "engagement": 8,
+   "specificity": 4,
+   "freshness": 5
+  },
+  "text": "A standard outdoor acrylic pickleball court usually runs about $20,000 to $35,000, depending on site prep, fencing, lighting and finish."
+ },
+ {
+  "type": "FAQ",
+  "title": "What does a tennis court cost to build or refurbish?",
+  "url": "/builders/miles-reynolds#faq-10",
+  "company": "legendary-sports-construction",
+  "builder": "miles-reynolds",
+  "topic": "Cost & pricing",
+  "sports": [
+   "Tennis"
+  ],
+  "views": null,
+  "date": null,
+  "score": 72,
+  "parts": {
+   "topic": 45,
+   "format": 10,
+   "engagement": 8,
+   "specificity": 4,
+   "freshness": 5
+  },
+  "text": "A new standard tennis court starts around $150,000. Refurbishing one (crack repair, resurfacing and new paint) usually runs about $5,000 to $15,000."
+ },
+ {
+  "type": "FAQ",
+  "title": "How much room does a backyard basketball court need?",
+  "url": "/builders/miles-reynolds#faq-12",
+  "company": "legendary-sports-construction",
+  "builder": "miles-reynolds",
+  "topic": "Cost & pricing",
+  "sports": [
+   "Basketball"
+  ],
+  "views": null,
+  "date": null,
+  "score": 72,
+  "parts": {
+   "topic": 45,
+   "format": 10,
+   "engagement": 8,
+   "specificity": 4,
+   "freshness": 5
+  },
+  "text": "A half court fits in roughly 30 to 40 feet long by 20 to 30 feet wide. A practical backyard full court needs about 50 to 60 feet by 30 to 35 feet."
  },
  {
   "type": "Video",
@@ -629,28 +761,6 @@
  },
  {
   "type": "FAQ",
-  "title": "How much space do I need for a backyard basketball court?",
-  "url": "/companies/cba-sports#faq-2",
-  "company": "cba-sports",
-  "builder": null,
-  "topic": "Cost & pricing",
-  "sports": [
-   "Basketball"
-  ],
-  "views": null,
-  "date": null,
-  "score": 72,
-  "parts": {
-   "topic": 45,
-   "format": 10,
-   "engagement": 8,
-   "specificity": 4,
-   "freshness": 5
-  },
-  "text": "Per CBA Sports: a half court can be as small as 25' x 25'; a full three-point line needs at least 42' of width; their recommended minimum full court is about 36' x 66'."
- },
- {
-  "type": "FAQ",
   "title": "How much space does a pickleball, basketball or tennis court need?",
   "url": "/companies/nexcourt#faq-1",
   "company": "nexcourt",
@@ -694,6 +804,50 @@
    "freshness": 5
   },
   "text": "Typically $8\u2013$12 per square foot for a new modular gym floor, not including subfloor prep, accessories or maintenance. A 5,000 sq ft gym runs roughly $40,000\u2013$60,000."
+ },
+ {
+  "type": "FAQ",
+  "title": "How much space do I need for a backyard basketball court?",
+  "url": "/companies/cba-sports#faq-2",
+  "company": "cba-sports",
+  "builder": null,
+  "topic": "Cost & pricing",
+  "sports": [
+   "Basketball"
+  ],
+  "views": null,
+  "date": null,
+  "score": 72,
+  "parts": {
+   "topic": 45,
+   "format": 10,
+   "engagement": 8,
+   "specificity": 4,
+   "freshness": 5
+  },
+  "text": "Per CBA Sports: a half court can be as small as 25' x 25'; a full three-point line needs at least 42' of width; their recommended minimum full court is about 36' x 66'."
+ },
+ {
+  "type": "Article",
+  "title": "Before and after: saving a badly cracked asphalt court in Houston",
+  "url": "/articles/resurfacing-a-cracked-houston-tennis-court",
+  "company": "southwest-courts-floors",
+  "builder": "greg-dettman",
+  "topic": "Problems & fixes",
+  "sports": [
+   "Tennis"
+  ],
+  "views": null,
+  "date": "2026-12-15",
+  "score": 70,
+  "parts": {
+   "topic": 40,
+   "format": 12,
+   "engagement": 8,
+   "specificity": 0,
+   "freshness": 10
+  },
+  "text": "A longtime MLB player's tennis court had cracked from end to end. Greg Dettman's crew resurfaced it and cut down the fencing in two weeks, in time for winter and a family wedding."
  },
  {
   "type": "Article",
@@ -808,52 +962,6 @@
  },
  {
   "type": "Article",
-  "title": "Dimensions of a Basketball & Pickleball Half-Court",
-  "url": "https://www.cbasports.com/blog/dimensions-of-a-basketball-pickleball-half-court/",
-  "company": "cba-sports",
-  "builder": null,
-  "topic": "Cost & pricing",
-  "sports": [
-   "Pickleball",
-   "Basketball"
-  ],
-  "views": null,
-  "date": null,
-  "score": 70,
-  "parts": {
-   "topic": 45,
-   "format": 12,
-   "engagement": 8,
-   "specificity": 0,
-   "freshness": 5
-  },
-  "text": "Gives basketball and pickleball half-court dimensions for planning a shared space. Lists a 50 x 47 ft basketball half court, a 20 x 44 ft pickleball court, key and line distances, net heights, and installation costs of $6 to $22 per square foot."
- },
- {
-  "type": "Article",
-  "title": "Half Court vs. Full Court: Sizes, Costs & Which Is Right for You",
-  "url": "https://www.austincourts.com/blog/half-court-vs-full-court-sizes-costs-which-is-right-for-you/",
-  "company": "austin-courts-floors",
-  "builder": null,
-  "topic": "Cost & pricing",
-  "sports": [
-   "Pickleball",
-   "Basketball"
-  ],
-  "views": null,
-  "date": null,
-  "score": 70,
-  "parts": {
-   "topic": 45,
-   "format": 12,
-   "engagement": 8,
-   "specificity": 0,
-   "freshness": 5
-  },
-  "text": "Helps decide between a half court and a full court. Lists a residential half court at about 28 x 45 ft, a backyard full court starting near 65 x 35 ft, and a 30 x 60 ft upgrade that also fits pickleball, plus slab needs for tile (4 inch) versus acrylic (5 inch post-tension)."
- },
- {
-  "type": "Article",
   "title": "Pickleball Court Construction: What to Know Before You Build",
   "url": "https://lonestargamecourts.com/pickleball-court-construction/",
   "company": "lone-star-game-courts",
@@ -918,6 +1026,76 @@
    "freshness": 5
   },
   "text": "Explains how to plan fencing for a game court. Covers netting versus chain-link for ball containment, what affects cost (length, height, material, gates, site access), and how adding a windscreen changes loads on the fence. No measurements are given."
+ },
+ {
+  "type": "Article",
+  "title": "Half Court vs. Full Court: Sizes, Costs & Which Is Right for You",
+  "url": "https://www.austincourts.com/blog/half-court-vs-full-court-sizes-costs-which-is-right-for-you/",
+  "company": "austin-courts-floors",
+  "builder": null,
+  "topic": "Cost & pricing",
+  "sports": [
+   "Pickleball",
+   "Basketball"
+  ],
+  "views": null,
+  "date": null,
+  "score": 70,
+  "parts": {
+   "topic": 45,
+   "format": 12,
+   "engagement": 8,
+   "specificity": 0,
+   "freshness": 5
+  },
+  "text": "Helps decide between a half court and a full court. Lists a residential half court at about 28 x 45 ft, a backyard full court starting near 65 x 35 ft, and a 30 x 60 ft upgrade that also fits pickleball, plus slab needs for tile (4 inch) versus acrylic (5 inch post-tension)."
+ },
+ {
+  "type": "Article",
+  "title": "Dimensions of a Basketball & Pickleball Half-Court",
+  "url": "https://www.cbasports.com/blog/dimensions-of-a-basketball-pickleball-half-court/",
+  "company": "cba-sports",
+  "builder": null,
+  "topic": "Cost & pricing",
+  "sports": [
+   "Pickleball",
+   "Basketball"
+  ],
+  "views": null,
+  "date": null,
+  "score": 70,
+  "parts": {
+   "topic": 45,
+   "format": 12,
+   "engagement": 8,
+   "specificity": 0,
+   "freshness": 5
+  },
+  "text": "Gives basketball and pickleball half-court dimensions for planning a shared space. Lists a 50 x 47 ft basketball half court, a 20 x 44 ft pickleball court, key and line distances, net heights, and installation costs of $6 to $22 per square foot."
+ },
+ {
+  "type": "Article",
+  "title": "Multi-Sport Court Design: Can Basketball and Pickleball Share?",
+  "url": "https://lonestargamecourts.com/multi-sport-court-design/",
+  "company": "lone-star-game-courts",
+  "builder": null,
+  "topic": "Comparisons",
+  "sports": [
+   "Pickleball",
+   "Basketball",
+   "Multi-sport"
+  ],
+  "views": null,
+  "date": null,
+  "score": 69,
+  "parts": {
+   "topic": 40,
+   "format": 12,
+   "engagement": 8,
+   "specificity": 4,
+   "freshness": 5
+  },
+  "text": "Asks whether basketball and pickleball can share one court. Covers choosing a practice area, half or full basketball court, color-coded lines for each sport, shared equipment such as goals and net posts, and scheduling shared use versus separate areas."
  },
  {
   "type": "Article",
@@ -987,30 +1165,6 @@
  },
  {
   "type": "Article",
-  "title": "Multi-Sport Court Design: Can Basketball and Pickleball Share?",
-  "url": "https://lonestargamecourts.com/multi-sport-court-design/",
-  "company": "lone-star-game-courts",
-  "builder": null,
-  "topic": "Comparisons",
-  "sports": [
-   "Pickleball",
-   "Basketball",
-   "Multi-sport"
-  ],
-  "views": null,
-  "date": null,
-  "score": 69,
-  "parts": {
-   "topic": 40,
-   "format": 12,
-   "engagement": 8,
-   "specificity": 4,
-   "freshness": 5
-  },
-  "text": "Asks whether basketball and pickleball can share one court. Covers choosing a practice area, half or full basketball court, color-coded lines for each sport, shared equipment such as goals and net posts, and scheduling shared use versus separate areas."
- },
- {
-  "type": "Article",
   "title": "Tennis & Pickleball Court Resurfacing: 4 Options Compared",
   "url": "https://www.austincourts.com/blog/fix-failing-asphalt-courts-best-option-roi/",
   "company": "austin-courts-floors",
@@ -1056,10 +1210,10 @@
  },
  {
   "type": "FAQ",
-  "title": "Why are the fence posts set in from the edge of the slab?",
-  "url": "/builders/jt-dettman#faq-5",
-  "company": "austin-courts-floors",
-  "builder": "jt-dettman",
+  "title": "How does building a court work, start to finish?",
+  "url": "/builders/miles-reynolds#faq-1",
+  "company": "legendary-sports-construction",
+  "builder": "miles-reynolds",
   "topic": "Problems & fixes",
   "sports": [
    "Multi-sport"
@@ -1074,7 +1228,51 @@
    "specificity": 4,
    "freshness": 5
   },
-  "text": "Posts right at the edge crack the concrete, especially on post-tension slabs. We set them about 4 inches in. That also leaves no gap where someone could roll an ankle between the fence and the slab edge."
+  "text": "Four stages: design, build, play and maintain. We visit the site and draw a real plan, dig and engineer the base, then pour concrete and add surfacing, lines and features. After handover we stay on for resurfacing and recoating."
+ },
+ {
+  "type": "FAQ",
+  "title": "What makes a court last?",
+  "url": "/builders/miles-reynolds#faq-4",
+  "company": "legendary-sports-construction",
+  "builder": "miles-reynolds",
+  "topic": "Problems & fixes",
+  "sports": [
+   "Multi-sport"
+  ],
+  "views": null,
+  "date": null,
+  "score": 67,
+  "parts": {
+   "topic": 40,
+   "format": 10,
+   "engagement": 8,
+   "specificity": 4,
+   "freshness": 5
+  },
+  "text": "The base. A properly engineered, reinforced base keeps the court from cracking as soil moves and temperatures swing. It's the one place we never cut corners. Some of our Las Vegas courts are past 30 years and still playing well."
+ },
+ {
+  "type": "FAQ",
+  "title": "How often should an outdoor court be resurfaced?",
+  "url": "/builders/miles-reynolds#faq-11",
+  "company": "legendary-sports-construction",
+  "builder": "miles-reynolds",
+  "topic": "Problems & fixes",
+  "sports": [
+   "Multi-sport"
+  ],
+  "views": null,
+  "date": null,
+  "score": 67,
+  "parts": {
+   "topic": 40,
+   "format": 10,
+   "engagement": 8,
+   "specificity": 4,
+   "freshness": 5
+  },
+  "text": "Outdoor acrylic courts typically need resurfacing every 4 to 8 years, depending on use and climate. Regular cleaning and small crack repairs stretch that out."
  },
  {
   "type": "Video",
@@ -1099,6 +1297,51 @@
   "text": null
  },
  {
+  "type": "FAQ",
+  "title": "Why are the fence posts set in from the edge of the slab?",
+  "url": "/builders/jt-dettman#faq-5",
+  "company": "austin-courts-floors",
+  "builder": "jt-dettman",
+  "topic": "Problems & fixes",
+  "sports": [
+   "Multi-sport"
+  ],
+  "views": null,
+  "date": null,
+  "score": 67,
+  "parts": {
+   "topic": 40,
+   "format": 10,
+   "engagement": 8,
+   "specificity": 4,
+   "freshness": 5
+  },
+  "text": "Posts right at the edge crack the concrete, especially on post-tension slabs. We set them about 4 inches in. That also leaves no gap where someone could roll an ankle between the fence and the slab edge."
+ },
+ {
+  "type": "Article",
+  "title": "How to build a basketball or volleyball facility: 8 steps every owner must take to avoid bankruptcy",
+  "url": "/articles/how-to-build-a-basketball-or-volleyball-facility",
+  "company": "sportscape-builders",
+  "builder": "jeff-chambers",
+  "topic": "How-to & planning",
+  "sports": [
+   "Basketball",
+   "Volleyball"
+  ],
+  "views": null,
+  "date": "2026-12-18",
+  "score": 67,
+  "parts": {
+   "topic": 30,
+   "format": 12,
+   "engagement": 8,
+   "specificity": 7,
+   "freshness": 10
+  },
+  "text": "We've helped write about 300 business plans for sports facilities. Here's the step-by-step process we take every owner through before anyone pours a slab or signs a lease."
+ },
+ {
   "type": "Video",
   "title": "Quick and Easy Gymnasium Flooring Renovation",
   "url": "https://www.youtube.com/watch?v=jixhJEo8o4k",
@@ -1119,6 +1362,28 @@
    "freshness": 1
   },
   "text": null
+ },
+ {
+  "type": "FAQ",
+  "title": "Can you build a court on a sloped yard?",
+  "url": "/companies/nexcourt#faq-3",
+  "company": "nexcourt",
+  "builder": null,
+  "topic": "Problems & fixes",
+  "sports": [
+   "Multi-sport"
+  ],
+  "views": null,
+  "date": null,
+  "score": 67,
+  "parts": {
+   "topic": 40,
+   "format": 10,
+   "engagement": 8,
+   "specificity": 4,
+   "freshness": 5
+  },
+  "text": "Yes. NexCourt says excavation equipment can create a flat pad when needed."
  },
  {
   "type": "FAQ",
@@ -1163,28 +1428,6 @@
    "freshness": 5
   },
   "text": "Modular tiles and rubber hybrid systems add cushioning; standard acrylic coatings do not, per CBA Sports."
- },
- {
-  "type": "FAQ",
-  "title": "Can you build a court on a sloped yard?",
-  "url": "/companies/nexcourt#faq-3",
-  "company": "nexcourt",
-  "builder": null,
-  "topic": "Problems & fixes",
-  "sports": [
-   "Multi-sport"
-  ],
-  "views": null,
-  "date": null,
-  "score": 67,
-  "parts": {
-   "topic": 40,
-   "format": 10,
-   "engagement": 8,
-   "specificity": 4,
-   "freshness": 5
-  },
-  "text": "Yes. NexCourt says excavation equipment can create a flat pad when needed."
  },
  {
   "type": "Video",
@@ -1366,15 +1609,17 @@
  },
  {
   "type": "Article",
-  "title": "Pickleball Court Size vs. Other Court Sizes",
-  "url": "https://www.cbasports.com/blog/pickleball-court-size-vs-other-court-sizes/",
-  "company": "cba-sports",
+  "title": "Game Court Dimensions: Plan Your Court With Eric",
+  "url": "https://lonestargamecourts.com/game-court-dimensions/",
+  "company": "lone-star-game-courts",
   "builder": null,
   "topic": "Comparisons",
   "sports": [
    "Pickleball",
    "Basketball",
-   "Tennis"
+   "Volleyball",
+   "Indoor & gym floors",
+   "Multi-sport"
   ],
   "views": null,
   "date": null,
@@ -1386,7 +1631,29 @@
    "specificity": 0,
    "freshness": 5
   },
-  "text": "Compares pickleball court size with other courts. A pickleball court is 20 x 44 ft, with 30 x 60 ft recommended including surrounding space. A basketball court fits roughly three of them and a tennis court about four."
+  "text": "Explains how to plan court dimensions for basketball, pickleball, volleyball and badminton, indoors or out. Stresses that the marked court is only part of the footprint and compares equipment, shared-use, spectator, divider curtain and existing-gym versus new-building needs."
+ },
+ {
+  "type": "Article",
+  "title": "PE Gym Floor Design That Supports Your Curriculum",
+  "url": "https://lonestargamecourts.com/pe-gym-floor-design-curriculum/",
+  "company": "lone-star-game-courts",
+  "builder": null,
+  "topic": "Comparisons",
+  "sports": [
+   "Indoor & gym floors"
+  ],
+  "views": null,
+  "date": null,
+  "score": 65,
+  "parts": {
+   "topic": 40,
+   "format": 12,
+   "engagement": 8,
+   "specificity": 0,
+   "freshness": 5
+  },
+  "text": "Explains how to design a PE gym floor around the curriculum. Compares seating squares, permanent four-square and hopscotch markings against cones, contrasting floor pieces versus painted lines, and color-coded gathering areas versus consistent shapes and line styles, depending on class size and flooring system."
  },
  {
   "type": "Article",
@@ -1436,17 +1703,15 @@
  },
  {
   "type": "Article",
-  "title": "Game Court Dimensions: Plan Your Court With Eric",
-  "url": "https://lonestargamecourts.com/game-court-dimensions/",
-  "company": "lone-star-game-courts",
+  "title": "Pickleball Court Size vs. Other Court Sizes",
+  "url": "https://www.cbasports.com/blog/pickleball-court-size-vs-other-court-sizes/",
+  "company": "cba-sports",
   "builder": null,
   "topic": "Comparisons",
   "sports": [
    "Pickleball",
    "Basketball",
-   "Volleyball",
-   "Indoor & gym floors",
-   "Multi-sport"
+   "Tennis"
   ],
   "views": null,
   "date": null,
@@ -1458,29 +1723,7 @@
    "specificity": 0,
    "freshness": 5
   },
-  "text": "Explains how to plan court dimensions for basketball, pickleball, volleyball and badminton, indoors or out. Stresses that the marked court is only part of the footprint and compares equipment, shared-use, spectator, divider curtain and existing-gym versus new-building needs."
- },
- {
-  "type": "Article",
-  "title": "PE Gym Floor Design That Supports Your Curriculum",
-  "url": "https://lonestargamecourts.com/pe-gym-floor-design-curriculum/",
-  "company": "lone-star-game-courts",
-  "builder": null,
-  "topic": "Comparisons",
-  "sports": [
-   "Indoor & gym floors"
-  ],
-  "views": null,
-  "date": null,
-  "score": 65,
-  "parts": {
-   "topic": 40,
-   "format": 12,
-   "engagement": 8,
-   "specificity": 0,
-   "freshness": 5
-  },
-  "text": "Explains how to design a PE gym floor around the curriculum. Compares seating squares, permanent four-square and hopscotch markings against cones, contrasting floor pieces versus painted lines, and color-coded gathering areas versus consistent shapes and line styles, depending on class size and flooring system."
+  "text": "Compares pickleball court size with other courts. A pickleball court is 20 x 44 ft, with 30 x 60 ft recommended including surrounding space. A basketball court fits roughly three of them and a tennis court about four."
  },
  {
   "type": "Video",
@@ -1503,6 +1746,50 @@
    "freshness": 10
   },
   "text": null
+ },
+ {
+  "type": "Article",
+  "title": "How to save money and get a better finished product on your sports complex build",
+  "url": "/articles/save-money-and-get-a-better-sports-complex",
+  "company": "sportscape-builders",
+  "builder": "jeff-chambers",
+  "topic": "How-to & planning",
+  "sports": [
+   "Multi-sport"
+  ],
+  "views": null,
+  "date": "2026-12-18",
+  "score": 64,
+  "parts": {
+   "topic": 30,
+   "format": 12,
+   "engagement": 8,
+   "specificity": 4,
+   "freshness": 10
+  },
+  "text": "One decision about who your sports contractor works for can save 10 to 15 percent on the sports package and keep your design from getting lost along the way."
+ },
+ {
+  "type": "Article",
+  "title": "What goes into a full church gym package",
+  "url": "/articles/what-a-church-gym-package-includes",
+  "company": "sportscape-builders",
+  "builder": "jeff-chambers",
+  "topic": "How-to & planning",
+  "sports": [
+   "Indoor & gym floors"
+  ],
+  "views": null,
+  "date": "2026-12-15",
+  "score": 64,
+  "parts": {
+   "topic": 30,
+   "format": 12,
+   "engagement": 8,
+   "specificity": 4,
+   "freshness": 10
+  },
+  "text": "Flooring is only the start. Here's everything that went into one Ohio church gym, as a checklist for churches planning their own."
  },
  {
   "type": "Article",
@@ -1550,6 +1837,28 @@
  },
  {
   "type": "Video",
+  "title": "Pumping Concrete 500'",
+  "url": "https://www.youtube.com/watch?v=sTCrfKKzx7A",
+  "company": "lone-star-game-courts",
+  "builder": "eric-meyer",
+  "topic": "Project showcase",
+  "sports": [
+   "Multi-sport"
+  ],
+  "views": 1194,
+  "date": "2025-12-23",
+  "score": 63,
+  "parts": {
+   "topic": 20,
+   "format": 15,
+   "engagement": 15,
+   "specificity": 3,
+   "freshness": 10
+  },
+  "text": null
+ },
+ {
+  "type": "Video",
   "title": "Is Modular Indoor Flooring Good for Pickleball?",
   "url": "https://www.youtube.com/watch?v=bwbqzRIERAk",
   "company": "austin-courts-floors",
@@ -1572,26 +1881,26 @@
   "text": null
  },
  {
-  "type": "Video",
-  "title": "Pumping Concrete 500'",
-  "url": "https://www.youtube.com/watch?v=sTCrfKKzx7A",
-  "company": "lone-star-game-courts",
-  "builder": "eric-meyer",
-  "topic": "Project showcase",
+  "type": "Article",
+  "title": "A 70\u00d7100 Christian school gym near Columbus",
+  "url": "/articles/christian-school-gym-near-columbus",
+  "company": "sportscape-builders",
+  "builder": "jeff-chambers",
+  "topic": "How-to & planning",
   "sports": [
-   "Multi-sport"
+   "Indoor & gym floors"
   ],
-  "views": 1194,
-  "date": "2025-12-23",
+  "views": null,
+  "date": "2026-12-15",
   "score": 63,
   "parts": {
-   "topic": 20,
-   "format": 15,
-   "engagement": 15,
+   "topic": 30,
+   "format": 12,
+   "engagement": 8,
    "specificity": 3,
    "freshness": 10
   },
-  "text": null
+  "text": "New backboards and a 70-by-100-foot floor with game lines turned a church school gym into a full-size space."
  },
  {
   "type": "Video",
@@ -1636,6 +1945,95 @@
    "freshness": 4
   },
   "text": null
+ },
+ {
+  "type": "Article",
+  "title": "An architect's and owner's rep's guide to planning a sports facility",
+  "url": "/articles/architects-and-owners-reps-guide-to-a-sports-facility",
+  "company": "sportscape-builders",
+  "builder": "jeff-chambers",
+  "topic": "How-to & planning",
+  "sports": [
+   "Multi-sport"
+  ],
+  "views": null,
+  "date": "2026-12-18",
+  "score": 60,
+  "parts": {
+   "topic": 30,
+   "format": 12,
+   "engagement": 8,
+   "specificity": 0,
+   "freshness": 10
+  },
+  "text": "Architects know codes and buildings. The sports package is a different animal. Here's what to bring a sports contractor in on, and when."
+ },
+ {
+  "type": "Article",
+  "title": "Ten years of talking, then a training academy: JGB Sports Academy",
+  "url": "/articles/jgb-sports-academy-ten-year-relationship",
+  "company": "sportscape-builders",
+  "builder": "jeff-chambers",
+  "topic": "How-to & planning",
+  "sports": [
+   "Multi-sport"
+  ],
+  "views": null,
+  "date": "2026-12-15",
+  "score": 60,
+  "parts": {
+   "topic": 30,
+   "format": 12,
+   "engagement": 8,
+   "specificity": 0,
+   "freshness": 10
+  },
+  "text": "We talked with this northwest Ohio owner for more than a decade and helped write his first business plan. Here is what finally got built, and why bringing a builder in early pays off."
+ },
+ {
+  "type": "Article",
+  "title": "A basketball training facility in a small space",
+  "url": "/articles/small-space-basketball-training-facility",
+  "company": "sportscape-builders",
+  "builder": "jeff-chambers",
+  "topic": "How-to & planning",
+  "sports": [
+   "Basketball",
+   "Indoor & gym floors"
+  ],
+  "views": null,
+  "date": "2026-12-15",
+  "score": 60,
+  "parts": {
+   "topic": 30,
+   "format": 12,
+   "engagement": 8,
+   "specificity": 0,
+   "freshness": 10
+  },
+  "text": "Five shooting stations, a junior-high court and a ball-handling area show what fits in a building too small for a full gym."
+ },
+ {
+  "type": "Article",
+  "title": "Our own HQ gym: a new modular maple floor",
+  "url": "/articles/sportscape-hq-gym-modular-maple",
+  "company": "sportscape-builders",
+  "builder": "jeff-chambers",
+  "topic": "How-to & planning",
+  "sports": [
+   "Indoor & gym floors"
+  ],
+  "views": null,
+  "date": "2026-12-15",
+  "score": 60,
+  "parts": {
+   "topic": 30,
+   "format": 12,
+   "engagement": 8,
+   "specificity": 0,
+   "freshness": 10
+  },
+  "text": "We redid the gym at our Ohio headquarters with a silver modular maple floor, plus indoor turf and a batting cage, so customers can see and feel the products."
  },
  {
   "type": "FAQ",
@@ -1794,6 +2192,94 @@
  },
  {
   "type": "FAQ",
+  "title": "How long does a court take to build?",
+  "url": "/builders/miles-reynolds#faq-2",
+  "company": "legendary-sports-construction",
+  "builder": "miles-reynolds",
+  "topic": "How-to & planning",
+  "sports": [
+   "Multi-sport"
+  ],
+  "views": null,
+  "date": null,
+  "score": 57,
+  "parts": {
+   "topic": 30,
+   "format": 10,
+   "engagement": 8,
+   "specificity": 4,
+   "freshness": 5
+  },
+  "text": "It depends on size, surface, site prep and extras like fencing, lights and shade. After a site visit we give you a realistic timeline for your project and stick to it."
+ },
+ {
+  "type": "FAQ",
+  "title": "Can a court really handle desert heat and sun?",
+  "url": "/builders/miles-reynolds#faq-6",
+  "company": "legendary-sports-construction",
+  "builder": "miles-reynolds",
+  "topic": "How-to & planning",
+  "sports": [
+   "Multi-sport"
+  ],
+  "views": null,
+  "date": null,
+  "score": 57,
+  "parts": {
+   "topic": 30,
+   "format": 10,
+   "engagement": 8,
+   "specificity": 4,
+   "freshness": 5
+  },
+  "text": "Yes, if it's built for it: UV-stable acrylic coatings that hold their color, a base engineered for desert soil, and orientation and shade planned to keep the surface cooler."
+ },
+ {
+  "type": "FAQ",
+  "title": "How do I keep a court playable in a Vegas or Phoenix summer?",
+  "url": "/builders/miles-reynolds#faq-7",
+  "company": "legendary-sports-construction",
+  "builder": "miles-reynolds",
+  "topic": "How-to & planning",
+  "sports": [
+   "Multi-sport"
+  ],
+  "views": null,
+  "date": null,
+  "score": 57,
+  "parts": {
+   "topic": 30,
+   "format": 10,
+   "engagement": 8,
+   "specificity": 4,
+   "freshness": 5
+  },
+  "text": "Lighter, reflective colors run cooler. Orient the court so the harshest sun comes from the side, and add shade or a cover to stretch your playing hours."
+ },
+ {
+  "type": "FAQ",
+  "title": "Do you build for HOAs, schools and businesses?",
+  "url": "/builders/miles-reynolds#faq-8",
+  "company": "legendary-sports-construction",
+  "builder": "miles-reynolds",
+  "topic": "Reviews & stories",
+  "sports": [
+   "Multi-sport"
+  ],
+  "views": null,
+  "date": null,
+  "score": 57,
+  "parts": {
+   "topic": 30,
+   "format": 10,
+   "engagement": 8,
+   "specificity": 4,
+   "freshness": 5
+  },
+  "text": "Yes: HOAs, apartment communities, resorts, schools, universities and parks departments. We prepare the layouts, color options and renderings design-review boards ask for and answer their questions in plain language."
+ },
+ {
+  "type": "FAQ",
   "title": "When can you paint the court? Why not in winter?",
   "url": "/builders/jt-dettman#faq-3",
   "company": "austin-courts-floors",
@@ -1882,28 +2368,6 @@
  },
  {
   "type": "FAQ",
-  "title": "Do I need a permit or HOA approval for a backyard court?",
-  "url": "/companies/cba-sports#faq-5",
-  "company": "cba-sports",
-  "builder": null,
-  "topic": "How-to & planning",
-  "sports": [
-   "Multi-sport"
-  ],
-  "views": null,
-  "date": null,
-  "score": 57,
-  "parts": {
-   "topic": 30,
-   "format": 10,
-   "engagement": 8,
-   "specificity": 4,
-   "freshness": 5
-  },
-  "text": "It depends on your county and city zoning. HOAs usually ask for plans and drawings before approving, per CBA Sports."
- },
- {
-  "type": "FAQ",
   "title": "How long does it take to build a court?",
   "url": "/companies/nexcourt#faq-2",
   "company": "nexcourt",
@@ -1923,6 +2387,28 @@
    "freshness": 5
   },
   "text": "It depends on site and design choices, but a concrete base must cure for 30 days before surfacing, fencing or lights go in, per NexCourt."
+ },
+ {
+  "type": "FAQ",
+  "title": "Do I need a permit or HOA approval for a backyard court?",
+  "url": "/companies/cba-sports#faq-5",
+  "company": "cba-sports",
+  "builder": null,
+  "topic": "How-to & planning",
+  "sports": [
+   "Multi-sport"
+  ],
+  "views": null,
+  "date": null,
+  "score": 57,
+  "parts": {
+   "topic": 30,
+   "format": 10,
+   "engagement": 8,
+   "specificity": 4,
+   "freshness": 5
+  },
+  "text": "It depends on your county and city zoning. HOAs usually ask for plans and drawings before approving, per CBA Sports."
  },
  {
   "type": "Video",
@@ -1971,6 +2457,29 @@
  },
  {
   "type": "Article",
+  "title": "Gym Wall Padding: What to Consider Before Installation",
+  "url": "https://lonestargamecourts.com/gym-wall-padding-installation/",
+  "company": "lone-star-game-courts",
+  "builder": null,
+  "topic": "How-to & planning",
+  "sports": [
+   "Basketball",
+   "Indoor & gym floors"
+  ],
+  "views": null,
+  "date": null,
+  "score": 55,
+  "parts": {
+   "topic": 30,
+   "format": 12,
+   "engagement": 8,
+   "specificity": 0,
+   "freshness": 5
+  },
+  "text": "Explains what to consider before installing padding on gym walls. Covers site features such as doors, corners, columns and goals, what a quote should confirm, and a Laredo example where stone walls needed a separate framed mounting surface."
+ },
+ {
+  "type": "Article",
   "title": "Create Memories with a Custom Backyard Court Design",
   "url": "https://www.cbasports.com/blog/create-memories-with-a-custom-backyard-court-design/",
   "company": "cba-sports",
@@ -1993,29 +2502,6 @@
    "freshness": 5
   },
   "text": "Explains what a custom backyard court offers a homeowner. Covers basketball, tennis, volleyball or multi-sport layouts, modular systems said to last multiple decades, and a possible resale benefit, with pointers to the company's outdoor court options and online builder."
- },
- {
-  "type": "Article",
-  "title": "Gym Wall Padding: What to Consider Before Installation",
-  "url": "https://lonestargamecourts.com/gym-wall-padding-installation/",
-  "company": "lone-star-game-courts",
-  "builder": null,
-  "topic": "How-to & planning",
-  "sports": [
-   "Basketball",
-   "Indoor & gym floors"
-  ],
-  "views": null,
-  "date": null,
-  "score": 55,
-  "parts": {
-   "topic": 30,
-   "format": 12,
-   "engagement": 8,
-   "specificity": 0,
-   "freshness": 5
-  },
-  "text": "Explains what to consider before installing padding on gym walls. Covers site features such as doors, corners, columns and goals, what a quote should confirm, and a Laredo example where stone walls needed a separate framed mounting surface."
  },
  {
   "type": "Video",
@@ -2060,6 +2546,50 @@
    "freshness": 10
   },
   "text": "A rubber cushion under acrylic feels great on day one, but outdoors it's a very different floor by year ten."
+ },
+ {
+  "type": "Article",
+  "title": "Modular pickleball courts at a Texas RV stop",
+  "url": "/articles/pickleball-courts-at-an-rv-stop",
+  "company": "southwest-courts-floors",
+  "builder": "greg-dettman",
+  "topic": "Project showcase",
+  "sports": [
+   "Pickleball"
+  ],
+  "views": null,
+  "date": "2026-12-15",
+  "score": 53,
+  "parts": {
+   "topic": 20,
+   "format": 12,
+   "engagement": 8,
+   "specificity": 3,
+   "freshness": 10
+  },
+  "text": "Two modular pickleball courts went in at a new RV stop in Sweetwater, one of the first of its kind in Texas."
+ },
+ {
+  "type": "Article",
+  "title": "Bringing a 10-year-old gym floor back to life",
+  "url": "/articles/refreshing-a-ten-year-old-gym-floor",
+  "company": "southwest-courts-floors",
+  "builder": "greg-dettman",
+  "topic": "Project showcase",
+  "sports": [
+   "Indoor & gym floors"
+  ],
+  "views": null,
+  "date": "2026-12-15",
+  "score": 53,
+  "parts": {
+   "topic": 20,
+   "format": 12,
+   "engagement": 8,
+   "specificity": 3,
+   "freshness": 10
+  },
+  "text": "Before you replace a worn modular gym floor, try this. A Boys & Girls Club gym in Odessa was refreshed in place, and it plays like new."
  },
  {
   "type": "Video",
@@ -2107,6 +2637,122 @@
   "text": null
  },
  {
+  "type": "Article",
+  "title": "Amp Sports: turf, courts, cages and pickleball under one roof",
+  "url": "/articles/amp-sports-cleveland-multi-sport-facility",
+  "company": "sportscape-builders",
+  "builder": "jeff-chambers",
+  "topic": "Project showcase",
+  "sports": [
+   "Pickleball",
+   "Basketball",
+   "Volleyball"
+  ],
+  "views": null,
+  "date": "2026-12-15",
+  "score": 50,
+  "parts": {
+   "topic": 20,
+   "format": 12,
+   "engagement": 8,
+   "specificity": 0,
+   "freshness": 10
+  },
+  "text": "A Cleveland-area facility that covers basketball, volleyball, baseball and pickleball in one building, and how the pieces fit together."
+ },
+ {
+  "type": "Article",
+  "title": "A backyard court for six kids, from a mom who grew up on one",
+  "url": "/articles/backyard-court-for-a-family-of-eight",
+  "company": "austin-courts-floors",
+  "builder": "jt-dettman",
+  "topic": "Project showcase",
+  "sports": [
+   "Multi-sport"
+  ],
+  "views": null,
+  "date": "2026-12-15",
+  "score": 50,
+  "parts": {
+   "topic": 20,
+   "format": 12,
+   "engagement": 8,
+   "specificity": 0,
+   "freshness": 10
+  },
+  "text": "She grew up playing on a court in Austin. After moving back from Florida, she wanted the same for her six kids."
+ },
+ {
+  "type": "Article",
+  "title": "From batting cages to a multi-activity court: Lost Nation Sports Park",
+  "url": "/articles/lost-nation-sports-park-mac-court",
+  "company": "sportscape-builders",
+  "builder": "jeff-chambers",
+  "topic": "Project showcase",
+  "sports": [
+   "Pickleball",
+   "Basketball",
+   "Volleyball",
+   "Indoor & gym floors",
+   "Multi-sport"
+  ],
+  "views": null,
+  "date": "2026-12-15",
+  "score": 50,
+  "parts": {
+   "topic": 20,
+   "format": 12,
+   "engagement": 8,
+   "specificity": 0,
+   "freshness": 10
+  },
+  "text": "A customer since 1996 traded a large batting cage area for one indoor court that runs basketball, volleyball and pickleball. The hardest part was the floor underneath."
+ },
+ {
+  "type": "Article",
+  "title": "Replacing a worn snap-together floor at a Boys & Girls Club",
+  "url": "/articles/replacing-a-worn-snap-together-gym-floor",
+  "company": "sportscape-builders",
+  "builder": "jeff-chambers",
+  "topic": "Project showcase",
+  "sports": [
+   "Indoor & gym floors"
+  ],
+  "views": null,
+  "date": "2026-12-15",
+  "score": 50,
+  "parts": {
+   "topic": 20,
+   "format": 12,
+   "engagement": 8,
+   "specificity": 0,
+   "freshness": 10
+  },
+  "text": "Not all maple-look modular floors are equal. Here's what changed when a Cleveland-area club swapped its old snap-together tile for a modular maple floor."
+ },
+ {
+  "type": "Article",
+  "title": "A community center gym and a backyard training barn",
+  "url": "/articles/two-gyms-finished-the-same-week",
+  "company": "sportscape-builders",
+  "builder": "jeff-chambers",
+  "topic": "Project showcase",
+  "sports": [
+   "Indoor & gym floors"
+  ],
+  "views": null,
+  "date": "2026-12-16",
+  "score": 50,
+  "parts": {
+   "topic": 20,
+   "format": 12,
+   "engagement": 8,
+   "specificity": 0,
+   "freshness": 10
+  },
+  "text": "Two indoor floors finished the same week: a village gym with room left for chairs and tables, and a retired coach's home court with a batting cage and a floor logo for his son."
+ },
+ {
   "type": "FAQ",
   "title": "How long does it take to install a backyard court in St. Louis?",
   "url": "/companies/court-builders-stl#faq-1",
@@ -2149,6 +2795,51 @@
    "freshness": 5
   },
   "text": "The St. Louis metro, including St. Charles, O'Fallon, Chesterfield, Ballwin, Kirkwood, Webster Groves and Clayton, plus surrounding Missouri and Illinois communities."
+ },
+ {
+  "type": "FAQ",
+  "title": "Do court builders in Texas need a license?",
+  "url": "/companies/nexcourt#faq-5",
+  "company": "nexcourt",
+  "builder": null,
+  "topic": "Project showcase",
+  "sports": [
+   "Multi-sport"
+  ],
+  "views": null,
+  "date": null,
+  "score": 50,
+  "parts": {
+   "topic": 20,
+   "format": 10,
+   "engagement": 8,
+   "specificity": 7,
+   "freshness": 5
+  },
+  "text": "Texas does not license general contractors. NexCourt says it is bonded and insured, gets licensed where a city requires it, and uses only licensed electricians."
+ },
+ {
+  "type": "FAQ",
+  "title": "How long has Austin Courts & Floors been building courts?",
+  "url": "/companies/austin-courts-floors#faq-3",
+  "company": "austin-courts-floors",
+  "builder": null,
+  "topic": "Project showcase",
+  "sports": [
+   "Indoor & gym floors",
+   "Multi-sport"
+  ],
+  "views": null,
+  "date": null,
+  "score": 50,
+  "parts": {
+   "topic": 20,
+   "format": 10,
+   "engagement": 8,
+   "specificity": 7,
+   "freshness": 5
+  },
+  "text": "Since 1978. The company was formerly Sport Court of Austin and describes itself as the original and longest-operating court builder in Austin and Central Texas."
  },
  {
   "type": "Video",
@@ -2195,51 +2886,6 @@
    "freshness": 1
   },
   "text": null
- },
- {
-  "type": "FAQ",
-  "title": "Do court builders in Texas need a license?",
-  "url": "/companies/nexcourt#faq-5",
-  "company": "nexcourt",
-  "builder": null,
-  "topic": "Project showcase",
-  "sports": [
-   "Multi-sport"
-  ],
-  "views": null,
-  "date": null,
-  "score": 50,
-  "parts": {
-   "topic": 20,
-   "format": 10,
-   "engagement": 8,
-   "specificity": 7,
-   "freshness": 5
-  },
-  "text": "Texas does not license general contractors. NexCourt says it is bonded and insured, gets licensed where a city requires it, and uses only licensed electricians."
- },
- {
-  "type": "FAQ",
-  "title": "How long has Austin Courts & Floors been building courts?",
-  "url": "/companies/austin-courts-floors#faq-3",
-  "company": "austin-courts-floors",
-  "builder": null,
-  "topic": "Project showcase",
-  "sports": [
-   "Indoor & gym floors",
-   "Multi-sport"
-  ],
-  "views": null,
-  "date": null,
-  "score": 50,
-  "parts": {
-   "topic": 20,
-   "format": 10,
-   "engagement": 8,
-   "specificity": 7,
-   "freshness": 5
-  },
-  "text": "Since 1978. The company was formerly Sport Court of Austin and describes itself as the original and longest-operating court builder in Austin and Central Texas."
  },
  {
   "type": "Video",
@@ -2397,28 +3043,6 @@
   "text": "Legendary offers poured acrylic, cushioned acrylic, modular tile, turf and hardwood, chosen by sport and use."
  },
  {
-  "type": "Video",
-  "title": "CBA Sports Atlanta Hawks College Park Community Court",
-  "url": "https://www.youtube.com/watch?v=dSLPlFnqgqc",
-  "company": "cba-sports",
-  "builder": null,
-  "topic": "Project showcase",
-  "sports": [
-   "Basketball"
-  ],
-  "views": 181,
-  "date": "2021-04-18",
-  "score": 47,
-  "parts": {
-   "topic": 20,
-   "format": 15,
-   "engagement": 11,
-   "specificity": 0,
-   "freshness": 1
-  },
-  "text": null
- },
- {
   "type": "FAQ",
   "title": "What warranty comes with a NexCourt modular court?",
   "url": "/companies/nexcourt#faq-4",
@@ -2439,6 +3063,28 @@
    "freshness": 5
   },
   "text": "NexCourt's limited warranty covers the tile surfacing for 16 years."
+ },
+ {
+  "type": "Video",
+  "title": "CBA Sports Atlanta Hawks College Park Community Court",
+  "url": "https://www.youtube.com/watch?v=dSLPlFnqgqc",
+  "company": "cba-sports",
+  "builder": null,
+  "topic": "Project showcase",
+  "sports": [
+   "Basketball"
+  ],
+  "views": 181,
+  "date": "2021-04-18",
+  "score": 47,
+  "parts": {
+   "topic": 20,
+   "format": 15,
+   "engagement": 11,
+   "specificity": 0,
+   "freshness": 1
+  },
+  "text": null
  },
  {
   "type": "Video",
@@ -2637,6 +3283,50 @@
    "freshness": 10
   },
   "text": null
+ },
+ {
+  "type": "Article",
+  "title": "A new school auxiliary gym, from bare slab to game-ready",
+  "url": "/articles/new-school-aux-gym-with-walking-track",
+  "company": "sportscape-builders",
+  "builder": "jeff-chambers",
+  "topic": "Project showcase",
+  "sports": [
+   "Indoor & gym floors"
+  ],
+  "views": null,
+  "date": "2026-12-15",
+  "score": 42,
+  "parts": {
+   "topic": 12,
+   "format": 12,
+   "engagement": 8,
+   "specificity": 0,
+   "freshness": 10
+  },
+  "text": "A complete sports package for a new Ohio school gym, finished just in time for back to school, with a walking track lined around the edge."
+ },
+ {
+  "type": "Article",
+  "title": "A two-day gym floor at a Hill Country charter school",
+  "url": "/articles/two-day-gym-floor-at-a-charter-school",
+  "company": "lone-star-game-courts",
+  "builder": "eric-meyer",
+  "topic": "Project showcase",
+  "sports": [
+   "Indoor & gym floors"
+  ],
+  "views": null,
+  "date": "2026-12-15",
+  "score": 42,
+  "parts": {
+   "topic": 12,
+   "format": 12,
+   "engagement": 8,
+   "specificity": 0,
+   "freshness": 10
+  },
+  "text": "A high-gloss modular maple gym floor went in at Big Springs Charter School in Leakey, Texas, in just two days."
  },
  {
   "type": "Video",

@@ -35,6 +35,10 @@ const jsonld = {
   </div>
 
   <section class="wrap">
+    <div class="filters" role="group" aria-label="Rank by">
+      <button type="button" data-f="sort" data-v="" aria-pressed="true">Rank by score</button>
+      <button type="button" data-f="sort" data-v="views" aria-pressed="false">Most viewed</button>
+    </div>
     <div class="filters" role="group" aria-label="Format">
       <button type="button" data-f="type" data-v="" aria-pressed="true">All formats</button>
       {TYPES.map((t) => <button type="button" data-f="type" data-v={t} aria-pressed="false">{t === 'FAQ' ? 'FAQs' : t + 's'}</button>)}
@@ -51,7 +55,7 @@ const jsonld = {
         const who = i.builder ? `${builders[i.builder]} · ${companies[i.company]}` : companies[i.company];
         const ext = !i.url.startsWith('/');
         return (
-          <li data-type={i.type} data-sports={i.sports.join('|')}>
+          <li data-type={i.type} data-sports={i.sports.join('|')} data-url={i.url} data-yt={i.views ?? 0}>
             <span class="rk">{n + 1}</span>
             <a class="thumb" href={i.url} target={ext ? '_blank' : undefined} rel={ext ? 'noopener' : undefined} aria-hidden="true" tabindex="-1">
               {id ? <img src={`https://i.ytimg.com/vi/${id}/mqdefault.jpg`} alt="" loading="lazy" /> : <span class={`ph t-${i.type.toLowerCase()}`}>{i.type === 'FAQ' ? '?' : 'Aa'}</span>}
@@ -62,7 +66,8 @@ const jsonld = {
               <div class="meta">
                 <span class="ty">{i.type}</span><span>{i.topic}</span><span>{i.sports.join(', ')}</span>
                 <a href={i.builder ? `/builders/${i.builder}` : `/companies/${i.company}`}>{who}</a>
-                {i.views != null && <span>{i.views.toLocaleString('en-US')} views</span>}
+                {i.views != null && <span>{i.views.toLocaleString('en-US')} YouTube views</span>}
+                <span class="sv" hidden></span>
               </div>
             </div>
             <div class="sc" title={`Topic ${i.parts.topic} · Format ${i.parts.format} · Engagement ${i.parts.engagement} · Specificity ${i.parts.specificity} · Freshness ${i.parts.freshness}`}><b>{i.score}</b>score</div>
@@ -74,7 +79,8 @@ const jsonld = {
 
   <section class="wrap" id="scoring">
     <div class="sh"><h2>How we rank content</h2></div>
-    <p style="max-width:68ch">Buyers trust the companies that answer their questions honestly, especially the ones other builders avoid. So each piece is scored out of 100, weighted toward the topics buyers search for most.</p>
+    <p style="max-width:68ch"><b>Most viewed</b> ranks by real readers instead: views on Courts Illustrated (and clicks through to builders' own sites) plus YouTube views. Counts update within a minute.</p>
+    <p style="max-width:68ch">By default, buyers trust the companies that answer their questions honestly, especially the ones other builders avoid. So each piece is scored out of 100, weighted toward the topics buyers search for most.</p>
     <div class="how">
       <div><b>45<small> pts</small></b><h3>Topic</h3><p>Cost and pricing ranks highest, then problems and fixes, comparisons, "best of" guides, reviews and how-tos. Project showcases and promos rank lowest.</p></div>
       <div><b>20<small> pts</small></b><h3>Engagement</h3><p>Video views, on a log scale. Full marks at 10,000 views. Articles and FAQs get a neutral score until we can measure them.</p></div>
@@ -83,17 +89,41 @@ const jsonld = {
     </div>
   </section>
   <script is:inline>
-  const state = { type: '', sport: '' };
-  const rows = [...document.querySelectorAll('#best li')];
+  const state = { type: '', sport: '', sort: '' };
+  const list = document.getElementById('best');
+  const rows = [...list.querySelectorAll('li')];
+  rows.forEach((li, i) => { li.dataset.i = i; });
+  const key = (u) => u.startsWith('/') ? u.split('#')[0].replace(/\/$/, '') : u;
+  let views = {};
+  const total = (li) => (views[key(li.dataset.url)] || 0) + Number(li.dataset.yt || 0);
   function apply() {
+    const order = state.sort === 'views' ? [...rows].sort((a, b) => total(b) - total(a) || a.dataset.i - b.dataset.i) : rows;
+    order.forEach((li) => list.appendChild(li));
     let n = 0;
-    rows.forEach((li) => {
+    order.forEach((li) => {
       const ok = (!state.type || li.dataset.type === state.type) && (!state.sport || li.dataset.sports.split('|').includes(state.sport));
       li.hidden = !ok;
       if (ok) li.querySelector('.rk').textContent = ++n;
     });
-    document.getElementById('count').textContent = `${n} pieces · ranked by score`;
+    document.getElementById('count').textContent = `${n} pieces · ranked by ${state.sort === 'views' ? 'views' : 'score'}`;
   }
+  fetch('/api/views?all=1').then((r) => r.json()).then((v) => {
+    views = v || {};
+    rows.forEach((li) => {
+      const k = key(li.dataset.url), c = views[k];
+      if (!c) return;
+      const el = li.querySelector('.sv');
+      el.textContent = `${c.toLocaleString('en-US')} ${k.startsWith('/') ? 'site views' : 'clicks'}`;
+      el.hidden = false;
+    });
+    apply();
+  }).catch(() => {});
+  list.addEventListener('click', (e) => {
+    const a = e.target.closest('a[target="_blank"]');
+    if (!a) return;
+    const body = JSON.stringify({ key: a.href });
+    navigator.sendBeacon ? navigator.sendBeacon('/api/views', new Blob([body], { type: 'application/json' })) : fetch('/api/views', { method: 'POST', body, keepalive: true });
+  });
   document.querySelectorAll('[data-f]').forEach((b) => b.addEventListener('click', () => {
     state[b.dataset.f] = b.dataset.v;
     document.querySelectorAll(`[data-f="${b.dataset.f}"]`).forEach((x) => x.setAttribute('aria-pressed', x === b));

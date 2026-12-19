@@ -5,6 +5,7 @@ const ADMIN_EMAIL = 'jt@swcourts.com';
 const FROM = 'Courts Illustrated <notifications@courtsillustrated.com>';
 
 const SCHEMA = [
+  `CREATE TABLE IF NOT EXISTS page_views (key TEXT PRIMARY KEY, views INTEGER NOT NULL DEFAULT 0, updated_at TEXT)`,
   `CREATE TABLE IF NOT EXISTS contacts (
     id INTEGER PRIMARY KEY AUTOINCREMENT, created_at TEXT NOT NULL DEFAULT (datetime('now')),
     name TEXT, email TEXT, phone TEXT, zip TEXT, court_type TEXT, timeline TEXT, message TEXT,
@@ -453,8 +454,44 @@ async function handleAdminApi(request, env, url) {
   return json({ error: 'not found' }, 404);
 }
 
+// ---------- View counts ----------
+// Counts human page views of builder, company and article pages (counted by the Worker, no cookies),
+// plus clicks from the Best Of page to outside content (videos, builders' own blogs). Key = path or URL.
+const BOT = /bot|crawl|spider|slurp|preview|fetch|monitor|lighthouse|headless|curl|wget|python|httpclient|facebookexternalhit|embedly/i;
+const COUNTED = /^\/(builders|articles|companies)\/[a-z0-9-]+$/;
+async function addView(env, key) {
+  await ensureSchema(env.DB);
+  await env.DB.prepare("INSERT INTO page_views (key, views, updated_at) VALUES (?, 1, datetime('now')) ON CONFLICT(key) DO UPDATE SET views = views + 1, updated_at = datetime('now')").bind(key).run();
+}
+function isHumanPageView(request) {
+  const h = request.headers;
+  if (BOT.test(h.get('user-agent') || '')) return false;
+  if ((h.get('purpose') || h.get('sec-purpose') || '').includes('prefetch')) return false;
+  const dest = h.get('sec-fetch-dest');
+  return !dest || dest === 'document';
+}
+async function handleViews(request, env, url) {
+  if (request.method === 'POST') { // click on an outside link from Best Of
+    const b = await request.json().catch(() => ({}));
+    const key = clean(b.key, 500);
+    if (!/^https:\/\//.test(key) || BOT.test(request.headers.get('user-agent') || '')) return json({ ok: false }, 400);
+    await addView(env, key);
+    return json({ ok: true });
+  }
+  const keys = (url.searchParams.get('keys') || '').split(',').map((k) => k.trim()).filter(Boolean).slice(0, 300);
+  const out = {};
+  if (url.searchParams.get('all') === '1') {
+    const { results } = await env.DB.prepare('SELECT key, views FROM page_views').all();
+    for (const r of results) out[r.key] = r.views;
+  } else if (keys.length) {
+    const { results } = await env.DB.prepare(`SELECT key, views FROM page_views WHERE key IN (${keys.map(() => '?').join(',')})`).bind(...keys).all();
+    for (const r of results) out[r.key] = r.views;
+  }
+  return new Response(JSON.stringify(out), { headers: { 'content-type': 'application/json', 'cache-control': 'public, max-age=60' } });
+}
+
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     const p = url.pathname;
     if (url.hostname !== 'courtsillustrated.com' && url.hostname !== 'localhost') {
@@ -475,11 +512,16 @@ export default {
         if (p.startsWith('/api/admin/')) return await handleAdminApi(request, env, url);
         return new Response(ADMIN_HTML.replace('{{EMAIL}}', esc(who)), { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } });
       }
+      if (p === '/api/views') return await handleViews(request, env, url);
       if (p.startsWith('/api/')) return json({ error: 'not found' }, 404);
     } catch (e) {
       return json({ ok: false, error: 'Something went wrong. Please try again.' }, 500);
     }
-    return env.ASSETS.fetch(request);
+    const res = await env.ASSETS.fetch(request);
+    if (request.method === 'GET' && res.status === 200 && COUNTED.test(p) && isHumanPageView(request)) {
+      ctx.waitUntil(addView(env, p).catch(() => {}));
+    }
+    return res;
   },
   async scheduled(event, env, ctx) {
     ctx.waitUntil(sendDueReminders(env));

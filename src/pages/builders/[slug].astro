@@ -72,6 +72,7 @@ const jsonld = {
       <div><b>{written.length + d.posts.length}</b>Written content</div>
       <div><b>{d.videoIds.length}</b>Videos produced</div>
       <div><b>{d.reviews.length}</b>Reviews</div>
+      <div><b id="pv">–</b>Profile views</div>
     </div>
     {latest && <p class="fresh">Last active <b>{new Date(latest + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', year: 'numeric' })}</b></p>}
   </div>
@@ -149,9 +150,9 @@ const jsonld = {
     <section class="wrap" id="articles">
       <div class="sh"><h2>Written by {first}</h2></div>
       {written.length > 0 && (
-        <div class="posts">
+        <div class="posts" id="written">
           {written.map((a) => (
-            <a class="post" href={`/articles/${a.slug}`}><span class={`tag ${TAG[a.data.topic]}`}>{a.data.topic}</span><h3>{a.data.title}</h3><p>{a.data.dek}</p><span class="meta">{a.data.sports.join(' · ')}</span></a>
+            <a class="post" data-k={`/articles/${a.slug}`} href={`/articles/${a.slug}`}><span class={`tag ${TAG[a.data.topic]}`}>{a.data.topic}</span><h3>{a.data.title}</h3><p>{a.data.dek}</p><span class="meta">{a.data.sports.join(' · ')}<span class="vw"></span></span></a>
           ))}
         </div>
       )}
@@ -206,6 +207,15 @@ const jsonld = {
       <div class="empty">Customer reviews that mention {first} by name will appear here once they're checked against the original source.</div>
     )}
   </section>
+<script is:inline define:vars={{ me: `/builders/${b.slug}` }}>
+  const posts = [...document.querySelectorAll('#written [data-k]')];
+  fetch('/api/views?keys=' + [me, ...posts.map((p) => p.dataset.k)].join(',')).then((r) => r.json()).then((v) => {
+    const pv = document.getElementById('pv'); if (pv) pv.textContent = (v[me] || 0).toLocaleString('en-US');
+    posts.forEach((p) => { const n = v[p.dataset.k] || 0; p.querySelector('.vw').textContent = ` · ${n.toLocaleString('en-US')} view${n === 1 ? '' : 's'}`; p.dataset.n = n; });
+    const box = document.getElementById('written');
+    posts.sort((a, b) => b.dataset.n - a.dataset.n).forEach((p) => box.appendChild(p));
+  }).catch(() => {});
+</script>
 </Base>
 
 <style>
