@@ -52,7 +52,7 @@ const jsonld = {
       <p class="role">{d.dek}</p>
       <a class="byline" href={`/builders/${author.slug}`}>
         {author.data.photo && <img src={author.data.photo} alt="" width="48" height="48" />}
-        <span><b>{author.data.name}</b>{author.data.role}, {company.data.name} · {fmt(d.date)}</span>
+        <span><b>{author.data.name}</b>{author.data.role}, {company.data.name} · {fmt(d.date)}<span id="av"></span></span>
       </a>
     </div>
     <div class="wrap prose"><Content /></div>
@@ -75,6 +75,11 @@ const jsonld = {
   )}
 
   <ContactForm builder={author.slug} builderName={author.data.name} />
+<script is:inline>
+  fetch('/api/views?keys=' + location.pathname.replace(/\/$/, '')).then((r) => r.json()).then((v) => {
+    const n = Object.values(v)[0] || 0; if (n) document.getElementById('av').textContent = ` · ${n.toLocaleString('en-US')} view${n === 1 ? '' : 's'}`;
+  }).catch(() => {});
+</script>
 </Base>
 
 <style>
