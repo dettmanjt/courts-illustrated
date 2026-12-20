@@ -164,7 +164,7 @@ async function handleSubmit(request, env) {
   const c = { name: clean(b.name, 120), email: clean(b.email, 200), profile: clean(b.profile, 80).replace(/[^a-z0-9-]/g, ''),
     kind: clean(b.kind, 60), title: clean(b.title, 200), body: clean(b.body, 20000), youtube: clean(b.youtube, 300),
     approval: b.approval === 'trust' ? 'trust' : 'review' };
-  if (!isEmail(c.email)) return json({ ok: false, error: 'Please add a valid email.' }, 400);
+  if (!isEmail(c.email)) return json({ ok: false, error: c.email ? `"${c.email}" doesn't look like a full email address. Check it has an @ and ends in something like .com.` : 'Please add your email so we can match this to your profile.' }, 400);
   const voice = typeof b.voice === 'string' && /^data:audio\/[a-z0-9.+-]+(;codecs=[a-z0-9.,]+)?;base64,/i.test(b.voice) && b.voice.length <= 1_900_000 ? b.voice : '';
   if (!c.body && !c.youtube && !voice && !(b.photos || []).length) return json({ ok: false, error: 'Add some text, a voice memo, a YouTube link or a photo.' }, 400);
   const photos = validPhotos(b.photos, MAX_PHOTOS);
