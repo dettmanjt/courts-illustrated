@@ -6,6 +6,17 @@ topic: "Comparison"
 sports: ["Basketball", "Volleyball", "Pickleball", "Cheer"]
 date: "2026-12-22"
 published: true
+faqs:
+  - q: "Is wood or modular flooring better for a gym?"
+    a: "Hardwood is the top choice for competitive basketball, with excellent shock absorption and ball response, but it needs yearly recoating, refinishing every 7 to 10 years and strict climate control. Modular tile suits multi-sport and multi-purpose gyms because it installs fast, needs almost no maintenance and isn't affected by moisture or temperature."
+  - q: "How much does a hardwood gym floor cost compared to modular?"
+    a: "A maple hardwood floor typically costs $58,000 to $184,800 to install, plus about $0.50 per square foot to recoat every year and $3.50 or more per square foot to sand and refinish every 7 to 10 years. A modular tile gym floor runs about $9 to $15 per square foot with very little ongoing maintenance cost."
+  - q: "How long does a modular gym floor last?"
+    a: "With proper care, a modular gym floor can last up to 30 years, and it never needs refinishing. Damaged tiles can be replaced one at a time."
+  - q: "Can you use an auto scrubber on a wood gym floor?"
+    a: "No. Auto scrubbers and any machine that puts water on the floor can void a wood floor's warranty, dull the finish and cause cupping and swelling. Wood floors should be dust-mopped daily. Modular floors can be cleaned with a walk-behind auto scrubber and a red pad."
+  - q: "What temperature and humidity does a wood gym floor need?"
+    a: "Keep a wood gym floor between 55 and 75 degrees Fahrenheit and 35 to 50 percent humidity, which usually means running HVAC year-round. Modular floors aren't damaged by heat, cold or humidity."
 ---
 
 Have you ever fallen on bare concrete? If you have, you probably still remember it: scraped knees, elbows or worse. Now imagine every sport being played on concrete. Concrete is a necessary base, but the floor you put on top of it is what keeps players safe and performing well in basketball, volleyball, cheer, tennis and everything else.

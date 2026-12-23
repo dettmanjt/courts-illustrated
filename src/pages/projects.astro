@@ -24,8 +24,10 @@ for (const c of companies) {
   }
 }
 const types = [...new Set(shots.map((s) => s.type))].sort();
+const jsonld = { '@context': 'https://schema.org', '@type': 'ImageGallery', name: 'Court project gallery', url: new URL('/projects', Astro.site).href,
+  image: shots.slice(0, 60).map((s) => ({ '@type': 'ImageObject', contentUrl: new URL(s.src, Astro.site).href, name: s.title, description: `${s.type} court${s.region ? ' in ' + s.region : ''} by ${s.who || s.co}`, creator: { '@type': s.who ? 'Person' : 'Organization', name: s.who || s.co } })) };
 ---
-<Base title="Court project gallery | Courts Illustrated" description="Photos of real courts built by verified Courts Illustrated builders: pickleball, tennis, basketball, volleyball, multi-sport and more. See who built each one.">
+<Base title="Court project gallery | Courts Illustrated" description="Photos of real courts built by verified Courts Illustrated builders: pickleball, tennis, basketball, volleyball, multi-sport and more. See who built each one." jsonld={jsonld}>
   <div class="mast wrap">
     <div class="eyebrow">Project gallery</div>
     <h1>Courts our builders built</h1>

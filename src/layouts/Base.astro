@@ -1,6 +1,9 @@
 ---
 interface Props { title: string; description: string; jsonld?: object; noindex?: boolean }
-const { title, description, jsonld, noindex = false } = Astro.props;
+const { title: rawTitle, description: rawDesc, jsonld, noindex = false } = Astro.props;
+// Keep titles and descriptions inside what Google shows: drop the brand suffix when long, cut descriptions on a word.
+const title = rawTitle.length > 65 ? rawTitle.replace(/ \| Courts Illustrated$/, '') : rawTitle;
+const description = rawDesc.length > 160 ? rawDesc.slice(0, 157).replace(/[\s,;:.]+\S*$/, '') + '…' : rawDesc;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 <!doctype html>
