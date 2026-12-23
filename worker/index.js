@@ -389,14 +389,7 @@ function csv(rows) {
   return [cols.join(','), ...rows.map((r) => cols.map((c) => q(r[c])).join(','))].join('\n');
 }
 
-async function handleAdminApi(request, env, url) {
-  const path = url.pathname.replace('/api/admin/', '');
-  if (path === 'counts') {
-    const out = {};
-    for (const [k, t] of Object.entries(TABLES)) out[k] = (await env.DB.prepare(`SELECT COUNT(*) n FROM ${t} WHERE status = 'new'`).first()).n;
-    return json(out);
-  }
-  if (path === 'dashboard') {
+async function dashboardData(env) {
     const q = async (sql, ...b) => (await env.DB.prepare(sql).bind(...b).all()).results;
     const one = async (sql) => (await env.DB.prepare(sql).first()).n;
     const since = (t, d) => one(`SELECT COUNT(*) n FROM ${t} WHERE created_at >= datetime('now', '-${d} days')`);
@@ -425,8 +418,58 @@ async function handleAdminApi(request, env, url) {
         broadcasts: await one('SELECT COUNT(*) n FROM broadcasts WHERE sent_at IS NOT NULL'),
       },
     };
+    return out;
+}
+
+async function sendWeeklySummary(env) {
+  if (!env.RESEND_API_KEY) return;
+  const d = await dashboardData(env);
+  const wk = async (sql) => (await env.DB.prepare(sql).first()).n;
+  const prev = await wk("SELECT COALESCE(SUM(views),0) n FROM views_daily WHERE key NOT LIKE 'http%' AND day BETWEEN date('now','-13 days') AND date('now','-7 days')");
+  const n = (x) => Number(x || 0).toLocaleString('en-US');
+  const chg = prev ? ` (${d.views.d7 >= prev ? '+' : ''}${Math.round((d.views.d7 - prev) / prev * 100)}% vs prior week)` : '';
+  const p = d.pipeline;
+  const row = (l, v) => `<tr><td style="padding:6px 12px 6px 0;color:#666">${l}</td><td style="padding:6px 0;font-weight:700">${v}</td></tr>`;
+  const top = (t, rows, k, lab) => `<h3 style="margin:22px 0 6px;font-size:15px">${t}</h3>` + (rows.length
+    ? '<ol style="margin:0;padding-left:20px">' + rows.slice(0, 5).map((r) => `<li>${lab(r)} <span style="color:#666">· ${n(r[k])}</span></li>`).join('') + '</ol>'
+    : '<p style="color:#666;margin:0">No data yet.</p>');
+  const lk = (r) => `<a href="${r.key.startsWith('http') ? esc(r.key) : 'https://courtsillustrated.com' + esc(r.key)}">${esc(r.key.replace(/^\/(builders|articles|companies)\//, '').replace(/^https?:\/\/(www\.)?/, ''))}</a>`;
+  const html = `<div style="font:15px/1.5 -apple-system,'Segoe UI',Arial,sans-serif;color:#111;max-width:600px">
+<div style="background:#111;color:#fff;padding:14px 18px;font-weight:700;letter-spacing:.06em;text-transform:uppercase">Courts Illustrated · Weekly report</div>
+<div style="padding:16px 18px;border:1px solid #ddd;border-top:0">
+<h2 style="margin:0 0 4px;font-size:20px">${n(d.views.d7)} page views this week${chg}</h2>
+<p style="margin:0 0 12px;color:#666">${n(d.leads.d7)} homeowner leads this week · ${n(d.leads.d30)} in the last 30 days</p>
+<table style="border-collapse:collapse">${[
+    row('Page views · 30 days', n(d.views.d30)),
+    row('Lead rate · 30 days', d.views.d30 ? (d.leads.d30 / d.views.d30 * 100).toFixed(1) + '%' : '–'),
+    row('Outbound clicks · 30 days', n(d.views.clicks30)),
+    row('Builder sign-ups · 30 days', n(p.joins30)),
+    row('Content submitted · 30 days', n(p.content30)),
+    row('Reviews · 30 days', n(p.reviews30)),
+    row('Email subscribers', `${n(p.members)} (+${n(p.members30)} in 30 days)`),
+  ].join('')}</table>
+${top('Top builder profiles · 30 days', d.topBuilders, 'views', lk)}
+${top('Top articles · 30 days', d.topArticles, 'views', lk)}
+${top('Where visitors come from · 30 days', d.referrers, 'views', (r) => esc(r.host))}
+${top('Leads by builder · 30 days', d.leadsByBuilder, 'n', (r) => esc(r.builder))}
+<p style="margin:24px 0 0"><a href="https://courtsillustrated.com/admin" style="background:#0f8a80;color:#fff;padding:10px 16px;text-decoration:none;font-weight:700">Open the full dashboard</a></p>
+</div></div>`;
+  await fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: { authorization: `Bearer ${env.RESEND_API_KEY}`, 'content-type': 'application/json' },
+    body: JSON.stringify({ from: env.MAIL_FROM || FROM, to: [env.ADMIN_EMAIL || ADMIN_EMAIL], subject: `CI weekly: ${n(d.views.d7)} views, ${n(d.leads.d7)} leads`, html }),
+  });
+}
+
+async function handleAdminApi(request, env, url) {
+  const path = url.pathname.replace('/api/admin/', '');
+  if (path === 'counts') {
+    const out = {};
+    for (const [k, t] of Object.entries(TABLES)) out[k] = (await env.DB.prepare(`SELECT COUNT(*) n FROM ${t} WHERE status = 'new'`).first()).n;
     return json(out);
   }
+  if (path === 'dashboard') return json(await dashboardData(env));
+  if (path === 'weekly-now' && request.method === 'POST') { await sendWeeklySummary(env); return json({ ok: true }); }
   if (path === 'list' || path === 'export') {
     const table = TABLES[url.searchParams.get('type')];
     if (!table) return json({ error: 'bad type' }, 400);
@@ -565,6 +608,7 @@ export default {
   },
   async scheduled(event, env, ctx) {
     ctx.waitUntil(sendDueReminders(env));
+    if (new Date(event.scheduledTime).getUTCDay() === 1) ctx.waitUntil(ensureSchema(env.DB).then(() => sendWeeklySummary(env)).catch(() => {}));
   },
 };
 
@@ -702,7 +746,8 @@ async function loadDash(){
     list('Leads by builder · 30 days',d.leadsByBuilder,'n',r=>esc(r.builder))+
     list('Top company pages · 30 days',d.topCompanies,'views',link)+
     list('Top outbound clicks · 30 days',d.topClicks,'views',link)+
-    '</div><p class="meta">Counts real visitors to builder, article and company pages (bots filtered). Daily history started Dec 23, 2026.</p>';
+    '</div><p class="meta">Counts real visitors to builder, article and company pages (bots filtered). Daily history started Dec 23, 2026. A summary is emailed every Monday morning.</p><p><button class="btn" id="wk">Email me this week&rsquo;s report now</button> <span class="saved" id="wks"></span></p>';
+  document.getElementById('wk').onclick=async()=>{const r=await fetch('/api/admin/weekly-now',{method:'POST'});document.getElementById('wks').textContent=r.ok?'Sent.':'Could not send.';};
 }
 async function loadEmails(){
   const list=await (await fetch('/api/admin/builder-emails')).json();
