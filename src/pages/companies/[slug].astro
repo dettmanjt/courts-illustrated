@@ -68,7 +68,7 @@ const facts = [
   ['Service area', c.serviceCities.length ? c.serviceCities.join(', ') : c.region],
 ].filter(([, v]) => v);
 ---
-<Base title={`${c.name}, court builder in ${c.region} | Courts Illustrated`} description={c.blurb} jsonld={jsonld}>
+<Base title={[`${c.name}, court builder in ${c.region}`, `${c.name}: court builder, ${c.region.split(/,| & /)[0]}`, c.name].find((t) => t.length <= 65) ?? c.name} description={c.blurb} jsonld={jsonld}>
   <div class="mast wrap">
     <div class="eyebrow">Company Profile · {c.region}</div>
     <h1>{c.name}</h1>

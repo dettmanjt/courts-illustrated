@@ -18,6 +18,10 @@ const more = (await getCollection('articles', (x) => x.data.published && x.slug 
 const TAG: Record<string, string> = { Cost: 't-cost', Comparison: 't-compare', Problems: 't-problems', 'How it works': 't-how' };
 const fmt = (s: string) => new Date(s + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
 
+// Q&As: explicit faqs, plus any question-style heading with the paragraph under it.
+const strip = (t: string) => t.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/[*_`]/g, '').trim();
+const auto = [...a.body.matchAll(/^#{2,3} (.+\?)\s*\n+([^#\n-][^\n]+)/gm)].map((m) => ({ q: strip(m[1]), a: strip(m[2]) }));
+const faqs = [...d.faqs, ...auto.filter((x) => !d.faqs.some((f) => f.q === x.q))];
 const jsonld = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -28,6 +32,8 @@ const jsonld = {
       url,
       mainEntityOfPage: url,
       datePublished: d.date,
+      dateModified: d.date,
+      keywords: [d.topic, ...d.sports].join(', '),
       author: { '@type': 'Person', name: author.data.name, jobTitle: author.data.role, url: new URL(`/builders/${author.slug}`, Astro.site).href },
       publisher: { '@type': 'Organization', name: 'Courts Illustrated', url: new URL('/', Astro.site).href, logo: new URL('/apple-touch-icon.png', Astro.site).href },
       image: d.steps.length ? new URL(d.steps[d.steps.length - 1].src, Astro.site).href : author.data.photo ? new URL(author.data.photo, Astro.site).href : undefined,
@@ -41,6 +47,7 @@ const jsonld = {
         { '@type': 'ListItem', position: 3, name: d.title },
       ],
     },
+    ...(faqs.length ? [{ '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }] : []),
   ],
 };
 ---
@@ -56,6 +63,12 @@ const jsonld = {
       </a>
     </div>
     <div class="wrap prose"><Content /></div>
+    {d.faqs.length > 0 && (
+      <section class="wrap prose" id="quick-answers">
+        <h2>Quick answers</h2>
+        {d.faqs.map((f) => <><h3>{f.q}</h3><p>{f.a}</p></>)}
+      </section>
+    )}
     {d.steps.length > 0 && (
       <ol class="wrap steps">
         {d.steps.map((st, i) => (

@@ -59,7 +59,7 @@ const jsonld = {
   },
 };
 ---
-<Base title={`${d.name}, ${d.role} at ${c.name} | Courts Illustrated`} description={`${d.name} is ${/^[AEIOU]/.test(d.role) ? 'an' : 'a'} ${d.role} at ${c.name}, building courts in ${c.region}.${d.years ? ` ${d.years} years building courts.` : ''}${d.videos ? ` ${d.videos} videos.` : ''} Profile, videos and how to reach them.`} jsonld={jsonld}>
+<Base title={[`${d.name}, ${d.role} at ${c.name} | Courts Illustrated`, `${d.name}, ${d.role} at ${c.name}`, `${d.name}, ${c.name} | Courts Illustrated`, `${d.name}, ${c.name}`].find((t) => t.length <= 65) ?? d.name} description={`${d.name} is ${/^[AEIOU]/.test(d.role) ? 'an' : 'a'} ${d.role} at ${c.name}, building courts in ${c.region}.${d.years ? ` ${d.years} years building courts.` : ''}${d.videos ? ` ${d.videos} videos.` : ''} Profile, videos and how to reach them.`} jsonld={jsonld}>
   <div class="mast wrap">
     <div class="eyebrow">Builder Profile · {c.region}</div>
     <h1>{d.name}</h1>

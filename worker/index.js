@@ -7,6 +7,7 @@ const FROM = 'Courts Illustrated <notifications@courtsillustrated.com>';
 const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS page_views (key TEXT PRIMARY KEY, views INTEGER NOT NULL DEFAULT 0, updated_at TEXT)`,
   `CREATE TABLE IF NOT EXISTS views_daily (day TEXT NOT NULL, key TEXT NOT NULL, views INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (day, key))`,
+  `CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v TEXT)`,
   `CREATE TABLE IF NOT EXISTS referrers_daily (day TEXT NOT NULL, host TEXT NOT NULL, views INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (day, host))`,
   `CREATE TABLE IF NOT EXISTS contacts (
     id INTEGER PRIMARY KEY AUTOINCREMENT, created_at TEXT NOT NULL DEFAULT (datetime('now')),
@@ -608,7 +609,13 @@ export default {
   },
   async scheduled(event, env, ctx) {
     ctx.waitUntil(sendDueReminders(env));
-    if (new Date(event.scheduledTime).getUTCDay() === 1) ctx.waitUntil(ensureSchema(env.DB).then(() => sendWeeklySummary(env)).catch(() => {}));
+    ctx.waitUntil((async () => {
+      await ensureSchema(env.DB);
+      const last = await env.DB.prepare("SELECT v FROM meta WHERE k = 'weekly_sent'").first();
+      if (new Date(event.scheduledTime).getUTCDay() !== 1 && last) return; // Mondays, plus one first run right away
+      await sendWeeklySummary(env);
+      await env.DB.prepare("INSERT INTO meta (k, v) VALUES ('weekly_sent', datetime('now')) ON CONFLICT(k) DO UPDATE SET v = excluded.v").run();
+    })().catch(() => {}));
   },
 };
 

@@ -10,6 +10,8 @@ export const GET: APIRoute = async ({ site }) => {
   const live = new Set(companies.map((c) => c.slug));
   const builders = (await getCollection('builders', (b) => b.data.published && live.has(b.data.company.slug)))
     .sort((a, b) => score(b.data).total - score(a.data).total);
+  const arts = (await getCollection('articles', (a) => a.data.published)).sort((a, b) => b.data.date.localeCompare(a.data.date));
+  const names = Object.fromEntries(builders.map((b) => [b.slug, b.data.name]));
   const lines = [
     '# Courts Illustrated',
     '',
@@ -32,6 +34,13 @@ export const GET: APIRoute = async ({ site }) => {
     '',
     '## Published court pricing (as stated by each builder)',
     ...companies.flatMap((c) => c.data.prices.map((p) => `- ${c.data.name} (${c.data.region}): ${p.label}: ${p.text}`)),
+    '',
+    '## Articles by verified builders',
+    ...arts.map((a) => `- [${a.data.title}](${base}/articles/${a.slug}): ${a.data.dek} (${names[a.data.author.slug] ?? a.data.author.slug}, ${a.data.topic}, ${a.data.date})`),
+    '',
+    '## Buyer questions answered',
+    ...arts.flatMap((a) => a.data.faqs.map((f) => `- Q: ${f.q} A: ${f.a} [Source](${base}/articles/${a.slug})`)),
+    ...builders.flatMap((b) => (b.data.faqs || []).map((f: any) => `- Q: ${f.q} A: ${f.a} [Source](${base}/builders/${b.slug})`)),
     '',
     '## Best content (ranked)',
     `- [Full ranked list](${base}/best)`,

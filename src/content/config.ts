@@ -101,6 +101,8 @@ const articles = defineCollection({
     date: z.string(),              // YYYY-MM-DD published
     // Optional photo sequence (before → after), shown in order under the text.
     steps: z.array(z.object({ src: z.string(), label: z.string(), caption: z.string() })).default([]),
+    // Short buyer Q&As shown under the article and marked up as FAQPage for search and AI answers.
+    faqs: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
     published: z.boolean().default(true),
   }),
 });
