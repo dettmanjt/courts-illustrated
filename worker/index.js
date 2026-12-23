@@ -6,6 +6,8 @@ const FROM = 'Courts Illustrated <notifications@courtsillustrated.com>';
 
 const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS page_views (key TEXT PRIMARY KEY, views INTEGER NOT NULL DEFAULT 0, updated_at TEXT)`,
+  `CREATE TABLE IF NOT EXISTS views_daily (day TEXT NOT NULL, key TEXT NOT NULL, views INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (day, key))`,
+  `CREATE TABLE IF NOT EXISTS referrers_daily (day TEXT NOT NULL, host TEXT NOT NULL, views INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (day, host))`,
   `CREATE TABLE IF NOT EXISTS contacts (
     id INTEGER PRIMARY KEY AUTOINCREMENT, created_at TEXT NOT NULL DEFAULT (datetime('now')),
     name TEXT, email TEXT, phone TEXT, zip TEXT, court_type TEXT, timeline TEXT, message TEXT,
@@ -394,6 +396,37 @@ async function handleAdminApi(request, env, url) {
     for (const [k, t] of Object.entries(TABLES)) out[k] = (await env.DB.prepare(`SELECT COUNT(*) n FROM ${t} WHERE status = 'new'`).first()).n;
     return json(out);
   }
+  if (path === 'dashboard') {
+    const q = async (sql, ...b) => (await env.DB.prepare(sql).bind(...b).all()).results;
+    const one = async (sql) => (await env.DB.prepare(sql).first()).n;
+    const since = (t, d) => one(`SELECT COUNT(*) n FROM ${t} WHERE created_at >= datetime('now', '-${d} days')`);
+    const pages = "key NOT LIKE 'http%'";
+    const out = {
+      views: {
+        d7: await one(`SELECT COALESCE(SUM(views),0) n FROM views_daily WHERE ${pages} AND day >= date('now','-6 days')`),
+        d30: await one(`SELECT COALESCE(SUM(views),0) n FROM views_daily WHERE ${pages} AND day >= date('now','-29 days')`),
+        total: await one(`SELECT COALESCE(SUM(views),0) n FROM page_views WHERE ${pages}`),
+        clicks30: await one(`SELECT COALESCE(SUM(views),0) n FROM views_daily WHERE key LIKE 'http%' AND day >= date('now','-29 days')`),
+      },
+      daily: await q(`SELECT day, SUM(views) views FROM views_daily WHERE ${pages} AND day >= date('now','-29 days') GROUP BY day ORDER BY day`),
+      topBuilders: await q(`SELECT key, SUM(views) views FROM views_daily WHERE key LIKE '/builders/%' AND day >= date('now','-29 days') GROUP BY key ORDER BY views DESC LIMIT 10`),
+      topArticles: await q(`SELECT key, SUM(views) views FROM views_daily WHERE key LIKE '/articles/%' AND day >= date('now','-29 days') GROUP BY key ORDER BY views DESC LIMIT 10`),
+      topCompanies: await q(`SELECT key, SUM(views) views FROM views_daily WHERE key LIKE '/companies/%' AND day >= date('now','-29 days') GROUP BY key ORDER BY views DESC LIMIT 10`),
+      topClicks: await q(`SELECT key, SUM(views) views FROM views_daily WHERE key LIKE 'http%' AND day >= date('now','-29 days') GROUP BY key ORDER BY views DESC LIMIT 10`),
+      referrers: await q(`SELECT host, SUM(views) views FROM referrers_daily WHERE day >= date('now','-29 days') GROUP BY host ORDER BY views DESC LIMIT 10`),
+      leads: { d7: await since('contacts', 7), d30: await since('contacts', 30), total: await one('SELECT COUNT(*) n FROM contacts') },
+      leadsByBuilder: await q(`SELECT COALESCE(NULLIF(builder,''),'(none)') builder, COUNT(*) n FROM contacts WHERE created_at >= datetime('now','-30 days') GROUP BY 1 ORDER BY n DESC LIMIT 10`),
+      pipeline: {
+        joins30: await since('builder_submissions', 30), joinsTotal: await one('SELECT COUNT(*) n FROM builder_submissions'),
+        content30: await since('content_submissions', 30), contentTotal: await one('SELECT COUNT(*) n FROM content_submissions'),
+        reviews30: await since('ci_reviews', 30), reviewsTotal: await one('SELECT COUNT(*) n FROM ci_reviews'),
+        asks30: await since('review_asks', 30),
+        members: await one('SELECT COUNT(*) n FROM members WHERE subscribed = 1'), members30: await since('members', 30),
+        broadcasts: await one('SELECT COUNT(*) n FROM broadcasts WHERE sent_at IS NOT NULL'),
+      },
+    };
+    return json(out);
+  }
   if (path === 'list' || path === 'export') {
     const table = TABLES[url.searchParams.get('type')];
     if (!table) return json({ error: 'bad type' }, 400);
@@ -459,9 +492,16 @@ async function handleAdminApi(request, env, url) {
 // plus clicks from the Best Of page to outside content (videos, builders' own blogs). Key = path or URL.
 const BOT = /bot|crawl|spider|slurp|preview|fetch|monitor|lighthouse|headless|curl|wget|python|httpclient|facebookexternalhit|embedly/i;
 const COUNTED = /^\/(builders|articles|companies)\/[a-z0-9-]+$/;
-async function addView(env, key) {
+async function addView(env, key, referer = '') {
   await ensureSchema(env.DB);
-  await env.DB.prepare("INSERT INTO page_views (key, views, updated_at) VALUES (?, 1, datetime('now')) ON CONFLICT(key) DO UPDATE SET views = views + 1, updated_at = datetime('now')").bind(key).run();
+  let host = 'Direct / unknown';
+  try { if (referer) { const h = new URL(referer).hostname.replace(/^www\./, ''); host = h === 'courtsillustrated.com' ? '' : h; } } catch {}
+  const stmts = [
+    env.DB.prepare("INSERT INTO page_views (key, views, updated_at) VALUES (?, 1, datetime('now')) ON CONFLICT(key) DO UPDATE SET views = views + 1, updated_at = datetime('now')").bind(key),
+    env.DB.prepare("INSERT INTO views_daily (day, key, views) VALUES (date('now'), ?, 1) ON CONFLICT(day, key) DO UPDATE SET views = views + 1").bind(key),
+  ];
+  if (host && !key.startsWith('http')) stmts.push(env.DB.prepare("INSERT INTO referrers_daily (day, host, views) VALUES (date('now'), ?, 1) ON CONFLICT(day, host) DO UPDATE SET views = views + 1").bind(host));
+  await env.DB.batch(stmts);
 }
 function isHumanPageView(request) {
   const h = request.headers;
@@ -519,7 +559,7 @@ export default {
     }
     const res = await env.ASSETS.fetch(request);
     if (request.method === 'GET' && res.status === 200 && COUNTED.test(p) && isHumanPageView(request)) {
-      ctx.waitUntil(addView(env, p).catch(() => {}));
+      ctx.waitUntil(addView(env, p, request.headers.get('referer') || '').catch(() => {}));
     }
     return res;
   },
@@ -551,21 +591,28 @@ main{padding:16px 20px 40px}.bar{display:flex;gap:10px;align-items:center;margin
 .pill.new{background:var(--accent);color:#fff}.empty{color:var(--mute);padding:30px 0}
 table{border-collapse:collapse;width:100%;max-width:640px}td,th{text-align:left;padding:6px;border-bottom:1px solid var(--line)}
 .saved{color:var(--accent);font-size:13px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin-bottom:14px}
+.kpi{background:#fff;border:1px solid var(--line);padding:12px 14px}.kpi b{display:block;font-size:28px;line-height:1.1}.kpi i{font-style:normal;color:var(--mute);font-size:12px;text-transform:uppercase;letter-spacing:.06em}.kpi small{color:var(--mute);font-size:12px;display:block}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px}.dgrid h3{margin:0 0 8px;font-size:15px}
+.bars{display:flex;align-items:flex-end;gap:3px;height:140px;padding-top:8px}.bars div{flex:1;background:var(--accent);min-height:2px;position:relative}
+.hb{display:grid;grid-template-columns:1fr 60px;gap:4px 8px;font-size:14px;align-items:center}.hb span{overflow-wrap:anywhere}.hb em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.hb .tr{grid-column:1/-1;height:4px;background:#eee;margin-bottom:4px}.hb .tr div{height:4px;background:var(--accent)}
 nav .cnt{display:inline-block;min-width:20px;padding:0 6px;margin-left:6px;border-radius:99px;background:#d93636;color:#fff;font-size:12px;font-weight:700;line-height:20px;text-align:center}
 .thumbs{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0;align-items:center}.thumbs img{width:140px;height:105px;object-fit:cover;border:1px solid var(--line)}
 </style></head><body>
 <header><b>Courts Illustrated CRM</b><span>Signed in as {{EMAIL}}</span></header>
-<nav><button data-t="contacts" aria-pressed="true">Contacts</button><button data-t="builders" aria-pressed="false">Builder submissions</button><button data-t="changes" aria-pressed="false">Change requests</button><button data-t="content" aria-pressed="false">Content</button><button data-t="reviews" aria-pressed="false">Reviews</button><button data-t="emails" aria-pressed="false">Builder emails</button><button data-t="members" aria-pressed="false">Members</button><button data-t="send" aria-pressed="false">Send email</button></nav>
+<nav><button data-t="dash" aria-pressed="true">Dashboard</button><button data-t="contacts" aria-pressed="false">Contacts</button><button data-t="builders" aria-pressed="false">Builder submissions</button><button data-t="changes" aria-pressed="false">Change requests</button><button data-t="content" aria-pressed="false">Content</button><button data-t="reviews" aria-pressed="false">Reviews</button><button data-t="emails" aria-pressed="false">Builder emails</button><button data-t="members" aria-pressed="false">Members</button><button data-t="send" aria-pressed="false">Send email</button></nav>
 <main id="main"></main>
 <script>
 const STATUSES=${JSON.stringify(STATUSES)};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const link=v=>/^https?:\\/\\//.test(v)?'<a href="'+esc(v)+'" target="_blank" rel="noopener">'+esc(v)+'</a>':esc(v);
-let tab='contacts',rows=[],filter='open';
+let tab='dash',rows=[],filter='open';
 const main=document.getElementById('main');
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-pressed',x===b));load();});
 async function load(){
   counts();
+  if(tab==='dash')return loadDash();
   if(tab==='emails')return loadEmails();
   if(tab==='members')return loadMembers();
   if(tab==='send')return loadSend();
@@ -626,6 +673,36 @@ async function save(id,patch,el){
   el.querySelector('.saved').textContent=res.ok?'Saved':'Save failed';
   const r=rows.find(x=>x.id===id);if(res.ok&&r)Object.assign(r,patch);
   if(patch.status){counts();el.querySelector('.pill').textContent=patch.status;el.querySelector('.pill').className='pill '+patch.status;}
+}
+async function loadDash(){
+  const m=document.getElementById('main');m.innerHTML='<p class="meta">Loading…</p>';
+  const d=await (await fetch('/api/admin/dashboard')).json();
+  const f=n=>Number(n||0).toLocaleString('en-US');
+  const conv=d.views.d30?((d.leads.d30/d.views.d30)*100).toFixed(1)+'%':'–';
+  const kpi=(v,l,s)=>'<div class="kpi"><i>'+l+'</i><b>'+v+'</b>'+(s?'<small>'+s+'</small>':'')+'</div>';
+  const days=[];for(let i=29;i>=0;i--){const t=new Date(Date.now()-i*864e5).toISOString().slice(0,10);days.push(t);}
+  const byDay={};d.daily.forEach(r=>byDay[r.day]=r.views);const mx=Math.max(1,...days.map(x=>byDay[x]||0));
+  const bars='<div class="bars">'+days.map(x=>'<div title="'+x+': '+f(byDay[x])+' views" style="height:'+((byDay[x]||0)/mx*100)+'%"></div>').join('')+'</div><div class="meta" style="display:flex;justify-content:space-between"><span>'+days[0]+'</span><span>today</span></div>';
+  const list=(t,rows,k,lab)=>{const top=Math.max(1,...rows.map(r=>r[k]));return '<div class="card"><h3>'+t+'</h3>'+(rows.length?'<div class="hb">'+rows.map(r=>{const name=lab(r);return '<span>'+name+'</span><em>'+f(r[k])+'</em><div class="tr"><div style="width:'+(r[k]/top*100)+'%"></div></div>';}).join('')+'</div>':'<p class="empty" style="padding:8px 0">No data yet.</p>')+'</div>';};
+  const link=r=>'<a href="'+esc(r.key)+'" target="_blank">'+esc(r.key.replace(/^\\/(builders|articles|companies)\\//,'').replace(/^https?:\\/\\/(www\\.)?/,''))+'</a>';
+  const p=d.pipeline;
+  m.innerHTML='<div class="kpis">'+
+    kpi(f(d.views.d7),'Page views · 7 days')+kpi(f(d.views.d30),'Page views · 30 days','All time: '+f(d.views.total))+
+    kpi(f(d.leads.d30),'Homeowner leads · 30 days','7 days: '+f(d.leads.d7)+' · all time: '+f(d.leads.total))+
+    kpi(conv,'Lead rate · 30 days','Leads per page view')+
+    kpi(f(d.views.clicks30),'Outbound clicks · 30 days','To videos and builder sites')+
+    kpi(f(p.joins30),'Builder sign-ups · 30 days','All time: '+f(p.joinsTotal))+
+    kpi(f(p.content30),'Content submitted · 30 days','All time: '+f(p.contentTotal))+
+    kpi(f(p.reviews30),'Reviews · 30 days','All time: '+f(p.reviewsTotal)+' · review asks: '+f(p.asks30))+
+    kpi(f(p.members),'Email subscribers','+'+f(p.members30)+' in 30 days · '+f(p.broadcasts)+' sends')+
+    '</div><div class="card"><h3>Daily page views · last 30 days</h3>'+bars+'</div><div class="dgrid">'+
+    list('Top builder profiles · 30 days',d.topBuilders,'views',link)+
+    list('Top articles · 30 days',d.topArticles,'views',link)+
+    list('Where visitors come from · 30 days',d.referrers,'views',r=>esc(r.host))+
+    list('Leads by builder · 30 days',d.leadsByBuilder,'n',r=>esc(r.builder))+
+    list('Top company pages · 30 days',d.topCompanies,'views',link)+
+    list('Top outbound clicks · 30 days',d.topClicks,'views',link)+
+    '</div><p class="meta">Counts real visitors to builder, article and company pages (bots filtered). Daily history started Dec 23, 2026.</p>';
 }
 async function loadEmails(){
   const list=await (await fetch('/api/admin/builder-emails')).json();
