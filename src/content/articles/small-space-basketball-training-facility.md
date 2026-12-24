@@ -9,6 +9,9 @@ published: true
 steps:
   - { src: /projects/jeff-chambers/swish-overview.jpg, label: "Shooting stations", caption: "Multiple shooting stations, each with its own hoop and key, on a modular floor." }
   - { src: /projects/jeff-chambers/swish-stations.jpg, label: "Court and training areas", caption: "The junior-high court and training areas share one open floor." }
+faqs:
+  - q: "How much space do you need for a basketball training facility?"
+    a: "Less than a full gym. This facility fits 5 shooting stations, a junior-high full court, a ball-handling area and defense flooring into a small leased space."
 ---
 
 Indoor shooting and training facilities are becoming more common as skills development grows. Leasing a big building is expensive, so these businesses need to fit a lot into a small footprint.

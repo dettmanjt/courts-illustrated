@@ -5,6 +5,15 @@ author: jt-dettman
 topic: "How it works"
 sports: ["Multi-sport", "Tennis", "Pickleball", "Basketball"]
 date: "2026-11-25"
+faqs:
+  - q: "Does a sport court need an engineered slab?"
+    a: "Usually not. Most courts are best on a standard post-tension slab built to the ASBA non-engineered standard. An engineered slab makes sense when a geotech report shows bad soil, or when a board, lender or city requires an engineer's stamp."
+  - q: "What does post-tension do in a court slab?"
+    a: "Cables are stressed after the pour and pull the slab toward its center. That compression resists shrinkage cracking, which is post-tension's main job on a court."
+  - q: "What is PVR in a geotech report?"
+    a: "Potential vertical rise: how much the soil can heave. On one residential job, a PVR of 1 to 1.25 inches meant a standard post-tension court slab was fine. Engineers usually want PVR under about an inch before treating the soil."
+  - q: "What is a post-tension cap over an old court?"
+    a: "You keep the old base, add a couple of inches of sand as a cushion and pour a new post-tension slab on top so the old slab can move underneath. It doesn't fix the soil, but it's a very good option for courts that keep cracking."
 ---
 
 This is one of the questions I hear most: do we need an engineered slab, or is a standard court slab fine?

@@ -5,6 +5,13 @@ author: jt-dettman
 topic: "How it works"
 sports: ["Multi-sport", "Pickleball", "Tennis", "Basketball"]
 date: "2026-11-25"
+faqs:
+  - q: "How long does a new court slab need to cure before coating?"
+    a: "At least 30 days. Then the ground also needs to warm up and dry out, so a slab poured in December is usually coated around February or March."
+  - q: "Why can't you coat a tennis or pickleball court in winter?"
+    a: "Acrylic court coatings are water-based and need warm, dry ground to dry and bond. Cold, damp winter conditions work against that."
+  - q: "Can you play on a court before it's coated?"
+    a: "Yes. The fence, nets or hoops and temporary lines can go up so the court is usable while it waits for coating weather."
 ---
 
 People ask this all the time: when can you paint the court, and why not in winter?

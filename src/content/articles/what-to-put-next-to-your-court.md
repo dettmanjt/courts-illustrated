@@ -5,6 +5,15 @@ author: jt-dettman
 topic: "Problems"
 sports: ["Pickleball", "Tennis", "Basketball", "Multi-sport"]
 date: "2026-11-25"
+faqs:
+  - q: "What should go next to an outdoor court?"
+    a: "Keep grass, mulch and planting beds about 2 inches below the court surface, or use a rock border. Pavers can be flush. Avoid fine quarter-inch decomposed granite."
+  - q: "Why is decomposed granite bad next to a court?"
+    a: "Fine quarter-inch DG tracks onto the court on shoes, balls and wheels and is sharp enough to scratch the surface. If you want the look, use half-inch-minus or well-bound DG set an inch or two below the court."
+  - q: "Why should the court edge sit above the surrounding grade?"
+    a: "Acrylic surfacing works like stucco. If soil or grass sits against the edge, water wicks under the coating and it peels and delaminates."
+  - q: "What slope is an outdoor court built at?"
+    a: "Typically 1 percent, or 1 inch every 10 feet, which is about 3.6 inches across a 30-foot court. Plan where that runoff drains."
 ---
 
 A landscape architect asked us what should go right up against the court edge: grass, decomposed granite, pavers?

@@ -5,6 +5,15 @@ author: jt-dettman
 topic: "Comparison"
 sports: ["Volleyball", "Indoor & gym floors"]
 date: "2026-11-25"
+faqs:
+  - q: "Is Taraflex the best volleyball floor?"
+    a: "Taraflex is a good product, but in this comparison the Tarkett Omnisports Active+ floor held up as well or better on the technical details that matter to an owner, and it's usually less expensive."
+  - q: "How do you compare wear layers on sport vinyl floors?"
+    a: "Ask each manufacturer for the ASTM F410/F1303 wear layer, which counts only the clear layer above the print. A 2 mm figure on a spec sheet is often the whole compact layer, not the wear layer. Commercial grade needs about 0.51 mm or more."
+  - q: "Do Tarkett Omnisports Active+ and Taraflex Sport M Plus have the same shock absorption?"
+    a: "They're both ASTM F2772 Class 3, which covers 34 to 45 percent force reduction. Treat them as equal on shock absorption and decide on other factors."
+  - q: "Do I need a moisture system under a vinyl gym floor?"
+    a: "Usually yes, even in dry West Texas. Slab moisture is the biggest killer of glued vinyl floors. A 98 percent RH full-spread system is the entry option, and a 100 percent RH floating system is preferred."
 ---
 
 A volleyball facility owner in Lubbock told us the club wanted Taraflex. Fair enough. It's the floor you hear announcers mention at Olympic and college volleyball. So the question we had to answer was simple: is there a better or less expensive floor?

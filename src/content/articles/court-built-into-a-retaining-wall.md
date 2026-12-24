@@ -9,6 +9,11 @@ published: true
 steps:
   - { src: /projects/jt-dettman/retaining-wall-court.jpg, label: "The court", caption: "A 30×30 half court in dark blue with a titanium lane, framed by a new retaining wall." }
   - { src: /projects/jt-dettman/retaining-wall-court-side.jpg, label: "From the side", caption: "Netting on the open side keeps balls out of the trees and off the slope." }
+faqs:
+  - q: "Can you build a court in a sloped backyard?"
+    a: "Yes. A retaining wall can create a flat, level pad, as on this 30x30 half court in Austin."
+  - q: "What should you plan first on a small, sloped yard court?"
+    a: "Where the retaining wall goes and which way the court faces. Those decide how much yard you lose and where balls go. Pick colors after."
 ---
 
 A lot of Austin backyards slope. This one did too, so the court was laid out with a retaining wall that creates a flat, level pad.

@@ -8,6 +8,11 @@ date: "2026-12-15"
 published: true
 steps:
   - { src: /projects/greg-dettman/odessa-gym.jpg, label: "Back in play", caption: "Kids back on the refreshed floor, with the new black border marking the bleacher areas." }
+faqs:
+  - q: "Can an old modular gym floor be refreshed instead of replaced?"
+    a: "Yes. On a 10-year-old modular maple floor in Odessa, the crew auto-scrubbed the floor, repainted lines, moved damaged tiles from the court out to the border and added border tiles to mark seating. It costs a fraction of a new floor."
+  - q: "Can you clean a modular gym floor with an auto scrubber?"
+    a: "Yes. This 10-year-old modular maple floor was cleaned with an auto scrubber as part of its refresh."
 ---
 
 The Wilkerson Gym at the Odessa Boys & Girls Club has a modular maple floor that had been down for 10 years. Instead of replacing it, our crew refreshed it.

@@ -5,6 +5,13 @@ author: jt-dettman
 topic: "Comparison"
 sports: ["Pickleball", "Tennis", "Multi-sport"]
 date: "2026-11-25"
+faqs:
+  - q: "What is a seven-layer court surface?"
+    a: "A standard hard acrylic court is about five layers: binder, a black layer, two color coats and line striping. A seven-layer system adds a rubber cushion, up to about 5 mm thick, glued to the slab under the acrylic."
+  - q: "Is a cushioned court surface worth it outdoors?"
+    a: "For most people, no. Outdoors the rubber hardens and cracks within about 10 years and has to be scraped off before resurfacing. It adds roughly 10 to 12 percent shock absorption and about triples the cost of the paint system."
+  - q: "What's the best outdoor surface for serious pickleball?"
+    a: "Hard acrylic straight on concrete. It plays consistently and refreshes with normal resurfacing. For family play where you want cushion, modular tile is the better option."
 ---
 
 When a spec or a sales sheet says "seven layers," it usually means one thing: a rubber cushion glued to the slab under the acrylic.

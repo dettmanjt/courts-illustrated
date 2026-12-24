@@ -5,6 +5,15 @@ author: jt-dettman
 topic: "Cost"
 sports: ["Multi-sport", "Basketball", "Tennis", "Pickleball"]
 date: "2026-11-25"
+faqs:
+  - q: "How do you compare court construction bids?"
+    a: "Ask every builder to price slab work, surfacing, fencing, hoops or nets, and extensions or add-ons separately. Put the three bids side by side in a table, one row per item, so gaps and differences stand out."
+  - q: "What are red flags in a court bid?"
+    a: "A bid that won't itemize, a slab price far below the others with no explanation of the slab type, soil work quoted as a firm number before a geotech report, and no mention of cure time or coating schedule."
+  - q: "Why are lump-sum court bids hard to compare?"
+    a: "A single total hides what's included. One bid may have a top rail and round posts and another may not, or one may be a resurface while another is a new post-tension slab."
+  - q: "Can an HOA build a court in phases?"
+    a: "Yes. With itemized pricing, the board can fund surfacing and fencing now and add a slab extension or hoop later without asking for a whole new bid."
 ---
 
 HOA boards and nonprofits often have to collect three bids. Then they sit down with three proposals that look nothing alike and try to figure out which one is the best deal.

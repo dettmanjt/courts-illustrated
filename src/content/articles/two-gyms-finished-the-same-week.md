@@ -12,6 +12,11 @@ steps:
   - { src: /projects/jeff-chambers/mccomb-hoop-edge.jpg, label: "Edge transition", caption: "A low ramped edge runs between the floor and the concrete." }
   - { src: /projects/jeff-chambers/boyce-court-logo.jpg, label: "Home training court", caption: "A wall-mounted goal, wall pads, a scoreboard and a floor logo honoring the owner's son." }
   - { src: /projects/jeff-chambers/boyce-batting-cage.jpg, label: "Batting cage", caption: "A netted batting cage beside the court, added for the grandkids." }
+faqs:
+  - q: "Should a gym floor run wall to wall?"
+    a: "Not always. At McComb Village Community Center, concrete was left around the perimeter so seating and chair and table racks stay off the floor surface in a room that also hosts events."
+  - q: "What goes into a home basketball training gym?"
+    a: "This retired coach's steel-building gym has a wall-mounted goal, wall pads behind it, a batting cage and a custom floor logo, all on a modular floor over the existing concrete."
 ---
 
 Two very different indoor projects wrapped up the same week. One serves a whole village. The other serves one family and a coach's private lessons.

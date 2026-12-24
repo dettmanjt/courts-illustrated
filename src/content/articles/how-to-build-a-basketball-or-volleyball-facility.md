@@ -8,6 +8,15 @@ date: "2026-12-18"
 published: true
 steps:
   - { src: /projects/jeff-chambers/amp-court.jpg, label: "The goal", caption: "A multi-sport facility only works when the program, the space and the money were all planned before construction started." }
+faqs:
+  - q: "What are the steps to build a basketball or volleyball facility?"
+    a: "1. Define your program. 2. Find the space, rented or built. 3. Do a feasibility study (conceptual design and budget). 4. Write a business plan. 5. Get funding in place. 6. Do a site analysis. 7. Get blueprints drawn. 8. Choose how the project will be delivered."
+  - q: "Should I rent or build my first sports facility?"
+    a: "Rent first if your programming isn't established. Put a sports package into rented space, build your programs, and move the sports package into a bigger facility when you need more courts."
+  - q: "How much does a site analysis for a sports facility cost?"
+    a: "Often around $10,000. It checks zoning, utilities, traffic and more, and it's the step right before blueprints."
+  - q: "Why do sports facilities fail?"
+    a: "Common causes are spending too much up front, opening before programming is established, relying on sponsors or credit that disappears, and a bigger competing facility opening nearby."
 ---
 
 I started offering business plans because I saw the biggest weakness in our industry: facility owners didn't really know what they were getting into. Over the years we've helped write about 300 of them. We call our system "sports facility development for dummies," and it's a step-by-step of what you need to do to pull it off.

@@ -5,6 +5,13 @@ author: jt-dettman
 topic: "Cost"
 sports: ["Multi-sport", "Pickleball", "Basketball", "Tennis"]
 date: "2026-11-25"
+faqs:
+  - q: "Can you add a shade structure to a court slab later?"
+    a: "Yes, if you build for it now with a pergola-ready slab. Drilling posts into a plain 4-inch slab later tends to crack the edges off."
+  - q: "What is a pergola-ready slab?"
+    a: "A slab with extra reinforcement, an interior beam and a 2-by-2-foot footer wherever a future column will land. It adds very little cost compared to a standard slab, but you need a rough plan for where the columns will go."
+  - q: "Does a court with a shade structure need a foundation-grade slab?"
+    a: "Almost never. A pergola-ready slab is enough for a light structure like a pergola or shade canopy. Foundation-grade, engineered concrete is a different level of cost."
 ---
 
 An HOA board asked us a smart question: can we pour the slab now so a shade structure or pavilion can be added later? And can't you just drill the posts in afterward?
