@@ -16,7 +16,7 @@ const data = {
   builders: builders.map((b) => ({
     slug: b.slug, name: b.data.name, company: b.data.company.slug, photo: b.data.photo, initials: initials(b.data.name),
     courts: b.data.courts, years: b.data.years, certs: b.data.certs, articles: b.data.articles, videos: b.data.videos, reviews: b.data.reviews.length,
-    verified: b.data.verified.identity && b.data.verified.employment, score: score(b.data),
+    verified: b.data.verified.identity && b.data.verified.employment, intake: b.data.intake, score: score(b.data),
   })),
 };
 const jsonld = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Courts Illustrated', url: Astro.site?.href };
@@ -47,7 +47,7 @@ const jsonld = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Co
     <div class="list" id="results">
       {/* Server-rendered list so search engines see every builder without JavaScript. */}
       {data.builders.sort((a, b) => b.score.total - a.score.total).map((b, i) => (
-        <a class="row" href={`/builders/${b.slug}`}>
+        <a class={b.intake ? 'row' : 'row off'} href={`/builders/${b.slug}`} title={b.intake ? undefined : 'Profile not yet claimed'}>
           <div class="rank">{i + 1}</div>
           <div class="av">{b.photo ? <img src={b.photo} alt="" /> : b.initials}</div>
           <div class="who"><b>{b.name}</b><span>{data.companies[b.company].name} · {data.companies[b.company].region}</span></div>
@@ -101,10 +101,10 @@ const jsonld = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Co
         const list = CI.builders.filter(b => cos.includes(b.company)).sort((a, b) => b.score.total - a.score.total);
         document.getElementById('r-status').textContent = list.length + ' builders · ranked by score';
         el.innerHTML = list.map((b, i) => { const c = CI.companies[b.company];
-          return `<a class="row" href="/builders/${b.slug}"><div class="rank">${i + 1}</div>
+          return `<a class="row${b.intake ? '' : ' off'}" href="/builders/${b.slug}"${b.intake ? '' : ' title="Profile not yet claimed"'}><div class="rank">${i + 1}</div>
             <div class="av" style="background:${COLORS[i % COLORS.length]}">${b.photo ? `<img src="${b.photo}" alt="">` : esc(b.initials)}</div>
             <div class="who"><b>${esc(b.name)}</b><span>${esc(c.name)} · ${esc(c.region)}</span>
-            <div class="tags"><i>${b.courts} courts</i><i>${b.years} yrs</i>${b.certs.map(t => `<i class="cert">${esc(t)}</i>`).join('')}<i>${b.articles} articles · ${b.videos} videos</i><i>${b.reviews} reviews</i>${b.verified ? '' : '<i class="pend">Verification pending</i>'}</div></div>
+            <div class="tags"><i>${b.courts} courts</i><i>${b.years} yrs</i>${b.certs.map(t => `<i class="cert">${esc(t)}</i>`).join('')}<i>${b.articles} articles · ${b.videos} videos</i><i>${b.reviews} reviews</i>${b.intake ? '' : '<i class="pend">Not yet claimed</i>'}</div></div>
             <div class="score"><div class="num">CI score <b>${b.score.total}</b></div>${bar(b.score.parts)}</div></a>`; }).join('');
       } else {
         const list = cos.map(id => { const bs = CI.builders.filter(b => b.company === id);

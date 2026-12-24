@@ -86,6 +86,7 @@ const builders = defineCollection({
       checkedOn: z.string().optional(),    // YYYY-MM-DD
     }).default({}),
     published: z.boolean().default(false), // only verified, real data goes live
+    intake: z.boolean().default(false),    // completed the intake form; profiles without it show grayed out
   }),
 });
 

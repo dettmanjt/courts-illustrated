@@ -149,7 +149,7 @@ const facts = [
     {builders.length === 0 && <p class="note" style="font-size:15px">{c.name}'s builders haven't been listed yet.</p>}
     <div class="team">
       {builders.map(({ b, s }, i) => (
-        <a class="member" href={`/builders/${b.slug}`}>
+        <a class={b.data.intake ? 'member' : 'member off'} href={`/builders/${b.slug}`} title={b.data.intake ? undefined : 'Profile not yet claimed'}>
           <div class="av" style={`background:${COLORS[i % COLORS.length]}`}>
             {b.data.photo ? <img src={b.data.photo} alt="" /> : initials(b.data.name)}
           </div>
