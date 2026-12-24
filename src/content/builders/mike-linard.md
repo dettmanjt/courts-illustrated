@@ -34,6 +34,7 @@ verified:
   license: false
   checkedOn: "2026-12-18"
 published: true
+intake: true
 ---
 Mike Linard's court-building story started on a driveway in Strongsville, Ohio. At ten, after his first Cleveland Cavaliers game, he was sweeping gravel off the concrete like it was game day at the Richfield Coliseum. He even adopted the neighborhood pool's parking-lot court so friends could play one-on-one and "33" without tripping. Games didn't end until someone hit the buzzer-beater, and that's where the name "For the Win!" came from.
 

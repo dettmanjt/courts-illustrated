@@ -34,6 +34,7 @@ verified:
   projects: false
   license: false
 published: true
+intake: true
 ---
 I build courts in Central Texas: pickleball, basketball, tennis and multi-sport surfaces for homeowners, schools and HOAs. Most of the people I meet have already spent weeks online trying to figure out what a court costs and who to trust.
 

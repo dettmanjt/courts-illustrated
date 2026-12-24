@@ -283,3 +283,10 @@ a:has(> .lockup){text-decoration:none}
 
 footer .addbox{background:#fff;color:#111!important;font-family:var(--ui);font-weight:700;font-size:14px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;padding:12px 20px;margin-left:auto}
 footer .addbox:hover{background:var(--sun)}
+
+/* Builders who haven't completed intake: grayed out until claimed. */
+.row.off,.member.off{filter:grayscale(1);opacity:.5}
+.row.off:hover,.member.off:hover{opacity:.8}
+.mast.off{filter:grayscale(1);opacity:.6}
+.unclaimed{margin-top:18px;padding:12px 16px;border:2px dashed var(--line);font-family:var(--ui);font-size:14px;color:var(--mute)}
+.unclaimed b{color:var(--paper)}.unclaimed a{color:var(--sun)}

@@ -28,5 +28,6 @@ verified:
   license: false
   checkedOn: "2026-12-19"
 published: true
+intake: true
 ---
 I've been building courts and gyms for over 25 years. I founded SportScape Builders in Marysville, Ohio, where our team designs and installs backyard courts, home gymnasiums and sports centers across Ohio and West Virginia.
