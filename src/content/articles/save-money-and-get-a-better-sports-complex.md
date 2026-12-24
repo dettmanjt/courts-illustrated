@@ -8,6 +8,13 @@ date: "2026-12-18"
 published: true
 steps:
   - { src: /projects/jeff-chambers/plainview-gym.jpg, label: "The sports package", caption: "Floor, hoops, pads, volleyball systems and game lines: the parts of a gym the owner actually uses every day." }
+faqs:
+  - q: "How can you save money on a sports complex build?"
+    a: "Bid the sports package separately from general construction and bring the sports contractor in at the same level as the general contractor. That avoids the GC's typical 10 to 15 percent markup on the sports contract."
+  - q: "What does a general contractor need to coordinate with a sports contractor?"
+    a: "Only a few things: electrical power for scoreboards, motorized hoops and divider curtains, wall loads for scoreboards or wall-mounted hoops, and ceiling loads for ceiling-mounted hoops. Then the GC hands over the finished empty building, the vanilla box."
+  - q: "Why does working directly with the sports contractor give a better gym?"
+    a: "Logos, lines, colors and layout don't get lost passing from owner to architect to GC to sub. The details stay the way the owner pictured them."
 ---
 
 On most building projects, the architect hands the whole job to a general contractor, and the sports contractor works underneath the GC as a subcontractor. That's how it's usually done. It's not usually the best deal for the owner.

@@ -9,6 +9,11 @@ published: true
 steps:
   - { src: /projects/jeff-chambers/plainview-gym.jpg, label: "The gym", caption: "The 70×100 floor with the school's colors on the borders and key." }
   - { src: /projects/jeff-chambers/plainview-floor.jpg, label: "Full floor", caption: "Game lines for basketball and volleyball, with new backboards on the main hoops." }
+faqs:
+  - q: "What size gym floor does a school need for basketball games?"
+    a: "A 70x100-foot floor fits a full high-school basketball court with safe run-off, plus room for cross-court volleyball."
+  - q: "Can a school gym floor include school colors?"
+    a: "Yes. This Columbus-area school's colors were worked into the borders and the key."
 ---
 
 This Christian school near Columbus, Ohio needed a gym that could host real games.

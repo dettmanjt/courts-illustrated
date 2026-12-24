@@ -9,6 +9,11 @@ published: true
 steps:
   - { src: /projects/jt-dettman/family-court-overhead.jpg, label: "The court", caption: "The 30×50 court on Modular Surfacing, with lights, netting and a hoop at each end, set into a sloped yard." }
   - { src: /projects/jt-dettman/family-court-play.jpg, label: "Handoff day", caption: "The family trying out the games on day one." }
+faqs:
+  - q: "Is a 30x50 backyard court big enough for basketball?"
+    a: "Yes. A 30x50 court fits real half-court basketball plus a net game, and it's still small enough for most Austin backyards."
+  - q: "Can a backyard court be used for more than one sport?"
+    a: "Yes. This family's 30x50 Modular Surfacing court has lines for several sports and accessories for several games."
 ---
 
 This homeowner grew up playing on a backyard court in Austin. When she moved back from Florida, she wanted her six kids to have as much fun as she and her brothers did.

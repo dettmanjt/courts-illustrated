@@ -10,6 +10,11 @@ steps:
   - { src: /projects/greg-dettman/resurface-before-2.jpg, label: "Crack repair", caption: "Every crack was cleaned out and filled before any new coating went down." }
   - { src: /projects/greg-dettman/resurface-base-coat.jpg, label: "New surface", caption: "The first coats of Plexipave going on, with the old 10-foot fence cut down to 4 feet." }
   - { src: /projects/greg-dettman/resurface-finished.jpg, label: "Finished", caption: "A tennis court and two pickleball courts on one surface, with repainted 4-foot fencing, ready two weeks after the crew arrived." }
+faqs:
+  - q: "Can a badly cracked asphalt tennis court be saved?"
+    a: "Often, yes. In Houston, a court with cracks wide enough to catch a shoe was repaired crack by crack, resurfaced with the Plexipave system and lined for tennis and two pickleball courts in two weeks."
+  - q: "Can you add pickleball lines to a tennis court?"
+    a: "Yes. This Houston court was resurfaced and lined for tennis plus two pickleball courts."
 ---
 
 This asphalt tennis court in Houston belongs to a longtime Major League Baseball player. After years of Texas heat and shifting clay soil, cracks ran across the whole surface, some wide enough to catch a shoe. The family wanted it playable again before winter, and before hosting a large wedding on the property.

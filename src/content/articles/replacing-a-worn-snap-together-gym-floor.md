@@ -10,6 +10,11 @@ steps:
   - { src: /projects/jeff-chambers/elyria-court.jpg, label: "Before", caption: "The gym before the new floor went in, with the old snap-together tile." }
   - { src: /projects/jeff-chambers/elyria-full.jpg, label: "The new floor", caption: "The finished modular maple floor with new game lines and a high-gloss finish." }
   - { src: /projects/jeff-chambers/elyria-logo.jpg, label: "Center-court logo", caption: "The club's logo is built right into the floor tiles at center court." }
+faqs:
+  - q: "Why replace a cheap snap-together gym floor?"
+    a: "Cheaper snap-together tiles can wear, shift and lose their look quickly under daily youth use. A better modular maple floor gives a truer bounce, holds its finish and lets you replace single damaged tiles."
+  - q: "What is cove base on a gym floor?"
+    a: "Trim along the walls that finishes the edge of the floor and keeps dirt and water from getting under it."
 ---
 
 At the Elyria Boys & Girls Club in the Cleveland area, we pulled out an older snap-together floor and installed a modular maple floor. We also redid the hoops.

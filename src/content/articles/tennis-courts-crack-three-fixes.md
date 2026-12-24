@@ -5,6 +5,15 @@ author: jt-dettman
 topic: "Problems"
 sports: ["Tennis"]
 date: "2026-11-25"
+faqs:
+  - q: "How do you fix tennis courts that crack every year?"
+    a: "There are three options. Resurfacing is cheapest but won't stop cracks if the slab moves. An unengineered post-tension cap over the old court is a very good fix for most courts. A fully engineered post-tension slab solves the soil itself and costs the most."
+  - q: "Does resurfacing fix a cracked tennis court?"
+    a: "Only if the slab is sound and the problem is worn color. If the slab keeps moving, the cracks come back within about a year."
+  - q: "What is a post-tension cap on a tennis court?"
+    a: "The old base stays, a couple of inches of sand go on top as a cushion, and a new 5-inch post-tension slab is poured over it so the old slab can move underneath without cracking the new court."
+  - q: "Why can't contractors price soil work before a geotech report?"
+    a: "Nobody knows how much soil must be dug out and replaced until a geotechnical firm drills core samples, about 20 feet down, and an engineer reviews them."
 ---
 
 An HOA board told us their tennis courts crack again within a year of every resurfacing. They wanted to know: do we tear them out or pour over them?

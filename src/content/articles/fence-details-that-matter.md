@@ -5,6 +5,15 @@ author: jt-dettman
 topic: "How it works"
 sports: ["Tennis", "Pickleball", "Multi-sport", "Basketball"]
 date: "2026-11-25"
+faqs:
+  - q: "Should tennis and pickleball court fence posts be round or square?"
+    a: "Round. The USTA and nearly every sports construction standard call for round posts, so a player who runs into one hits a blunt surface instead of a corner. Square posts usually need padding to be safe."
+  - q: "Does a court fence need a top rail?"
+    a: "Yes. A top rail ties the posts together so the fence doesn't bend and sag when players run into it, and it costs little compared to the fence."
+  - q: "How far from the slab edge should court fence posts be set?"
+    a: "About 4 inches in, which puts the fence face about 6 inches from the edge. Posts right at the edge crack the concrete, especially on post-tension slabs, and setting them in avoids an ankle-rolling gap."
+  - q: "How high should court windscreen go?"
+    a: "Keep it in proportion. A standard fence with windscreen is built for about 50 mph winds, and screen run too high acts like a sail. Tie it on loosely and fold it down before a forecast wind event."
 ---
 
 Fencing looks like the simple part of a court. It isn't. A few small choices decide whether your fence protects players or hurts them, and whether your slab stays crack-free at the edge.

@@ -8,6 +8,15 @@ date: "2026-12-18"
 published: true
 steps:
   - { src: /projects/jeff-chambers/aux-gym-slab.jpg, label: "Plan before the slab", caption: "Floor type, hoop locations and wall pads all need to be settled before the building is finished." }
+faqs:
+  - q: "When should an architect bring in a sports contractor?"
+    a: "At conceptual design. Court sizes, run-off, ceiling height and the number of courts drive the building, so lay out the courts first and size the building around them. A sports contractor can turn that layout into a square-foot budget quickly."
+  - q: "What does an architect need to coordinate with the sports package?"
+    a: "Electrical power for scoreboards, motorized hoops and divider curtains; structural wall and ceiling loads for scoreboards and hoops; floor sleeves for volleyball systems set before the floor goes in; and code-compliant doorways and safety padding."
+  - q: "Should the sports package be bid separately from general construction?"
+    a: "Often, yes. When the sports contractor is a sub under the general contractor, the GC usually adds 10 to 15 percent. Bidding it separately saves that markup and keeps the owner talking directly to the court builder."
+  - q: "What floor is best for basketball, volleyball and pickleball?"
+    a: "For basketball and volleyball only, wood or a modular floor with a urethane top is the best choice. Volleyball depends on shock absorption, basketball needs shock absorption, friction and ball response, and pickleball wants a rougher top for lateral cuts. If pickleball is added, no single surface is ideal for all three, so pick by the sport that matters most."
 ---
 
 A lot of how I got into facility planning was architects calling me. "What's the distance between this line and that one?" "How do we put a couple of baseball backstops in the corners of a soccer field?" "Can a football and soccer field share the same turf?" Architects are book smart about buildings and codes. Most aren't sports people, and the sports package has its own set of rules.
