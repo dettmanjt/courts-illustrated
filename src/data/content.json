@@ -1992,6 +1992,31 @@
  },
  {
   "type": "Article",
+  "title": "From fire truck factory to sports facility: Narrow Valley Sportsplex",
+  "url": "/articles/fire-truck-factory-to-sports-facility",
+  "company": "sportscape-builders",
+  "builder": "jeff-chambers",
+  "topic": "How-to & planning",
+  "sports": [
+   "Pickleball",
+   "Basketball",
+   "Volleyball",
+   "Multi-sport"
+  ],
+  "views": null,
+  "date": "2026-12-28",
+  "score": 60,
+  "parts": {
+   "topic": 30,
+   "format": 12,
+   "engagement": 8,
+   "specificity": 0,
+   "freshness": 10
+  },
+  "text": "A design-build conversion of an old fire truck manufacturing plant into a multi-sport facility: three basketball and volleyball courts, four pickleball courts, six batting cages, turf and a walking track."
+ },
+ {
+  "type": "Article",
   "title": "Ten years of talking, then a training academy: JGB Sports Academy",
   "url": "/articles/jgb-sports-academy-ten-year-relationship",
   "company": "sportscape-builders",
